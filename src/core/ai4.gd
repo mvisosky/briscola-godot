@@ -1,0 +1,569 @@
+class_name BriscolaAI4
+extends RefCounted
+## Computer players for 4-player Briscola with partners (seats 1 & 3 vs 2 & 4).
+## Listens to public table talk and speaks to its own partner.
+
+const TEAM: Array[int] = [0, 1, 2, 1, 2]
+const HARD_SAMPLES: int = 150
+const INSANE_BUDGET: float = 0.9
+
+
+static func partner_of(p: int) -> int:
+	return ((p + 1) % 4) + 1
+
+
+static func _discard_cost(c: int, ts: int) -> float:
+	var v: float = Cards.PTS[c] * 3.0 + Cards.STR[c] * 0.25
+	if Cards.SUIT_OF[c] == ts:
+		v += 12.0 + Cards.STR[c]
+	return v
+
+
+static func _lead_cost(c: int, ts: int) -> float:
+	var v: float = Cards.PTS[c] * 2.5 + Cards.STR[c] * 0.3
+	if Cards.SUIT_OF[c] == ts:
+		v += 14.0 + Cards.STR[c] * 1.5
+	elif Cards.RANK_OF[c] == 1 or Cards.RANK_OF[c] == 3:
+		v += 6.0
+	return v
+
+
+static func _discard_idx(hand: Array, ts: int) -> int:
+	var best: float = INF
+	var bi: int = 0
+	for i in range(hand.size()):
+		var v: float = _discard_cost(hand[i], ts)
+		if v < best:
+			best = v
+			bi = i
+	return bi
+
+
+static func _load_idx(hand: Array, ts: int) -> int:
+	var bi: int = -1
+	var bv: int = -1
+	for i in range(hand.size()):
+		var c: int = hand[i]
+		if Cards.SUIT_OF[c] != ts:
+			var pts: int = Cards.PTS[c]
+			var v: int = pts * 10 - Cards.STR[c]
+			if pts > 0 and v > bv:
+				bi = i
+				bv = v
+	return bi if bi != -1 else _discard_idx(hand, ts)
+
+
+static func _threats(g: GameState, p: int) -> PackedByteArray:
+	var gone := PackedByteArray()
+	gone.resize(41)
+	for c in g.hands[p]:
+		gone[c] = 1
+	for c in g.played:
+		gone[c] = 1
+	if not g.deck.is_empty():
+		gone[g.trump_card] = 1
+	var mate: int = partner_of(p)
+	for t in g.talk:
+		if t["p"] == mate and (t["kind"] == "ace" or t["kind"] == "three"):
+			gone[Cards.id(g.trump_suit, 1 if t["kind"] == "ace" else 3)] = 1
+	if g.deck.is_empty():
+		for e in g.history:
+			if e["t"] == "d" and e["c"] == g.trump_card and e["p"] == mate:
+				gone[e["c"]] = 1
+	return gone
+
+
+static func holds(c: int, g: GameState, p: int, gone: PackedByteArray = PackedByteArray()) -> bool:
+	var g_mask: PackedByteArray = gone if gone.size() == 41 else _threats(g, p)
+	var ts: int = g.trump_suit
+	for x in range(1, 41):
+		if g_mask[x] == 0 and x != c and Cards.beats(x, c, ts):
+			return false
+	return true
+
+
+static func partner_request(g: GameState, p: int) -> String:
+	if g.talk.is_empty():
+		return ""
+	var mate: int = partner_of(p)
+	for k in range(g.talk.size() - 1, -1, -1):
+		var t: Dictionary = g.talk[k]
+		if t["trick"] != g.trick_no:
+			return ""
+		if t["p"] == mate and (t["kind"] == "load" or t["kind"] == "low"):
+			return t["kind"]
+	return ""
+
+
+static func medium(g: GameState, p: int) -> int:
+	var hand: Array = g.hands[p]
+	var cnt: int = hand.size()
+	if cnt <= 1:
+		return 0
+	var ts: int = g.trump_suit
+	var n_tab: int = g.table.size()
+	if n_tab == 0:
+		var best_v: float = INF
+		var bi: int = 0
+		for i in range(cnt):
+			var v: float = _lead_cost(hand[i], ts)
+			if v < best_v:
+				best_v = v
+				bi = i
+		return bi
+
+	var best_p: int = g.trick_winner()
+	var best_c: int = g.trick_winner_card()
+	var trick_pts: int = g.trick_points()
+	var last: bool = (n_tab == 3)
+	var req: String = partner_request(g, p)
+	var late_game: bool = g.deck.size() <= 4
+	var discard: int = _discard_idx(hand, ts)
+
+	if TEAM[best_p] == TEAM[p]:
+		if req == "low":
+			return discard
+		if last or req == "load" or holds(best_c, g, p):
+			return _load_idx(hand, ts)
+		return discard
+
+	var gone: PackedByteArray = PackedByteArray() if last else _threats(g, p)
+	var best_same: int = -1
+	var best_same_pts: int = -1
+	for i in range(cnt):
+		var c: int = hand[i]
+		if Cards.SUIT_OF[c] != ts and Cards.beats(c, best_c, ts):
+			var ok: bool = last or Cards.PTS[c] <= 4 or holds(c, g, p, gone)
+			if ok and Cards.PTS[c] > best_same_pts:
+				best_same = i
+				best_same_pts = Cards.PTS[c]
+	if best_same != -1 and (last or trick_pts + best_same_pts >= 2):
+		return best_same
+
+	var cheap_trump: int = -1
+	var cheap_trump_cost: float = INF
+	for i in range(cnt):
+		var c: int = hand[i]
+		if Cards.SUIT_OF[c] == ts and Cards.beats(c, best_c, ts):
+			var cost: float = Cards.STR[c] + Cards.PTS[c] * 0.5
+			var r: int = Cards.RANK_OF[c]
+			if (r == 1 or r == 3) and trick_pts < 10 and not late_game:
+				cost += 30.0
+			if cost < cheap_trump_cost:
+				cheap_trump = i
+				cheap_trump_cost = cost
+
+	var discard_pts: int = Cards.PTS[hand[discard]]
+	if cheap_trump != -1:
+		var tc: int = hand[cheap_trump]
+		var big_trump: bool = Cards.RANK_OF[tc] == 1 or Cards.RANK_OF[tc] == 3
+		if trick_pts >= 10:
+			return cheap_trump
+		if trick_pts >= 3 and (not big_trump or late_game):
+			return cheap_trump
+		if last and discard_pts >= 4 and not big_trump:
+			return cheap_trump
+		if Cards.SUIT_OF[hand[discard]] == ts and not big_trump:
+			return cheap_trump
+
+	if best_same != -1:
+		return best_same
+	return discard
+
+
+static func easy(g: GameState, p: int, rng: RandomNumberGenerator) -> int:
+	if rng.randf() < 0.35:
+		return medium(g, p)
+	return rng.randi_range(0, g.hands[p].size() - 1)
+
+
+## Thread-safe in-place make/unmake alpha-beta solver for 4-player empty-deck endgames.
+class Solver4 extends RefCounted:
+	var sh: Array[PackedInt32Array] = []
+	var sn := PackedInt32Array([0, 0, 0, 0, 0])
+	var tc := PackedInt32Array()
+	var tp := PackedInt32Array()
+	var ts: int = 1
+	var steam: int = 1
+
+	func _init() -> void:
+		sh.resize(5)
+		for p in range(5):
+			var arr := PackedInt32Array()
+			arr.resize(4)
+			sh[p] = arr
+		tc.resize(16)
+		tp.resize(16)
+
+	func load_world(w: GameState, team: int) -> int:
+		assert(w.deck.is_empty(), "solver needs an empty deck")
+		for p in range(1, 5):
+			var src: Array = w.hands[p]
+			sn[p] = src.size()
+			var dst: PackedInt32Array = sh[p]
+			for i in range(sn[p]):
+				dst[i] = src[i]
+		ts = w.trump_suit
+		steam = team
+		var tn: int = w.table.size()
+		for k in range(tn):
+			tc[k] = w.table[k]["c"]
+			tp[k] = w.table[k]["p"]
+		return tn
+
+	func _search(turn: int, ply: int, tn: int, alpha: int, beta: int, out: PackedInt32Array = PackedInt32Array()) -> int:
+		var hand: PackedInt32Array = sh[turn]
+		var n: int = sn[turn]
+		if n == 0:
+			return 0
+		var maximizing: bool = (TEAM[turn] == steam)
+		var best: int = -1000 if maximizing else 1000
+		var has_out: bool = out.size() > 0
+
+		for i in range(n):
+			var c: int = hand[i]
+			var last: int = hand[n - 1]
+			hand[i] = last
+			sn[turn] = n - 1
+			tc[ply] = c
+			tp[ply] = turn
+
+			var v: int
+			if tn < 3:
+				v = _search((turn % 4) + 1, ply + 1, tn + 1, alpha, beta)
+			else:
+				var s: int = ply - 3
+				var bc: int = tc[s]
+				var bw: int = tp[s]
+				var pts: int = Cards.PTS[bc]
+				for k in range(s + 1, ply + 1):
+					var x: int = tc[k]
+					pts += Cards.PTS[x]
+					var sx: int = Cards.SUIT_OF[x]
+					var sbc: int = Cards.SUIT_OF[bc]
+					if sx == sbc:
+						if Cards.STR[x] > Cards.STR[bc]:
+							bc = x
+							bw = tp[k]
+					elif sx == ts:
+						bc = x
+						bw = tp[k]
+				var gain: int = pts if TEAM[bw] == steam else -pts
+				v = gain + _search(bw, ply + 1, 0, alpha - gain, beta - gain)
+
+			sn[turn] = n
+			hand[n - 1] = last
+			hand[i] = c
+
+			if has_out:
+				out[i] = v
+			elif maximizing:
+				if v > best:
+					best = v
+				if best > alpha:
+					alpha = best
+				if alpha >= beta:
+					break
+			else:
+				if v < best:
+					best = v
+				if best < beta:
+					beta = best
+				if alpha >= beta:
+					break
+		return best
+
+	func solve(w: GameState, team: int) -> int:
+		var tn: int = load_world(w, team)
+		return (w.scores[team] - w.scores[3 - team]) + _search(w.turn, tn, tn, -1000, 1000)
+
+	func solve_root(w: GameState) -> PackedInt32Array:
+		var team: int = TEAM[w.turn]
+		var tn: int = load_world(w, team)
+		var out := PackedInt32Array()
+		out.resize(w.hands[w.turn].size())
+		_search(w.turn, tn, tn, -1000, 1000, out)
+		var base: int = w.scores[team] - w.scores[3 - team]
+		for i in range(out.size()):
+			out[i] += base
+		return out
+
+
+static func solve(w: GameState, team: int) -> int:
+	var s := Solver4.new()
+	return s.solve(w, team)
+
+
+static func solve_root(w: GameState) -> PackedInt32Array:
+	var s := Solver4.new()
+	return s.solve_root(w)
+
+
+static func constraints(g: GameState, me: int) -> Dictionary:
+	var ts: int = g.trump_suit
+	var played_mask := PackedByteArray()
+	played_mask.resize(41)
+	for c in g.played:
+		played_mask[c] = 1
+	var fixed: Dictionary = {}
+	var counts: Array = []
+	if g.deck.is_empty() and played_mask[g.trump_card] == 0:
+		for e in g.history:
+			if e["t"] == "d" and e["c"] == g.trump_card and e["p"] != me:
+				fixed[e["c"]] = e["p"]
+	for t in g.talk:
+		var tp: int = t["p"]
+		if tp != me:
+			var kind: String = t["kind"]
+			if kind == "ace" or kind == "three":
+				var card: int = Cards.id(ts, 1 if kind == "ace" else 3)
+				if played_mask[card] == 0:
+					fixed[card] = tp
+			elif Talk.CLAIM.has(kind):
+				var p_cards: Array[int] = []
+				var d_cnt: int = 0
+				for k in range(t["h"], g.history.size()):
+					var e: Dictionary = g.history[k]
+					if e["p"] == tp:
+						if e["t"] == "p":
+							p_cards.append(e["c"])
+						else:
+							d_cnt += 1
+				counts.append({ "p": tp, "kind": kind, "P": p_cards, "D": d_cnt })
+	return { "fixed": fixed, "counts": counts }
+
+
+static func _count_trumps(list: Array, ts: int) -> int:
+	var cnt: int = 0
+	for c in list:
+		if Cards.SUIT_OF[c] == ts:
+			cnt += 1
+	return cnt
+
+
+static func _count_carichi(list: Array, ts: int) -> int:
+	var cnt: int = 0
+	for c in list:
+		if Talk.is_carico(c, ts):
+			cnt += 1
+	return cnt
+
+
+static func _consistent(w: GameState, cons: Dictionary) -> bool:
+	var ts: int = w.trump_suit
+	for k in cons["counts"]:
+		var h: Array = w.hands[k["p"]]
+		var kind: String = k["kind"]
+		if kind == "trumps":
+			if _count_trumps(h, ts) + _count_trumps(k["P"], ts) < 1:
+				return false
+		elif kind == "none":
+			if _count_trumps(h, ts) > k["D"]:
+				return false
+		elif kind == "carico":
+			if _count_carichi(h, ts) + _count_carichi(k["P"], ts) < 1:
+				return false
+	return true
+
+
+static func determinize(g: GameState, me: int, rng: RandomNumberGenerator, cons: Dictionary = {}) -> GameState:
+	if cons.is_empty():
+		cons = constraints(g, me)
+	var known := PackedByteArray()
+	known.resize(41)
+	for c in g.hands[me]:
+		known[c] = 1
+	for c in g.played:
+		known[c] = 1
+	var deck_n: int = g.deck.size()
+	if deck_n > 0:
+		known[g.trump_card] = 1
+
+	var fixed_by: Array = [[], [], [], [], []]
+	for i in range(1, 5):
+		fixed_by[i] = []
+	for c in cons["fixed"].keys():
+		var s: int = cons["fixed"][c]
+		if known[c] == 0:
+			known[c] = 1
+			fixed_by[s].append(c)
+
+	var pool: Array[int] = []
+	for c in range(1, 41):
+		if known[c] == 0:
+			pool.append(c)
+
+	var w: GameState = null
+	for _try in range(40):
+		Cards.shuffle(pool, rng)
+		w = g.clone(false)
+		var k: int = 0
+		for s in range(1, 5):
+			if s != me:
+				var h: Array = w.hands[s]
+				var fx: Array = fixed_by[s]
+				for i in range(h.size()):
+					if i < fx.size():
+						h[i] = fx[i]
+					else:
+						h[i] = pool[k]
+						k += 1
+		if deck_n > 0:
+			w.deck[0] = g.trump_card
+			for i in range(1, deck_n):
+				w.deck[i] = pool[k]
+				k += 1
+		assert(k == pool.size(), "determinization mismatch")
+		if _consistent(w, cons):
+			return w
+	return w
+
+
+static func _playout(w: GameState, team: int, solver: Solver4) -> int:
+	while true:
+		if w.is_over():
+			return w.scores[team] - w.scores[3 - team]
+		if w.deck.is_empty():
+			return solver.solve(w, team)
+		var p: int = w.turn
+		w.play(p, medium(w, p))
+		if w.table.size() == 4:
+			w.resolve()
+			w.draw_phase()
+	return 0
+
+
+static func sample_choice(g: GameState, p: int, rng: RandomNumberGenerator, opts: Dictionary) -> Dictionary:
+	var hand: Array = g.hands[p]
+	var cnt: int = hand.size()
+	if cnt <= 1:
+		return { "choice": 0, "samples": 0 }
+
+	var team: int = TEAM[p]
+	var cons: Dictionary = constraints(g, p)
+	var totals := PackedFloat64Array()
+	totals.resize(cnt)
+	var solver := Solver4.new()
+
+	var max_samples: int = opts.get("samples", opts.get("max_samples", 9999999))
+	var budget: float = opts.get("budget", -1.0)
+	var min_samples: int = opts.get("min_samples", 24)
+	var start_usec: int = Time.get_ticks_usec()
+	var samples: int = 0
+
+	while true:
+		var world: GameState = determinize(g, p, rng, cons)
+		if g.deck.is_empty():
+			var vals: PackedInt32Array = solver.solve_root(world)
+			for i in range(cnt):
+				totals[i] += float(vals[i])
+		else:
+			for i in range(cnt):
+				var w: GameState = world.clone(false)
+				w.play(p, i)
+				if w.table.size() == 4:
+					w.resolve()
+					w.draw_phase()
+				totals[i] += float(_playout(w, team, solver))
+		samples += 1
+		if samples >= max_samples:
+			break
+		if budget > 0.0:
+			var elapsed: float = float(Time.get_ticks_usec() - start_usec) / 1_000_000.0
+			if elapsed >= budget and samples >= min_samples:
+				break
+
+	var best: float = -INF
+	var bi: int = 0
+	for i in range(cnt):
+		if totals[i] > best:
+			best = totals[i]
+			bi = i
+	return { "choice": bi, "samples": samples }
+
+
+static func choose(g: GameState, p: int, level: String, rng: RandomNumberGenerator = null, budget_override: float = -1.0) -> int:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var hand: Array = g.hands[p]
+	if hand.size() <= 1:
+		return 0
+	if level != "easy" and not g.table.is_empty():
+		var req: String = partner_request(g, p)
+		if req == "low":
+			return _discard_idx(hand, g.trump_suit)
+		if req == "load" and TEAM[g.trick_winner()] == TEAM[p]:
+			return _load_idx(hand, g.trump_suit)
+	if level == "easy":
+		return easy(g, p, rng)
+	if level == "medium":
+		return medium(g, p)
+	if level == "insane":
+		var b: float = budget_override if budget_override > 0.0 else INSANE_BUDGET
+		return sample_choice(g, p, rng, { "budget": b, "min_samples": 24 })["choice"]
+	return sample_choice(g, p, rng, { "samples": HARD_SAMPLES })["choice"]
+
+
+static func _said_recently(g: GameState, p: int, kind: String, tricks: int) -> bool:
+	for k in range(g.talk.size() - 1, -1, -1):
+		var t: Dictionary = g.talk[k]
+		if g.trick_no - t["trick"] >= tricks:
+			return false
+		if t["p"] == p and t["kind"] == kind:
+			return true
+	return false
+
+
+static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumberGenerator = null) -> String:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	if g.spoke_this_trick(p):
+		return ""
+	var hand: Array = g.hands[p]
+	var c: int = hand[idx]
+	var ts: int = g.trump_suit
+	var n_tab: int = g.table.size()
+
+	var kept: Array = []
+	for k in range(hand.size()):
+		if k != idx:
+			kept.append(hand[k])
+
+	var claimable := func(kind: String) -> bool:
+		if not Talk.allowed(g, p, kind):
+			return false
+		if Talk.CLAIM.has(kind) and not Talk.is_true(kind, kept, ts):
+			return false
+		return true
+
+	if level == "easy":
+		if rng.randf() < 0.2:
+			var opts: Array[String] = []
+			for k in Talk.KINDS:
+				if Talk.CLAIM.has(k) and claimable.call(k):
+					opts.append(k)
+			if not opts.is_empty():
+				return opts[rng.randi_range(0, opts.size() - 1)]
+		return ""
+
+	if n_tab <= 1 and not hand.is_empty():
+		var wins_now: bool = (n_tab == 0) or Cards.beats(c, g.trick_winner_card(), ts)
+		if wins_now and holds(c, g, p):
+			return "load"
+		if n_tab == 0 and Cards.PTS[c] == 0 and rng.randf() < 0.35:
+			return "low"
+
+	for k in ["ace", "three"]:
+		if not g.deck.is_empty() and claimable.call(k):
+			return k
+
+	if not g.deck.is_empty() and rng.randf() < 0.2:
+		var opts: Array[String] = []
+		for k in ["trumps", "none", "carico"]:
+			if claimable.call(k) and not _said_recently(g, p, k, 4):
+				opts.append(k)
+		if not opts.is_empty():
+			return opts[rng.randi_range(0, opts.size() - 1)]
+	return ""

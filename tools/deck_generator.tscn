@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tools/deck_generator.gd" id="1"]
+[ext_resource type="Script" path="res://tools/deck_painter.gd" id="2"]
+
+[node name="DeckGenerator" type="Node"]
+script = ExtResource("1")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(480, 800)
+render_target_update_mode = 4
+
+[node name="DeckPainter" type="Node2D" parent="SubViewport"]
+script = ExtResource("2")

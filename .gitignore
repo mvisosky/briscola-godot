@@ -1,0 +1,55 @@
+# godot
+.godot/
+release/
+*.tmp
+*.log
+*.apk
+*.aab
+*.import.tmp
+
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export outputs
+*.exe
+# Uncomment if your project does not version PCK files as runtime dependencies.
+# *.pck
+
+# Android - Release signing & sensitive files
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+.env
+.env.*
+google-services.json
+*service-account*.json
+
+# Steamworks / SteamPipe build artifacts
+**/BuildOutput/
+**/output/
+**/content/
+*.vdf.bak
+
+# Steamworks SDK tools (if placed inside the repo)
+sdk/tools/ContentBuilder/builder*/
+sdk/tools/ContentBuilder/content/
+sdk/tools/ContentBuilder/output/

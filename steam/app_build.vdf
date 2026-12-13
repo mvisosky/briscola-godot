@@ -1,0 +1,16 @@
+"AppBuild"
+{
+	// Replace 000000 with your Steam AppID from Steamworks partner portal
+	"AppID" "000000"
+	"Desc" "Briscola - Windows x64 Steam Release"
+	"BuildOutput" "..\steam_output\"
+	"ContentRoot" "..\steam-depot\"
+	"SetLive" ""
+	"Preview" "0"
+	"Local" ""
+	"Depots"
+	{
+		// Replace 000001 with your Windows DepotID
+		"000001" "depot_build.vdf"
+	}
+}

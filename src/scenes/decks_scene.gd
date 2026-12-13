@@ -1,0 +1,488 @@
+extends Node2D
+## Dedicated Deck Styles screen: showcases all 11 regional Italian & illustrated card styles inside
+## a filterable, scrollable catalog with 8 sample cards per deck and quick selection.
+
+const GOLD := Color(0.96, 0.82, 0.42)
+const CREAM := Color(0.98, 0.95, 0.86)
+const DIM := Color(0.80, 0.86, 0.80)
+
+const FILTERS := [
+	{ "id": "all", "label": "All", "flag": "", "tip": "All deck styles" },
+	{ "id": "house", "label": "", "flag": "EARTH", "tip": "Original house deck" },
+	{ "id": "italian", "label": "", "flag": "IT", "tip": "Italian-suited decks" },
+	{ "id": "spanish", "label": "", "flag": "ES", "tip": "Spanish-suited decks" },
+	{ "id": "french", "label": "", "flag": "FR", "tip": "French-suited decks" },
+	{ "id": "german", "label": "", "flag": "DE", "tip": "German-suited decks" },
+]
+
+var _main: Node = null
+var _ui: Control = null
+var _scroll_clip: Control = null
+var _list_canvas: Control = null
+
+var _filter_id: String = "all"
+var _scroll_y: float = 0.0
+var _max_scroll: float = 0.0
+var _list_top: float = 114.0
+var _list_h: float = 602.0
+var _list_x: float = 50.0
+var _list_w: float = 1180.0
+var _row_rects: Array[Dictionary] = []
+
+var _drag_active: bool = false
+var _drag_moved: bool = false
+var _drag_start_y: float = 0.0
+var _drag_last_y: float = 0.0
+
+var _sb_dragging: bool = false
+var _sb_hover: bool = false
+var _sb_drag_offset: float = 0.0
+
+
+func enter(main_node: Node, _params: Dictionary = {}) -> void:
+	_main = main_node
+	SteamBridge.set_rich_presence("Browsing Card Decks")
+	LayoutMetrics.layout_changed.connect(_rebuild)
+	AppSettings.deck_changed.connect(_on_deck_changed)
+	_build()
+
+
+func _on_deck_changed(_id: String) -> void:
+	_rebuild()
+
+
+func _exit_tree() -> void:
+	if LayoutMetrics.layout_changed.is_connected(_rebuild):
+		LayoutMetrics.layout_changed.disconnect(_rebuild)
+	if AppSettings.deck_changed.is_connected(_on_deck_changed):
+		AppSettings.deck_changed.disconnect(_on_deck_changed)
+
+
+func _rebuild() -> void:
+	if is_inside_tree():
+		_build()
+
+
+func _filtered_styles() -> Array[Dictionary]:
+	var all := DeckManager.get_styles()
+	if _filter_id == "all":
+		return all
+	var out: Array[Dictionary] = []
+	for s in all:
+		var fam: String = String(s.get("family", ""))
+		if fam == _filter_id:
+			out.append(s)
+	return out
+
+
+func _filter_count(fid: String) -> int:
+	var all := DeckManager.get_styles()
+	if fid == "all":
+		return all.size()
+	var n: int = 0
+	for s in all:
+		var fam: String = String(s.get("family", ""))
+		if fam == fid:
+			n += 1
+	return n
+
+
+func _build() -> void:
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	_row_rects.clear()
+	_sb_dragging = false
+	_sb_hover = false
+
+	_ui = Control.new()
+	_ui.position = Vector2(LayoutMetrics.left, LayoutMetrics.top)
+	_ui.size = Vector2(LayoutMetrics.right - LayoutMetrics.left, LayoutMetrics.bottom - LayoutMetrics.top)
+	_ui.mouse_filter = Control.MOUSE_FILTER_STOP
+	_ui.draw.connect(_draw_chrome)
+	_ui.gui_input.connect(_on_chrome_input)
+	add_child(_ui)
+
+	var ox: float = -LayoutMetrics.left
+	var oy: float = -LayoutMetrics.top
+	var pf := LayoutMetrics.phone_factor
+	var ex := LayoutMetrics.extra_x
+
+	# Top filter pills (only show filters with decks)
+	var active_filters: Array[Dictionary] = []
+	for fspec in FILTERS:
+		var f_id: String = fspec["id"]
+		if f_id == "all" or _filter_count(f_id) > 0:
+			active_filters.append(fspec)
+	if _filter_id != "all" and _filter_count(_filter_id) == 0:
+		_filter_id = "all"
+
+	var pill_h := roundf(34.0 + 6.0 * pf)
+	var pill_gap := 12.0
+	var pill_w := roundf(118.0 + 18.0 * pf)
+	var total_fw := float(active_filters.size()) * pill_w + float(maxi(0, active_filters.size() - 1)) * pill_gap
+	var fx := 640.0 + ox - total_fw * 0.5
+	var fy := 66.0 + oy
+	for fspec in active_filters:
+		var fid: String = fspec["id"]
+		var cnt: int = _filter_count(fid)
+		var is_sel := (fid == _filter_id)
+		var fb := StyledButton.new()
+		fb.flag_code = fspec["flag"]
+		fb.label = ("%s (%d)" % [fspec["label"], cnt]) if not String(fspec["label"]).is_empty() else ("(%d)" % cnt)
+		fb.tooltip_text = fspec["tip"]
+		fb.position = Vector2(fx, fy)
+		fb.size = Vector2(pill_w, pill_h)
+		fb.font_size = int(roundf(16.0 + 3.0 * pf))
+		fb.base_color = Color(0.16, 0.38, 0.20) if is_sel else Color(0.10, 0.16, 0.14)
+		fb.clicked.connect(func():
+			if _filter_id != fid:
+				_filter_id = fid
+				_scroll_y = 0.0
+				_build()
+		)
+		_ui.add_child(fb)
+		fx += pill_w + pill_gap
+
+	# Scroll viewport
+	var panel_w: float = minf(1360.0, 1180.0 + ex * 1.4)
+	var px: float = 640.0 - panel_w * 0.5 + ox
+	_list_top = 114.0 + oy
+	_list_h = 602.0
+	_list_x = px
+	_list_w = panel_w - 18.0
+
+	_scroll_clip = Control.new()
+	_scroll_clip.position = Vector2(_list_x, _list_top)
+	_scroll_clip.size = Vector2(_list_w, _list_h)
+	_scroll_clip.clip_contents = true
+	_scroll_clip.mouse_filter = Control.MOUSE_FILTER_PASS
+	_ui.add_child(_scroll_clip)
+
+	var shown := _filtered_styles()
+	var row_h: float = 142.0 if not LayoutMetrics.is_mobile else 148.0
+	var gap_y: float = 12.0
+	var total_h: float = maxf(_list_h, float(shown.size()) * row_h + maxf(0.0, float(shown.size() - 1)) * gap_y)
+	_max_scroll = maxf(0.0, total_h - _list_h)
+	_scroll_y = clampf(_scroll_y, 0.0, _max_scroll)
+
+	_list_canvas = Control.new()
+	_list_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_list_canvas.position = Vector2(0.0, -_scroll_y)
+	_list_canvas.size = Vector2(_list_w, total_h)
+	_list_canvas.mouse_filter = Control.MOUSE_FILTER_PASS
+	_list_canvas.draw.connect(_draw_rows)
+	_list_canvas.gui_input.connect(_on_list_input)
+	_scroll_clip.add_child(_list_canvas)
+
+	for i in range(shown.size()):
+		var st: Dictionary = shown[i]
+		var sid: String = st["id"]
+		var ry: float = float(i) * (row_h + gap_y)
+		var rect := Rect2(0.0, ry, _list_w, row_h)
+		_row_rects.append({ "rect": rect, "id": sid, "style": st })
+
+		var is_active: bool = (sid == DeckManager.current_id)
+		var sel_btn := StyledButton.new()
+		sel_btn.label = "Selected" if is_active else "Use Deck"
+		sel_btn.position = Vector2(18.0, ry + row_h - 42.0)
+		sel_btn.size = Vector2(126.0, 32.0)
+		sel_btn.font_size = 15
+		sel_btn.base_color = Color(0.16, 0.38, 0.20) if is_active else Color(0.12, 0.22, 0.30)
+		sel_btn.clicked.connect(func(): AppSettings.set_deck(sid))
+		_list_canvas.add_child(sel_btn)
+
+		var view_btn := StyledButton.new()
+		view_btn.label = "View 40"
+		view_btn.position = Vector2(154.0, ry + row_h - 42.0)
+		view_btn.size = Vector2(110.0, 32.0)
+		view_btn.font_size = 15
+		view_btn.base_color = Color(0.28, 0.22, 0.14)
+		view_btn.clicked.connect(func(): _main.open_gallery(sid))
+		_list_canvas.add_child(view_btn)
+
+	# Bottom Back button
+	var bw: float = roundf(210.0 + 40.0 * pf)
+	var bh: float = roundf(46.0 + 8.0 * pf)
+	var back_btn := StyledButton.new()
+	back_btn.label = "Back to Menu"
+	back_btn.position = Vector2(640.0 + ox - bw * 0.5, 730.0 + oy)
+	back_btn.size = Vector2(bw, bh)
+	back_btn.font_size = int(roundf(21.0 + 4.0 * pf))
+	back_btn.base_color = Color(0.45, 0.07, 0.10)
+	back_btn.clicked.connect(func(): _main.switch_scene("menu"))
+	_ui.add_child(back_btn)
+
+
+func _set_scroll(val: float) -> void:
+	var clamped := clampf(val, 0.0, _max_scroll)
+	if not is_equal_approx(clamped, _scroll_y):
+		_scroll_y = clamped
+		if _list_canvas != null:
+			_list_canvas.position.y = -_scroll_y
+			_list_canvas.queue_redraw()
+		if _ui != null:
+			_ui.queue_redraw()
+
+
+func _scrollbar_geom() -> Dictionary:
+	var track_x := _list_x + _list_w + 6.0
+	var track_w := 10.0
+	var track := Rect2(track_x, _list_top, track_w, _list_h)
+	var hit := Rect2(_list_x + _list_w, _list_top, 24.0, _list_h)
+	var view_frac := _list_h / maxf(1.0, _list_h + _max_scroll)
+	var thumb_h := maxf(40.0, _list_h * view_frac)
+	var span := maxf(1.0, _list_h - thumb_h)
+	var frac := (_scroll_y / _max_scroll) if _max_scroll > 0.0 else 0.0
+	var thumb_y := _list_top + frac * span
+	var thumb := Rect2(track_x, thumb_y, track_w, thumb_h)
+	return { "track": track, "hit": hit, "thumb": thumb, "thumb_h": thumb_h }
+
+
+func _set_scroll_from_thumb_y(new_thumb_y: float) -> void:
+	if _max_scroll <= 1.0:
+		return
+	var g := _scrollbar_geom()
+	var span := maxf(1.0, _list_h - float(g["thumb_h"]))
+	var t := clampf((new_thumb_y - _list_top) / span, 0.0, 1.0)
+	_set_scroll(t * _max_scroll)
+
+
+func _begin_scrollbar_press(local_pos: Vector2) -> bool:
+	if _max_scroll <= 1.0:
+		return false
+	var g := _scrollbar_geom()
+	var hit: Rect2 = g["hit"]
+	if not hit.has_point(local_pos):
+		return false
+	var thumb: Rect2 = g["thumb"]
+	var thumb_h: float = float(g["thumb_h"])
+	if local_pos.y >= thumb.position.y - 4.0 and local_pos.y <= thumb.end.y + 4.0:
+		_sb_drag_offset = local_pos.y - thumb.position.y
+	else:
+		_sb_drag_offset = thumb_h * 0.5
+		_set_scroll_from_thumb_y(local_pos.y - _sb_drag_offset)
+	_sb_dragging = true
+	if _ui != null:
+		_ui.queue_redraw()
+	return true
+
+
+func _input(event: InputEvent) -> void:
+	if not _sb_dragging or _ui == null or not is_inside_tree():
+		return
+	if event is InputEventMouseMotion:
+		var local_pos: Vector2 = _ui.get_global_transform_with_canvas().affine_inverse() * event.position
+		_set_scroll_from_thumb_y(local_pos.y - _sb_drag_offset)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_sb_dragging = false
+		_ui.queue_redraw()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag:
+		var local_pos: Vector2 = _ui.get_global_transform_with_canvas().affine_inverse() * event.position
+		_set_scroll_from_thumb_y(local_pos.y - _sb_drag_offset)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch and not event.pressed:
+		_sb_dragging = false
+		_ui.queue_redraw()
+		get_viewport().set_input_as_handled()
+
+
+func _on_chrome_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_set_scroll(_scroll_y - 68.0)
+			_ui.accept_event()
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_set_scroll(_scroll_y + 68.0)
+			_ui.accept_event()
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				if _begin_scrollbar_press(event.position):
+					_ui.accept_event()
+			elif _sb_dragging:
+				_sb_dragging = false
+				_ui.queue_redraw()
+				_ui.accept_event()
+	elif event is InputEventMouseMotion:
+		if _sb_dragging:
+			_set_scroll_from_thumb_y(event.position.y - _sb_drag_offset)
+			_ui.accept_event()
+		else:
+			var new_hov: bool = _max_scroll > 1.0 and (_scrollbar_geom()["hit"] as Rect2).has_point(event.position)
+			if new_hov != _sb_hover:
+				_sb_hover = new_hov
+				_ui.queue_redraw()
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			if _begin_scrollbar_press(event.position):
+				_ui.accept_event()
+		elif _sb_dragging:
+			_sb_dragging = false
+			_ui.queue_redraw()
+			_ui.accept_event()
+	elif event is InputEventScreenDrag and _sb_dragging:
+		_set_scroll_from_thumb_y(event.position.y - _sb_drag_offset)
+		_ui.accept_event()
+
+
+func _on_list_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			_set_scroll(_scroll_y - 68.0)
+			_list_canvas.accept_event()
+			return
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			_set_scroll(_scroll_y + 68.0)
+			_list_canvas.accept_event()
+			return
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				_drag_active = true
+				_drag_moved = false
+				_drag_start_y = event.global_position.y
+				_drag_last_y = event.global_position.y
+			else:
+				if _drag_active and not _drag_moved:
+					for rr in _row_rects:
+						if (rr["rect"] as Rect2).has_point(event.position):
+							AppSettings.set_deck(rr["id"])
+							break
+				_drag_active = false
+			_list_canvas.accept_event()
+	elif event is InputEventMouseMotion and _drag_active:
+		var dy: float = event.global_position.y - _drag_last_y
+		_drag_last_y = event.global_position.y
+		if absf(event.global_position.y - _drag_start_y) > 8.0:
+			_drag_moved = true
+		if _drag_moved:
+			_set_scroll(_scroll_y - dy)
+		_list_canvas.accept_event()
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			_drag_active = true
+			_drag_moved = false
+			_drag_start_y = event.position.y
+			_drag_last_y = event.position.y
+		else:
+			if _drag_active and not _drag_moved:
+				for rr in _row_rects:
+					if (rr["rect"] as Rect2).has_point(event.position):
+						AppSettings.set_deck(rr["id"])
+						break
+			_drag_active = false
+		_list_canvas.accept_event()
+	elif event is InputEventScreenDrag and _drag_active:
+		var dy: float = event.position.y - _drag_last_y
+		_drag_last_y = event.position.y
+		if absf(event.position.y - _drag_start_y) > 8.0:
+			_drag_moved = true
+		if _drag_moved:
+			_set_scroll(_scroll_y - dy)
+		_list_canvas.accept_event()
+
+
+func _draw_chrome() -> void:
+	var ox: float = -LayoutMetrics.left
+	var oy: float = -LayoutMetrics.top
+	var font := ThemeDB.fallback_font
+	var pf := LayoutMetrics.phone_factor
+
+	DrawUtils.draw_text_centered(_ui, font, int(roundf(40.0 + 6.0 * pf)), "Card Deck Styles", Rect2(640 + ox - 450, 10 + oy, 900, 50), GOLD, true)
+
+	if _max_scroll > 1.0:
+		var g := _scrollbar_geom()
+		var track: Rect2 = g["track"]
+		var thumb: Rect2 = g["thumb"]
+		DrawUtils.draw_round_rect_fill(_ui, track, 5.0, Color(0, 0, 0, 0.40))
+		DrawUtils.draw_round_rect_line(_ui, track, 5.0, Color(0.86, 0.68, 0.28, 0.28), 1.0)
+		var thumb_col := Color(1.0, 0.92, 0.58) if (_sb_dragging or _sb_hover) else GOLD
+		DrawUtils.draw_round_rect_fill(_ui, thumb, 5.0, thumb_col)
+
+		DrawUtils.draw_text_centered(_ui, font, 13, "Drag scrollbar, scroll wheel, or Up/Down to browse all %d styles" % _row_rects.size(), Rect2(640 + ox - 320, 778 + oy, 640, 20), Color(1, 1, 1, 0.45))
+
+
+func _draw_rows() -> void:
+	var font := ThemeDB.fallback_font
+	var sample_cards := [0, Cards.id(2, 1), Cards.id(1, 3), Cards.id(3, 5), Cards.id(4, 7), Cards.id(2, 8), Cards.id(3, 9), Cards.id(1, 10)]
+
+	for rr in _row_rects:
+		var r: Rect2 = rr["rect"]
+		if r.end.y < _scroll_y - 20.0 or r.position.y > _scroll_y + _list_h + 20.0:
+			continue
+		var sid: String = rr["id"]
+		var st: Dictionary = rr["style"]
+		var active := (sid == DeckManager.current_id)
+
+		DrawUtils.draw_round_rect_fill(_list_canvas, r, 12.0, Color(0.05, 0.14, 0.09, 0.88) if active else Color(0.03, 0.08, 0.05, 0.72))
+		DrawUtils.draw_round_rect_line(_list_canvas, r, 12.0, GOLD if active else Color(0.86, 0.68, 0.28, 0.45), 2.5 if active else 1.5)
+
+		var info_w: float = 282.0
+		# Country flag badge + optional ACTIVE pill on top right of info column
+		var flag_w := 32.0
+		var flag_h := 21.0
+		var flag_x := r.position.x + info_w - flag_w - 8.0
+		DrawUtils.draw_flag(_list_canvas, DeckStyles.country_code(sid), Rect2(flag_x, r.position.y + 12, flag_w, flag_h))
+		var act_x := flag_x - 66.0
+		if active:
+			var act_w := 60.0
+			act_x = flag_x - act_w - 6.0
+			DrawUtils.draw_round_rect_fill(_list_canvas, Rect2(act_x, r.position.y + 12, act_w, flag_h), 6.0, Color(0.16, 0.44, 0.22))
+			DrawUtils.draw_text_centered(_list_canvas, font, 11, "ACTIVE", Rect2(act_x, r.position.y + 12, act_w, flag_h), CREAM)
+
+		var title_max_w: float = (act_x if active else flag_x) - (r.position.x + 18.0) - 8.0
+		var title_sz: int = 23
+		while title_sz > 14 and font.get_string_size(st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_sz).x > title_max_w:
+			title_sz -= 1
+		var title_by: float = r.position.y + 10.0 + (font.get_height(23) - font.get_height(title_sz)) * 0.5 + font.get_ascent(title_sz)
+		_list_canvas.draw_string(font, Vector2(r.position.x + 18, title_by), st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_sz, GOLD if active else CREAM)
+
+		var blurb_lines := StyledButton._wrap_text(font, st["blurb"], 13, info_w - 28.0)
+		var by: float = r.position.y + 42.0
+		for ln in blurb_lines:
+			_list_canvas.draw_string(font, Vector2(r.position.x + 18, by + font.get_ascent(13)), ln, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, DIM)
+			by += font.get_height(13)
+
+		var cards_x0: float = r.position.x + info_w + 14.0
+		var cards_avail: float = r.size.x - info_w - 28.0
+		var card_h: float = r.size.y - 16.0
+		var card_w: float = minf(card_h / DeckManager.CARD_RATIO, (cards_avail - 7.0 * 10.0) / 8.0)
+		card_h = card_w * DeckManager.CARD_RATIO
+		var step_x: float = (cards_avail - card_w) / 7.0
+		var cy: float = r.position.y + r.size.y * 0.5
+
+		var soft_tex: Texture2D = DeckManager.get_soft_card_tex()
+		for k in range(sample_cards.size()):
+			var cid: int = sample_cards[k]
+			var tex: Texture2D = DeckManager.get_preview_face(cid, sid) if cid > 0 else DeckManager.get_preview_back(sid)
+			if tex != null:
+				var cx: float = cards_x0 + float(k) * step_x + card_w * 0.5
+				var card_rect := Rect2(cx - card_w * 0.5, cy - card_h * 0.5, card_w, card_h)
+				var sh_rect := Rect2(card_rect.position + Vector2(2.0, 4.0), card_rect.size)
+				if soft_tex != null:
+					_list_canvas.draw_texture_rect(soft_tex, DeckManager.shadow_card_rect(sh_rect), false, Color(0, 0, 0, 0.36))
+				else:
+					DrawUtils.draw_round_rect_fill(_list_canvas, sh_rect, 6.0, Color(0, 0, 0, 0.3))
+				_list_canvas.draw_texture_rect(tex, DeckManager.padded_card_rect(card_rect), false)
+
+
+func handle_key(key: Key) -> bool:
+	match key:
+		KEY_ESCAPE:
+			_main.switch_scene("menu")
+		KEY_UP:
+			_set_scroll(_scroll_y - 154.0)
+		KEY_DOWN:
+			_set_scroll(_scroll_y + 154.0)
+		KEY_PAGEUP:
+			_set_scroll(_scroll_y - _list_h * 0.85)
+		KEY_PAGEDOWN:
+			_set_scroll(_scroll_y + _list_h * 0.85)
+		KEY_HOME:
+			_set_scroll(0.0)
+		KEY_END:
+			_set_scroll(_max_scroll)
+		_:
+			return false
+	return true
