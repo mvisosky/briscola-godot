@@ -19,6 +19,10 @@
     Send-Swipe <x1> <y1> <x2> <y2> [<ms>]
     Send-PlayfieldTap <x> <y>          tap a point given in the game's playfield coordinates
     Get-GameLog [-Lines 60] [-ErrorsOnly]
+    Get-DeviceLoad                     load average and free memory; a thrashing emulator answers 10 s late
+    Set-DeviceDisplaySize 1080x1920    act as a screen of another size (9:16 store screenshots)
+    Reset-DeviceDisplaySize            undo that; always run it when finished
+    ConvertTo-StorePng <src> <dest>    copy a screenshot as 24-bit PNG without alpha, for Play Console
 
   Every adb call has a time limit: adb waits forever on a frozen emulator.
 #>
@@ -176,6 +180,32 @@ function Wait-Game([int]$TimeoutSec = 90, [double]$SettleSec = 2) {
   return $ready
 }
 
+# Makes the emulator behave as a screen of another size, e.g. 1080x1920 for 9:16 store screenshots.
+# Screenshots and touch coordinates both follow the new size. The game must be relaunched
+# afterwards. Always undo it with Reset-DeviceDisplaySize when done: the override survives a
+# restart of the emulator.
+function Set-DeviceDisplaySize([Parameter(Mandatory)][ValidatePattern('^\d+x\d+$')][string]$Size) {
+  [void](Invoke-DeviceAdb shell wm size $Size)
+  Start-Sleep -Seconds 2
+  Write-Host "Display size of '$Avd' is now $Size. Relaunch the game, and run Reset-DeviceDisplaySize when finished."
+}
+
+function Reset-DeviceDisplaySize {
+  [void](Invoke-DeviceAdb shell wm size reset)
+  Start-Sleep -Seconds 2
+  Write-Host "Display size of '$Avd' is back to: $((Invoke-DeviceAdb shell wm size) -replace '\s+', ' ')"
+}
+
+# How busy the emulator is. A 1-minute load average well above the number of cores (4 on these
+# AVDs), or almost no free memory, means it is thrashing: taps then take 10 s to show and every
+# screenshot is stale. Reboot it (Invoke-DeviceAdb reboot, then ./emulator.ps1 <avd> -Action Start).
+function Get-DeviceLoad {
+  $load = (Invoke-DeviceAdb shell cat /proc/loadavg) -split '\s+'
+  $mem = Invoke-DeviceAdb shell cat /proc/meminfo
+  $avail = if ($mem -match 'MemAvailable:\s+(\d+)') { [math]::Round([double]$Matches[1] / 1024) } else { -1 }
+  [pscustomobject]@{ Load1Min = [double]$load[0]; Load5Min = [double]$load[1]; MemAvailableMB = $avail }
+}
+
 function Send-Tap([int]$X, [int]$Y) { [void](Invoke-DeviceAdb shell input tap $X $Y) }
 
 function Send-Hold([int]$X, [int]$Y, [int]$Ms = 1500) { [void](Invoke-DeviceAdb shell input swipe $X $Y $X $Y $Ms) }
@@ -240,6 +270,23 @@ function Save-Screenshot([Parameter(Mandatory)][string]$Name, [switch]$Grid) {
     return $gridFile
   }
   return $file
+}
+
+# Saves a copy of a screenshot as a 24-bit PNG with no alpha channel. Android screenshots carry an
+# alpha channel; Play Console's listing asks for JPEG or 24-bit PNG without one.
+function ConvertTo-StorePng([Parameter(Mandatory)][string]$Source, [Parameter(Mandatory)][string]$Destination) {
+  Add-Type -AssemblyName System.Drawing
+  $src = [System.Drawing.Image]::FromFile((Resolve-Path $Source).Path)
+  try {
+    $bmp = [System.Drawing.Bitmap]::new($src.Width, $src.Height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.DrawImageUnscaled($src, 0, 0)
+    $g.Dispose()
+  } finally { $src.Dispose() }
+  $Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+  New-Item -ItemType Directory -Force (Split-Path $Destination -Parent) | Out-Null
+  $bmp.Save($Destination, [System.Drawing.Imaging.ImageFormat]::Png)
+  $bmp.Dispose()
 }
 
 # The game's log lines (Godot prints, script errors, engine errors, crashes), newest last.

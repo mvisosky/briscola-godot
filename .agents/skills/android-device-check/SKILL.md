@@ -93,7 +93,13 @@ One action, one look, until a sequence is known to work; then it can be chained.
 | `Get-GameLog [-ErrorsOnly]` | The game's log for this run: prints, script errors, engine errors. |
 | `Invoke-DeviceAdb ...` | Any other adb command against this emulator, with a time limit. |
 
-Timing: the deal at the start of a game takes several seconds, and each opponent thinks before playing. Wait, then look, instead of capturing mid-animation.
+Timing: the deal at the start of a game takes several seconds, and each opponent thinks before playing. Wait, then look, instead of capturing mid-animation. To catch a moment that passes quickly (cards on the table, a speech bubble), take a burst of screenshots half a second apart and keep the best frame.
+
+Playing a whole game by taps:
+
+- A tap just left of the centre of the hand row hits a card whether three, two or one are held, so one coordinate plays the whole game. Allow about 6 seconds per trick.
+- At 61 points the game stops and asks "End now" or "Play it out". Nothing else responds until one is tapped.
+- The game's `--autoplay` option cannot be switched on here: parameters passed to the launcher activity are ignored. A game played by blind taps takes about 2.5 minutes and is a coin flip even against the Easy opponent, so a winning result screen can take more than one game.
 
 ### 5. What to check
 
@@ -118,6 +124,7 @@ Close the game when done: left running, it uses enough CPU to fail the benchmark
 ## Things that go wrong
 
 - **A command reports that the emulator did not answer:** the emulator is frozen. `./emulator.ps1 <avd> -Action Stop -Force`, then start it again.
+- **Taps seem to do nothing, or the screen shows the result of the previous tap:** the emulator is short of memory and thrashing, which happens after it has been up for hours. Screenshots then take 3-4 seconds instead of under one, and a tap takes about 10 seconds to show. Check `Get-DeviceLoad`: a 1-minute load far above 4, or little free memory, confirms it. Reboot Android inside the emulator with `Invoke-DeviceAdb reboot`, then `./emulator.ps1 <avd> -Action Start` to wait for it. Do not work around it with longer waits, and do not conclude that coordinates are wrong.
 - **`Wait-Game` warns that there is no ready line:** take a screenshot. A splash screen means the game is stuck loading, so read `Get-GameLog`. A normal menu means the APK is older than the ready line; rebuild it.
 - **Nothing happens on a tap:** take a grid screenshot and re-read the coordinates before deciding the game is at fault. A wrong coordinate is the usual cause.
 - **A white bar at the top centre of a tablet screenshot:** that is Android's own window handle, drawn over the game. Relaunch the game (`./emulator.ps1 medium_tablet -Action Launch`) and retake the shot.
@@ -129,7 +136,22 @@ Close the game when done: left running, it uses enough CPU to fail the benchmark
 
 `01-menu`, `02-how-to-play`, `03-card-decks`, `04-deck-gallery`, `05-options`, `06-game-1v1`, `07-card-tracker`, `08-game-2v2`, `09-table-talk`, `10-result`
 
-Capture into a folder outside the project, check every image, then copy the set over the old files. `docs/` has a `.gdignore`, so its images are not packed into builds; keep that file. The result screen needs a complete game: hold the empty table to speed it up.
+Capture into a folder outside the project, check every image, then copy the set over the old files. `docs/` has a `.gdignore`, so its images are not packed into builds; keep that file. The result screen needs a complete game.
+
+### Play Store set (9:16)
+
+`docs/screenshots/phone-9x16` holds the same ten shots at 1080x1920, for the Play listing, which wants phone screenshots at 9:16 as JPEG or 24-bit PNG without alpha. The phone emulator's own screen is 9:20, so make it act as a 9:16 one for the capture:
+
+```powershell
+. .agents/skills/android-device-check/scripts/device.ps1 -Avd medium_phone -OutDir C:\Temp\briscola-device\store
+Set-DeviceDisplaySize 1080x1920
+./emulator.ps1 medium_phone -Action Launch
+Wait-Game                      # should now report: phone layout, canvas 720x1280
+# ... drive and capture as usual; screenshots and tap coordinates are both in 1080x1920 ...
+Reset-DeviceDisplaySize        # always: the override outlives a restart of the emulator
+```
+
+Then convert each kept shot with `ConvertTo-StorePng <shot> docs\screenshots\phone-9x16\<name>.png`. This is also the shortest phone canvas the game supports, so anything cramped shows here first: look at each shot before keeping it.
 
 ## Reporting
 
