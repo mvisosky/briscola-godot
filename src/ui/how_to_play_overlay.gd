@@ -30,6 +30,20 @@ var players_n: int = 2
 var _panel_rect: Rect2 = Rect2(170, 40, 940, 720)
 var _close_btn: StyledButton
 
+# Phone portrait metrics
+const P_BODY_TOP := 86.0
+const P_TEXT_X := 50.0
+const P_RULE_GAP := 12.0
+var _body_sz: int = 26
+
+
+## Height of the wrapped rules list at a given body size (portrait fitting).
+func _rules_height(font: Font, sz: int, text_w: float) -> float:
+	var h: float = 0.0
+	for line in _build_rules(players_n):
+		h += float(StyledButton._wrap_text(font, line, sz, text_w).size()) * font.get_height(sz) + P_RULE_GAP
+	return h
+
 
 func _ready() -> void:
 	visible = false
@@ -107,6 +121,20 @@ func _build() -> void:
 
 	var cw: float = floorf(220.0 + 50.0 * pf) if LayoutMetrics.is_mobile else 180.0
 	var ch: float = roundf(58.0 + 10.0 * pf) if LayoutMetrics.is_mobile else 48.0
+	if LayoutMetrics.is_portrait:
+		# Near-full-screen panel; the body text steps down from 26 until every rule fits, and the
+		# panel shrinks to its content on taller phones.
+		var font := ThemeDB.fallback_font
+		var p_w: float = LayoutMetrics.width - 32.0
+		var avail_h: float = LayoutMetrics.height - 32.0
+		cw = 290.0
+		ch = 84.0
+		var chrome: float = P_BODY_TOP + 16.0 + ch + 20.0
+		_body_sz = 26
+		while _body_sz > 20 and _rules_height(font, _body_sz, p_w - P_TEXT_X - 28.0) > avail_h - chrome:
+			_body_sz -= 1
+		var p_h: float = minf(avail_h, _rules_height(font, _body_sz, p_w - P_TEXT_X - 28.0) + chrome)
+		_panel_rect = Rect2(LayoutMetrics.left + 16.0, floorf((LayoutMetrics.top + LayoutMetrics.bottom - p_h) * 0.5), p_w, p_h)
 	var cy: float = _panel_rect.end.y - ch - 20.0 if LayoutMetrics.is_mobile else 690.0
 	_close_btn = StyledButton.new()
 	_close_btn.label = "Close"
@@ -139,7 +167,7 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	var pf := LayoutMetrics.phone_factor
 
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.6))
+	draw_rect(LayoutMetrics.dim_rect(size), Color(0, 0, 0, 0.6))
 	var pr := Rect2(_panel_rect.position + Vector2(ox, oy), _panel_rect.size)
 	DrawUtils.draw_round_rect_fill(self, pr, 12.0, Color(0.03, 0.08, 0.05, 0.95))
 	DrawUtils.draw_round_rect_line(self, pr, 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
@@ -154,8 +182,15 @@ func _draw() -> void:
 	var bx: float = pr.position.x + (46.0 if LayoutMetrics.is_mobile else 44.0)
 	var tx: float = pr.position.x + (66.0 if LayoutMetrics.is_mobile else 62.0)
 	var tw: float = pr.size.x - (110.0 if LayoutMetrics.is_mobile else 100.0)
-	var line_h: float = font.get_height(body_sz)
 	var gap: float = 10.0 if LayoutMetrics.is_mobile else 13.0
+	if LayoutMetrics.is_portrait:
+		body_sz = _body_sz
+		y = pr.position.y + P_BODY_TOP
+		bx = pr.position.x + 30.0
+		tx = pr.position.x + P_TEXT_X
+		tw = pr.size.x - P_TEXT_X - 28.0
+		gap = P_RULE_GAP
+	var line_h: float = font.get_height(body_sz)
 	var b_off: float = line_h * 0.52
 
 	for line in _build_rules(players_n):

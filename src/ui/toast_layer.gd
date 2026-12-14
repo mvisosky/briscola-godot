@@ -33,4 +33,8 @@ func _draw() -> void:
 		var c: Color = t_item["color"]
 		var col := Color(c.r, c.g, c.b, a)
 		var pos: Vector2 = t_item["pos"]
-		DrawUtils.draw_text_centered(self, font, sz, String(t_item["text"]), Rect2(pos.x - 500, pos.y - t_val * 18.0, 1000, 48), col, true)
+		var draw_sz: int = sz
+		if LayoutMetrics.is_portrait:
+			# Narrow screen: shrink long messages instead of letting them run off both edges.
+			draw_sz = DrawUtils.fit_font_size(font, String(t_item["text"]), sz, LayoutMetrics.width - 36.0, 22)
+		DrawUtils.draw_text_centered(self, font, draw_sz, String(t_item["text"]), Rect2(pos.x - 500, pos.y - t_val * 18.0, 1000, 48), col, true)

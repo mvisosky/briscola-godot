@@ -33,10 +33,17 @@ var _drag_active: bool = false
 var _drag_moved: bool = false
 var _drag_start_y: float = 0.0
 var _drag_last_y: float = 0.0
+var _drag_travel: float = 0.0 # finger travel of the current touch drag
 
 var _sb_dragging: bool = false
 var _sb_hover: bool = false
 var _sb_drag_offset: float = 0.0
+
+# Phone portrait row metrics
+const P_CARD_W := 120.0
+const P_BTN_H := 64.0
+const P_BLURB_SZ := 22
+var _p_blurb_h: float = 60.0
 
 
 func enter(main_node: Node, _params: Dictionary = {}) -> void:
@@ -117,12 +124,23 @@ func _build() -> void:
 	if _filter_id != "all" and _filter_count(_filter_id) == 0:
 		_filter_id = "all"
 
+	var portrait: bool = LayoutMetrics.is_portrait
+	var scr_w: float = LayoutMetrics.width
+	var scr_h: float = LayoutMetrics.height
 	var pill_h := roundf(34.0 + 6.0 * pf)
 	var pill_gap := 12.0
 	var pill_w := roundf(118.0 + 18.0 * pf)
+	var pill_sz := int(roundf(16.0 + 3.0 * pf))
+	var fy := 66.0 + oy
+	if portrait:
+		# Portrait geometry is measured from the visible screen's top-left corner (this Control's origin).
+		pill_h = 64.0
+		pill_gap = 8.0
+		pill_w = minf(128.0, floorf((scr_w - 32.0 - pill_gap * float(maxi(0, active_filters.size() - 1))) / float(maxi(1, active_filters.size()))))
+		pill_sz = 22
+		fy = 74.0
 	var total_fw := float(active_filters.size()) * pill_w + float(maxi(0, active_filters.size() - 1)) * pill_gap
 	var fx := 640.0 + ox - total_fw * 0.5
-	var fy := 66.0 + oy
 	for fspec in active_filters:
 		var fid: String = fspec["id"]
 		var cnt: int = _filter_count(fid)
@@ -133,7 +151,7 @@ func _build() -> void:
 		fb.tooltip_text = fspec["tip"]
 		fb.position = Vector2(fx, fy)
 		fb.size = Vector2(pill_w, pill_h)
-		fb.font_size = int(roundf(16.0 + 3.0 * pf))
+		fb.font_size = pill_sz
 		fb.base_color = Color(0.16, 0.38, 0.20) if is_sel else Color(0.10, 0.16, 0.14)
 		fb.clicked.connect(func():
 			if _filter_id != fid:
@@ -151,6 +169,19 @@ func _build() -> void:
 	_list_h = 602.0
 	_list_x = px
 	_list_w = panel_w - 18.0
+	var back_w: float = roundf(210.0 + 40.0 * pf)
+	var back_h: float = roundf(46.0 + 8.0 * pf)
+	var back_y: float = 730.0 + oy
+	var back_sz: int = int(roundf(21.0 + 4.0 * pf))
+	if portrait:
+		back_w = 340.0
+		back_h = 88.0
+		back_y = scr_h - 20.0 - back_h
+		back_sz = 30
+		_list_x = 16.0
+		_list_top = fy + pill_h + 14.0
+		_list_w = scr_w - 32.0 - 20.0
+		_list_h = back_y - 14.0 - _list_top
 
 	_scroll_clip = Control.new()
 	_scroll_clip.position = Vector2(_list_x, _list_top)
@@ -162,6 +193,15 @@ func _build() -> void:
 	var shown := _filtered_styles()
 	var row_h: float = 142.0 if not LayoutMetrics.is_mobile else 148.0
 	var gap_y: float = 12.0
+	if portrait:
+		# Tall rows: name line, wrapped blurb, five large sample cards, then the two buttons.
+		var font := ThemeDB.fallback_font
+		var max_lines: int = 1
+		for st_m in shown:
+			max_lines = maxi(max_lines, StyledButton._wrap_text(font, st_m["blurb"], P_BLURB_SZ, _list_w - 36.0).size())
+		_p_blurb_h = float(mini(3, max_lines)) * font.get_height(P_BLURB_SZ)
+		row_h = 58.0 + _p_blurb_h + 10.0 + P_CARD_W * DeckManager.CARD_RATIO + 14.0 + P_BTN_H + 16.0
+		gap_y = 14.0
 	var total_h: float = maxf(_list_h, float(shown.size()) * row_h + maxf(0.0, float(shown.size() - 1)) * gap_y)
 	_max_scroll = maxf(0.0, total_h - _list_h)
 	_scroll_y = clampf(_scroll_y, 0.0, _max_scroll)
@@ -190,6 +230,10 @@ func _build() -> void:
 		sel_btn.font_size = 15
 		sel_btn.base_color = Color(0.16, 0.38, 0.20) if is_active else Color(0.12, 0.22, 0.30)
 		sel_btn.clicked.connect(func(): AppSettings.set_deck(sid))
+		if portrait:
+			sel_btn.position = Vector2(18.0, ry + row_h - P_BTN_H - 16.0)
+			sel_btn.size = Vector2(210.0, P_BTN_H)
+			sel_btn.font_size = 24
 		_list_canvas.add_child(sel_btn)
 
 		var view_btn := StyledButton.new()
@@ -199,16 +243,18 @@ func _build() -> void:
 		view_btn.font_size = 15
 		view_btn.base_color = Color(0.28, 0.22, 0.14)
 		view_btn.clicked.connect(func(): _main.open_gallery(sid))
+		if portrait:
+			view_btn.position = Vector2(240.0, ry + row_h - P_BTN_H - 16.0)
+			view_btn.size = Vector2(190.0, P_BTN_H)
+			view_btn.font_size = 24
 		_list_canvas.add_child(view_btn)
 
 	# Bottom Back button
-	var bw: float = roundf(210.0 + 40.0 * pf)
-	var bh: float = roundf(46.0 + 8.0 * pf)
 	var back_btn := StyledButton.new()
 	back_btn.label = "Back to Menu"
-	back_btn.position = Vector2(640.0 + ox - bw * 0.5, 730.0 + oy)
-	back_btn.size = Vector2(bw, bh)
-	back_btn.font_size = int(roundf(21.0 + 4.0 * pf))
+	back_btn.position = Vector2(640.0 + ox - back_w * 0.5, back_y)
+	back_btn.size = Vector2(back_w, back_h)
+	back_btn.font_size = back_sz
 	back_btn.base_color = Color(0.45, 0.07, 0.10)
 	back_btn.clicked.connect(func(): _main.switch_scene("menu"))
 	_ui.add_child(back_btn)
@@ -363,8 +409,7 @@ func _on_list_input(event: InputEvent) -> void:
 		if event.pressed:
 			_drag_active = true
 			_drag_moved = false
-			_drag_start_y = event.position.y
-			_drag_last_y = event.position.y
+			_drag_travel = 0.0
 		else:
 			if _drag_active and not _drag_moved:
 				for rr in _row_rects:
@@ -374,12 +419,13 @@ func _on_list_input(event: InputEvent) -> void:
 			_drag_active = false
 		_list_canvas.accept_event()
 	elif event is InputEventScreenDrag and _drag_active:
-		var dy: float = event.position.y - _drag_last_y
-		_drag_last_y = event.position.y
-		if absf(event.position.y - _drag_start_y) > 8.0:
+		# Use the finger's movement, not its position: this control scrolls under the finger, so a
+		# position measured inside it shifts with every scroll step and the list would lag behind.
+		_drag_travel += event.relative.y
+		if absf(_drag_travel) > 8.0:
 			_drag_moved = true
 		if _drag_moved:
-			_set_scroll(_scroll_y - dy)
+			_set_scroll(_scroll_y - event.relative.y)
 		_list_canvas.accept_event()
 
 
@@ -389,7 +435,8 @@ func _draw_chrome() -> void:
 	var font := ThemeDB.fallback_font
 	var pf := LayoutMetrics.phone_factor
 
-	DrawUtils.draw_text_centered(_ui, font, int(roundf(40.0 + 6.0 * pf)), "Card Deck Styles", Rect2(640 + ox - 450, 10 + oy, 900, 50), GOLD, true)
+	var portrait: bool = LayoutMetrics.is_portrait
+	DrawUtils.draw_text_centered(_ui, font, int(roundf(40.0 + 6.0 * pf)), "Card Deck Styles", Rect2(640 + ox - 450, 10.0 if portrait else 10 + oy, 900, 50), GOLD, true)
 
 	if _max_scroll > 1.0:
 		var g := _scrollbar_geom()
@@ -400,10 +447,69 @@ func _draw_chrome() -> void:
 		var thumb_col := Color(1.0, 0.92, 0.58) if (_sb_dragging or _sb_hover) else GOLD
 		DrawUtils.draw_round_rect_fill(_ui, thumb, 5.0, thumb_col)
 
-		DrawUtils.draw_text_centered(_ui, font, 13, "Drag scrollbar, scroll wheel, or Up/Down to browse all %d styles" % _row_rects.size(), Rect2(640 + ox - 320, 778 + oy, 640, 20), Color(1, 1, 1, 0.45))
+		if not portrait:
+			DrawUtils.draw_text_centered(_ui, font, 13, "Drag scrollbar, scroll wheel, or Up/Down to browse all %d styles" % _row_rects.size(), Rect2(640 + ox - 320, 778 + oy, 640, 20), Color(1, 1, 1, 0.45))
+
+
+## Phone portrait rows: name + flag, wrapped blurb, then five sample cards big enough to read.
+func _draw_rows_portrait() -> void:
+	var font := ThemeDB.fallback_font
+	var samples := [0, Cards.id(2, 1), Cards.id(3, 5), Cards.id(4, 9), Cards.id(1, 10)]
+	var card_w: float = P_CARD_W
+	var card_h: float = card_w * DeckManager.CARD_RATIO
+	var soft_tex: Texture2D = DeckManager.get_soft_card_tex()
+
+	for rr in _row_rects:
+		var r: Rect2 = rr["rect"]
+		if r.end.y < _scroll_y - 20.0 or r.position.y > _scroll_y + _list_h + 20.0:
+			continue
+		var sid: String = rr["id"]
+		var st: Dictionary = rr["style"]
+		var active := (sid == DeckManager.current_id)
+
+		DrawUtils.draw_round_rect_fill(_list_canvas, r, 12.0, Color(0.05, 0.14, 0.09, 0.88) if active else Color(0.03, 0.08, 0.05, 0.72))
+		DrawUtils.draw_round_rect_line(_list_canvas, r, 12.0, GOLD if active else Color(0.86, 0.68, 0.28, 0.45), 2.5 if active else 1.5)
+
+		var flag_w := 42.0
+		var flag_h := 28.0
+		var flag_x := r.end.x - flag_w - 16.0
+		DrawUtils.draw_flag(_list_canvas, DeckStyles.country_code(sid), Rect2(flag_x, r.position.y + 16.0, flag_w, flag_h))
+		var name_end: float = flag_x
+		if active:
+			var act_w := 92.0
+			name_end = flag_x - act_w - 8.0
+			DrawUtils.draw_round_rect_fill(_list_canvas, Rect2(name_end, r.position.y + 16.0, act_w, flag_h), 6.0, Color(0.16, 0.44, 0.22))
+			DrawUtils.draw_text_centered(_list_canvas, font, 18, "ACTIVE", Rect2(name_end, r.position.y + 16.0, act_w, flag_h), CREAM)
+		var name_sz: int = DrawUtils.fit_font_size(font, st["name"], 30, name_end - (r.position.x + 18.0) - 12.0, 20)
+		var name_by: float = r.position.y + 10.0 + (font.get_height(30) - font.get_height(name_sz)) * 0.5 + font.get_ascent(name_sz)
+		_list_canvas.draw_string(font, Vector2(r.position.x + 18.0, name_by), st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz, GOLD if active else CREAM)
+
+		var by: float = r.position.y + 56.0
+		var lines := StyledButton._wrap_text(font, st["blurb"], P_BLURB_SZ, r.size.x - 36.0)
+		for li in range(mini(3, lines.size())):
+			_list_canvas.draw_string(font, Vector2(r.position.x + 18.0, by + font.get_ascent(P_BLURB_SZ)), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, P_BLURB_SZ, DIM)
+			by += font.get_height(P_BLURB_SZ)
+
+		var cards_x0: float = r.position.x + 18.0
+		var step_x: float = (r.size.x - 36.0 - card_w) / float(samples.size() - 1)
+		var cy: float = r.position.y + 58.0 + _p_blurb_h + 10.0 + card_h * 0.5
+		for k in range(samples.size()):
+			var cid: int = samples[k]
+			var tex: Texture2D = DeckManager.get_preview_face(cid, sid) if cid > 0 else DeckManager.get_preview_back(sid)
+			if tex != null:
+				var card_rect := Rect2(cards_x0 + float(k) * step_x, cy - card_h * 0.5, card_w, card_h)
+				var sh_rect := Rect2(card_rect.position + Vector2(2.0, 4.0), card_rect.size)
+				if soft_tex != null:
+					_list_canvas.draw_texture_rect(soft_tex, DeckManager.shadow_card_rect(sh_rect), false, Color(0, 0, 0, 0.36))
+				else:
+					DrawUtils.draw_round_rect_fill(_list_canvas, sh_rect, 6.0, Color(0, 0, 0, 0.3))
+				_list_canvas.draw_texture_rect(tex, DeckManager.padded_card_rect(card_rect), false)
 
 
 func _draw_rows() -> void:
+	if LayoutMetrics.is_portrait:
+		_draw_rows_portrait()
+		return
 	var font := ThemeDB.fallback_font
 	var sample_cards := [0, Cards.id(2, 1), Cards.id(1, 3), Cards.id(3, 5), Cards.id(4, 7), Cards.id(2, 8), Cards.id(3, 9), Cards.id(1, 10)]
 

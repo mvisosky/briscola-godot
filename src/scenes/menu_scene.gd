@@ -39,7 +39,57 @@ func _exit_tree() -> void:
 		AppSettings.deck_changed.disconnect(_on_deck_changed)
 
 
+## Phone portrait: header and aces fan on top, four full-width difficulty rows,
+## then one row of mode toggles and one row of actions anchored to the bottom edge.
+func _make_layout_portrait() -> Dictionary:
+	var top := LayoutMetrics.top
+	var bot := LayoutMetrics.bottom
+	var k: float = clampf((LayoutMetrics.height - 1240.0) / 240.0, 0.0, 1.0)
+	var cw: float = LayoutMetrics.width - 32.0
+	var row_gap: float = 12.0
+
+	var act_h: float = roundf(84.0 + 8.0 * k)
+	var act_y: float = bot - 54.0 - act_h
+	var mode_h: float = act_h
+	var mode_y: float = act_y - 14.0 - mode_h
+	var bh: float = roundf(114.0 + 20.0 * k)
+	var gap: float = roundf(10.0 + 4.0 * k)
+	var diff_y: float = mode_y - roundf(18.0 + 10.0 * k) - (bh * 4.0 + gap * 3.0)
+
+	var title_sz: int = int(roundf(96.0 + 14.0 * k))
+	var title_y: float = top + 14.0 + 10.0 * k
+	var sub_y: float = title_y + 102.0 + 10.0 * k
+
+	# The fan fills whatever is left between the subtitle and the difficulty rows.
+	var fan_top: float = sub_y + 48.0
+	var fan_bot: float = diff_y - 20.0
+	var ace_w: float = clampf((fan_bot - fan_top - 42.0) / 1.9, 90.0, 190.0)
+
+	var inner_w: float = cw - row_gap * 2.0
+	var mw1: float = floorf(inner_w * 0.26)
+	var mw2: float = floorf(inner_w * 0.42)
+	return {
+		"title_y": title_y, "title_sz": title_sz,
+		"sub_y": sub_y, "sub_sz": int(roundf(28.0 + 4.0 * k)),
+		"ace_y": (fan_top + fan_bot) * 0.5 - 9.0, "ace_w": ace_w, "ace_spacing": roundf(ace_w * 0.68), "ace_arc": 12.0,
+		"bw": cw, "bh": bh, "gap": gap, "diff_y": diff_y,
+		"diff_sz": int(roundf(32.0 + 4.0 * k)),
+		"diff_sub": int(roundf(24.0 + 2.0 * k)),
+		"diff_note": int(roundf(20.0 + 2.0 * k)),
+		"icon_w": roundf(82.0 + 14.0 * k),
+		"stats_gap": 0.0, "stats_sz": int(roundf(20.0 + 2.0 * k)),
+		"row_x0": LayoutMetrics.left + 16.0, "row_gap": row_gap,
+		"mw1": mw1, "mw2": mw2, "mw3": inner_w - mw1 - mw2,
+		"aw": floorf((cw - row_gap * 3.0) / 4.0),
+		"mode_y": mode_y, "mode_h": mode_h, "mode_sz": 26,
+		"act_y": act_y, "act_h": act_h, "act_sz": 24,
+		"hint_y": bot - 40.0, "hint_sz": 22,
+	}
+
+
 func _make_layout() -> Dictionary:
+	if LayoutMetrics.is_portrait:
+		return _make_layout_portrait()
 	if not LayoutMetrics.is_mobile:
 		return {
 			"title_y": 38.0, "title_sz": 92,
@@ -120,7 +170,8 @@ func _build() -> void:
 	var bw: float = _ML["bw"]
 	var bh: float = _ML["bh"]
 	var gap: float = _ML["gap"]
-	var x0: float = 640.0 - (bw * 4.0 + gap * 3.0) * 0.5
+	var portrait: bool = LayoutMetrics.is_portrait
+	var x0: float = (LayoutMetrics.left + 16.0) if portrait else 640.0 - (bw * 4.0 + gap * 3.0) * 0.5
 	var colors := [Color(0.16, 0.38, 0.20), Color(0.55, 0.38, 0.06), Color(0.45, 0.07, 0.10), Color(0.30, 0.08, 0.36)]
 	var lvls := ["easy", "medium", "hard", "insane"]
 	var labels := ["Easy", "Medium", "Hard", "Insane"]
@@ -147,7 +198,14 @@ func _build() -> void:
 		btn.label = labels[i]
 		btn.sub = sub_txt
 		btn.note = note_txt
-		btn.position = Vector2(x0 + float(i) * (bw + gap), _ML["diff_y"])
+		if portrait:
+			# Stacked full-width rows; the win/loss record sits inside the row.
+			btn.position = Vector2(x0, _ML["diff_y"] + float(i) * (bh + gap))
+			btn.fit_text = true
+			btn.corner_text = StatsManager.line(StatsManager.key(lvl, players))
+			btn.corner_size = _ML["stats_sz"]
+		else:
+			btn.position = Vector2(x0 + float(i) * (bw + gap), _ML["diff_y"])
 		btn.size = Vector2(bw, bh)
 		btn.font_size = _ML["diff_sz"]
 		btn.sub_size = _ML["diff_sub"]
@@ -168,6 +226,7 @@ func _build() -> void:
 		b.position = Vector2(bx, by)
 		b.size = Vector2(w, h)
 		b.font_size = _ML["mode_sz"]
+		b.fit_text = portrait
 		b.base_color = col
 		b.clicked.connect(cb)
 		_ui_layer.add_child(b)
@@ -179,6 +238,7 @@ func _build() -> void:
 		b.position = Vector2(bx, by)
 		b.size = Vector2(w, h)
 		b.font_size = _ML["act_sz"]
+		b.fit_text = portrait
 		b.base_color = col
 		b.clicked.connect(cb)
 		_ui_layer.add_child(b)
@@ -261,10 +321,11 @@ func _draw_text_elements() -> void:
 	DrawUtils.draw_text_centered(_ui_layer, font, _ML["title_sz"], "BRISCOLA", Rect2(40, _ML["title_y"], 1200, 110), GOLD, true)
 	DrawUtils.draw_text_centered(_ui_layer, font, _ML["sub_sz"], "Il classico gioco di carte italiano", Rect2(40, _ML["sub_y"], 1200, 36), CREAM, true)
 
-	for db in _diff_buttons:
-		var b: StyledButton = db["btn"]
-		var stat_str := StatsManager.line(StatsManager.key(db["level"], AppSettings.players_mode))
-		DrawUtils.draw_text_centered(_ui_layer, font, _ML["stats_sz"], stat_str, Rect2(b.position.x, b.position.y + b.size.y + _ML["stats_gap"], b.size.x, 24), DIM)
+	if not LayoutMetrics.is_portrait:
+		for db in _diff_buttons:
+			var b: StyledButton = db["btn"]
+			var stat_str := StatsManager.line(StatsManager.key(db["level"], AppSettings.players_mode))
+			DrawUtils.draw_text_centered(_ui_layer, font, _ML["stats_sz"], stat_str, Rect2(b.position.x, b.position.y + b.size.y + _ML["stats_gap"], b.size.x, 24), DIM)
 
 	var hint := "Tap a difficulty to begin" if LayoutMetrics.is_mobile else "Choose a difficulty to begin   ·   Tab 1 vs 1 / 2 vs 2   ·   B match length   ·   D card decks   ·   O options   ·   F11 fullscreen   ·   M sound   ·   N music"
 	DrawUtils.draw_text_centered(_ui_layer, font, _ML["hint_sz"], hint, Rect2(40, _ML["hint_y"], 1200, 26), Color(1, 1, 1, 0.45))

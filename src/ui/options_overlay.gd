@@ -61,8 +61,44 @@ func _on_layout_changed() -> void:
 		queue_redraw()
 
 
+## Phone portrait: near-full-width panel. Label column on the left, control column on the right;
+## the deck selector gets a full-width line of its own, with its blurb and fan preview beneath.
+func _make_layout_portrait() -> Dictionary:
+	var font := ThemeDB.fallback_font
+	var pw: float = LayoutMetrics.width - 32.0
+	var px: float = LayoutMetrics.left + 16.0
+	var ph: float = 1028.0
+	var py: float = floorf((LayoutMetrics.top + LayoutMetrics.bottom) * 0.5 - ph * 0.5)
+	var label_sz: int = 28
+	var label_h: float = font.get_height(label_sz)
+	var bh: float = 72.0
+	var ctl_x: float = px + 28.0 + 300.0 + 8.0
+	var ctl_w: float = px + pw - 28.0 - ctl_x
+	var pct_w: float = 76.0
+	var row_y := [py + 112.0, py + 204.0, py + 304.0, py + 400.0, py + 496.0, py + 592.0]
+	return {
+		"px": px, "py": py, "pw": pw, "ph": ph,
+		"row_y": row_y,
+		"slider_x": ctl_x, "slider_w": ctl_w - 36.0 - pct_w, "toggle_w": ctl_w,
+		"label_x": px + 28.0, "label_w": 300.0, "label_sz": label_sz,
+		"title_y": py + 20.0, "title_sz": 48,
+		"pct_gap": 36.0, "pct_w": pct_w,
+		"track_h": 20.0, "knob_r": 26.0, "track_y_off": floorf(label_h * 0.5),
+		"note_off": 50.0, "note_sz": 22,
+		"deck_x": px + 28.0, "deck_w": pw - 56.0, "deck_y": row_y[5] + 66.0,
+		"blurb_y": py + 742.0, "blurb_sz": 22, "blurb_x": px + 28.0, "blurb_w": pw - 56.0 - 250.0,
+		"fan_x": px + pw - 28.0 - 112.0, "fan_y": py + 816.0, "fan_w": 84.0, "fan_step": 38.0,
+		"bh": bh, "arrow_w": 84.0, "btn_sz": 28, "arrow_sz": 32, "y_off": floorf((bh - label_h) * 0.5),
+		"close_w": 270.0, "close_h": 84.0, "close_y": py + ph - 24.0 - 84.0, "close_sz": 28,
+		"browse_w": 340.0, "browse_h": 84.0,
+		"hint_y": py + ph + 10.0, "hint_sz": 22,
+	}
+
+
 func _make_layout() -> Dictionary:
 	var mob := LayoutMetrics.is_mobile
+	if LayoutMetrics.is_portrait:
+		return _make_layout_portrait()
 	if not mob:
 		var px: float = 640.0 - 410.0
 		var py: float = 36.0
@@ -159,24 +195,29 @@ func _build() -> void:
 	var r_quips: int = _row_keys.find("quips")
 	var r_tip: int = _row_keys.find("card_tooltip")
 	var r_deck: int = _row_keys.find("deck")
+	# Portrait gives toggles the whole control column and the deck selector its own full-width line.
+	var tgl_w: float = float(_L.get("toggle_w", sw))
+	var dsx: float = float(_L.get("deck_x", _L["slider_x"])) - LayoutMetrics.left
+	var dsw: float = float(_L.get("deck_w", sw))
+	var deck_row_y: float = float(_L.get("deck_y", row_y[r_deck]))
 
-	make_btn.call("tracker", "", sx, row_y[r_tracker] - y_off - top_off, sw, bh, _L["btn_sz"], slate, func():
+	make_btn.call("tracker", "", sx, row_y[r_tracker] - y_off - top_off, tgl_w, bh, _L["btn_sz"], slate, func():
 		_selected = r_tracker
 		AppSettings.toggle_tracker()
 	)
-	make_btn.call("quips", "", sx, row_y[r_quips] - y_off - top_off, sw, bh, _L["btn_sz"], slate, func():
+	make_btn.call("quips", "", sx, row_y[r_quips] - y_off - top_off, tgl_w, bh, _L["btn_sz"], slate, func():
 		_selected = r_quips
 		AppSettings.toggle_quips()
 	)
-	make_btn.call("card_tooltip", "", sx, row_y[r_tip] - y_off - top_off, sw, bh, _L["btn_sz"], slate, func():
+	make_btn.call("card_tooltip", "", sx, row_y[r_tip] - y_off - top_off, tgl_w, bh, _L["btn_sz"], slate, func():
 		_selected = r_tip
 		AppSettings.toggle_card_tooltip()
 	)
-	make_btn.call("deck_prev", "<", sx, row_y[r_deck] - y_off - top_off, aw, bh, _L["arrow_sz"], slate, func():
+	make_btn.call("deck_prev", "<", dsx, deck_row_y - y_off - top_off, aw, bh, _L["arrow_sz"], slate, func():
 		_selected = r_deck
 		DeckManager.step_style(-1)
 	)
-	make_btn.call("deck_next", ">", sx + sw - aw, row_y[r_deck] - y_off - top_off, aw, bh, _L["arrow_sz"], slate, func():
+	make_btn.call("deck_next", ">", dsx + dsw - aw, deck_row_y - y_off - top_off, aw, bh, _L["arrow_sz"], slate, func():
 		_selected = r_deck
 		DeckManager.step_style(1)
 	)
@@ -381,7 +422,7 @@ func _draw() -> void:
 	var oy: float = -LayoutMetrics.top
 	var font := ThemeDB.fallback_font
 
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.6))
+	draw_rect(LayoutMetrics.dim_rect(size), Color(0, 0, 0, 0.6))
 	var px: float = float(_L["px"]) + ox
 	var py: float = float(_L["py"]) + oy
 	var pw: float = float(_L["pw"])
@@ -434,27 +475,36 @@ func _draw() -> void:
 	var deck_num := DeckManager.style_index() + 1
 	var deck_tot := DeckManager.get_styles().size()
 	_draw_row_label(font, "Card deck", lx, float(_L["row_y"][r_deck]) + oy, lsz, _selected == r_deck)
-	var deck_y: float = float(_L["row_y"][r_deck]) + oy
+	# The selector normally shares the label's row and the control column; portrait moves it to its own line.
+	var sel_x: float = float(_L.get("deck_x", _L["slider_x"])) + ox
+	var sel_w: float = float(_L.get("deck_w", sw))
+	var deck_y: float = float(_L.get("deck_y", _L["row_y"][r_deck])) + oy
 	var deck_h: float = font.get_height(lsz)
-	var dfh: float = clampf(deck_h * 0.68, 14.0, 19.0)
+	var dfh: float = clampf(deck_h * 0.68, 14.0, 26.0 if LayoutMetrics.is_portrait else 19.0)
 	var dfw: float = roundf(dfh * 1.5)
 	var dgap: float = 8.0
 	var dname: String = st["name"]
-	var inner_w: float = sw - 2.0 * float(_L["arrow_w"]) - 12.0
+	var inner_w: float = sel_w - 2.0 * float(_L["arrow_w"]) - 12.0
 	var name_sz: int = lsz
 	var dtw: float = font.get_string_size(dname, HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz).x
 	while name_sz > 11 and dfw + dgap + dtw > inner_w:
 		name_sz -= 1
 		dtw = font.get_string_size(dname, HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz).x
-	var dsx: float = sx + (sw - (dfw + dgap + dtw)) * 0.5
+	var dsx: float = sel_x + (sel_w - (dfw + dgap + dtw)) * 0.5
 	var nh: float = font.get_height(name_sz)
 	DrawUtils.draw_flag(self, DeckStyles.country_code(DeckManager.current_id), Rect2(dsx, deck_y + (deck_h - dfh) * 0.5, dfw, dfh))
 	draw_string(font, Vector2(dsx + dfw + dgap, deck_y + (deck_h - nh) * 0.5 + font.get_ascent(name_sz)), dname, HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz, CREAM)
 	var deck_meta := "(%d/%d)  %s" % [deck_num, deck_tot, st["blurb"]]
-	DrawUtils.draw_text_centered(self, font, _L["blurb_sz"], deck_meta, Rect2(640 + ox - 560, float(_L["blurb_y"]) + oy, 1120, 30), Color(0.95, 0.85, 0.65, 0.85))
+	if _L.has("blurb_w"):
+		var blurb_w: float = float(_L["blurb_w"])
+		DrawUtils.draw_text_wrapped(self, font, _L["blurb_sz"], deck_meta, float(_L["blurb_x"]) + ox + blurb_w * 0.5, float(_L["blurb_y"]) + oy, blurb_w, Color(0.95, 0.85, 0.65, 0.85))
+	else:
+		DrawUtils.draw_text_centered(self, font, _L["blurb_sz"], deck_meta, Rect2(640 + ox - 560, float(_L["blurb_y"]) + oy, 1120, 30), Color(0.95, 0.85, 0.65, 0.85))
 
-	var hint := "Tap outside to close" if LayoutMetrics.is_mobile else "Up / Down choose   ·   Left / Right change   ·   Esc closes"
-	DrawUtils.draw_text_centered(self, font, _L["hint_sz"], hint, Rect2(640 + ox - 500, float(_L["hint_y"]) + oy, 1000, 26), Color(1, 1, 1, 0.45))
+	# The portrait panel is nearly full width and has a Close button; a hint floating over the screen behind it only adds clutter.
+	if not LayoutMetrics.is_portrait:
+		var hint := "Tap outside to close" if LayoutMetrics.is_mobile else "Up / Down choose   ·   Left / Right change   ·   Esc closes"
+		DrawUtils.draw_text_centered(self, font, _L["hint_sz"], hint, Rect2(640 + ox - 500, float(_L["hint_y"]) + oy, 1000, 26), Color(1, 1, 1, 0.45))
 
 
 func _draw_row_label(font: Font, text: String, x: float, y: float, sz: int, active: bool) -> void:

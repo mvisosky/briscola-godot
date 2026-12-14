@@ -11,6 +11,10 @@ release/
 .godot/
 .nomedia
 
+# Android Gradle build template + its build output. Generated from Godot's export templates
+# (Project -> Install Android Build Template, or automatically by build.ps1), tied to the engine version.
+/android/
+
 # Godot-specific ignores
 .import/
 export.cfg

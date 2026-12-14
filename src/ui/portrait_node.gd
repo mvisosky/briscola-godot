@@ -91,6 +91,11 @@ var live_claim_text: String = ""
 var bubble_offset: Vector2 = Vector2(-68, 92)
 var bubble_tail_offset: Vector2 = Vector2(0, 82)
 var bubble_align_right: bool = false
+## Phone portrait overrides (0 = use the landscape sizes).
+var plaque_name_size: int = 0
+var plaque_sub_size: int = 0
+var claim_wrap_w: float = 0.0
+var bubble_max_w: float = 0.0 # > 0: long quips shrink to fit this width instead of covering neighbours
 
 var base_expr: String = "neutral"
 var temp_expr: String = ""
@@ -522,7 +527,9 @@ func _draw_char_hair(ctx: DrawUtils.DrawCtx) -> void:
 func _draw_plaque_and_bubble() -> void:
 	var font := ThemeDB.fallback_font
 	var pf: float = LayoutMetrics.phone_factor
-	if show_plaque:
+	if show_plaque and plaque_name_size > 0:
+		_draw_plaque_sized(font)
+	elif show_plaque:
 		var y: float = portrait_width * 7.0 / 12.0 + 4.0
 		var name_sz: int = int(roundf(17.0 + 5.0 * pf))
 		var sub_sz: int = int(roundf(13.0 + 4.0 * pf))
@@ -539,14 +546,38 @@ func _draw_plaque_and_bubble() -> void:
 			DrawUtils.draw_text_centered(_hud_node, font, sub_sz, live_claim_text, Rect2(-130, y + h + 22 + 4 * pf, 260, 22), Color(0.96, 0.82, 0.42))
 
 	if not bubble.is_empty():
-		draw_speech_bubble(_hud_node, font, bubble["text"], float(bubble["t"]), float(bubble["dur"]), bool(bubble.get("talk", false)), bubble_offset, bubble_tail_offset, bubble_align_right, pf)
+		draw_speech_bubble(_hud_node, font, bubble["text"], float(bubble["t"]), float(bubble["dur"]), bool(bubble.get("talk", false)), bubble_offset, bubble_tail_offset, bubble_align_right, pf, bubble_max_w)
 
 
-static func draw_speech_bubble(ci: CanvasItem, font: Font, text: String, bt: float, dur: float, is_talk: bool, box_pos: Vector2, tail_pos: Vector2, align_right: bool, pf: float) -> void:
+## Plaque with explicit text sizes (phone portrait): name, optional sub line, wrapped live claim.
+func _draw_plaque_sized(font: Font) -> void:
+	var y: float = portrait_width * 7.0 / 12.0 + 4.0
+	var name_sz: int = plaque_name_size
+	var sub_sz: int = plaque_sub_size if plaque_sub_size > 0 else name_sz - 4
+	var h: float = roundf(float(name_sz) * 1.42)
+	var tw: float = font.get_string_size(char_name(), HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz).x
+	var pw: float = maxf(portrait_width * 1.15, tw + 24.0)
+	DrawUtils.draw_round_rect_fill(_hud_node, Rect2(-pw * 0.5 + 2, y + 3, pw, h), 5.0, Color(0, 0, 0, 0.3))
+	DrawUtils.draw_round_rect_fill(_hud_node, Rect2(-pw * 0.5, y, pw, h), 5.0, P["redD"])
+	DrawUtils.draw_round_rect_line(_hud_node, Rect2(-pw * 0.5 + 2, y + 2, pw - 4, h - 4), 4.0, P["gold"], 1.5)
+	DrawUtils.draw_text_centered(_hud_node, font, name_sz, char_name(), Rect2(-pw * 0.5, y, pw, h), Color(0.98, 0.95, 0.86), true)
+	var ny: float = y + h + 3.0
+	var line_h: float = font.get_height(sub_sz)
+	if not sub_text.is_empty():
+		DrawUtils.draw_text_centered(_hud_node, font, sub_sz, sub_text, Rect2(-160, ny, 320, line_h), Color(0.80, 0.86, 0.80), true)
+		ny += line_h
+	if not live_claim_text.is_empty():
+		var wrap_w: float = claim_wrap_w if claim_wrap_w > 0.0 else 320.0
+		DrawUtils.draw_text_wrapped(_hud_node, font, sub_sz, live_claim_text, 0.0, ny, wrap_w, Color(0.96, 0.82, 0.42), true)
+
+
+static func draw_speech_bubble(ci: CanvasItem, font: Font, text: String, bt: float, dur: float, is_talk: bool, box_pos: Vector2, tail_pos: Vector2, align_right: bool, pf: float, max_w: float = 0.0) -> void:
 	var a: float = minf(1.0, minf(bt * 6.0, (dur - bt) * 3.0))
 	if a <= 0.0:
 		return
-	var sz: int = int(roundf(16.0 + 5.0 * pf))
+	var sz: int = 24 if LayoutMetrics.is_portrait else int(roundf(16.0 + 5.0 * pf))
+	if max_w > 0.0:
+		sz = DrawUtils.fit_font_size(font, text, sz, max_w - 26.0, 18)
 	var bw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x + 26.0
 	var bh: float = font.get_height(sz) + 14.0
 	var bx: float = box_pos.x - bw if align_right else box_pos.x

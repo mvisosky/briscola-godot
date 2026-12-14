@@ -1,0 +1,127 @@
+# AGENTS.md
+
+Guidance for coding agents working on this repository. `README.md` covers features, controls, the deck pipeline and export setup in full; this file is the short list of things you need to change the code safely.
+
+## Project
+
+Briscola, an Italian trick-taking card game. Godot **4.7.2**, GDScript only, `gl_compatibility` renderer. Ships for Windows desktop and Android (phone and tablet). There is an iOS preset, but it can only be exported on macOS, so the phone layout is untested on iOS.
+
+## Environment
+
+- Windows, PowerShell 7. Godot is not on `PATH`. On the development machine it is at `F:\Godot_v4.7.2-stable_win64\`; `build.ps1` takes `-GodotPath` for other locations.
+- Use `Godot_v4.7.2-stable_win64_console.exe` for anything scripted. The other exe is a GUI program: PowerShell does not wait for it or capture its output.
+- There is no `python` on the machine. The Python tools in `tools/` run through `uv run`.
+- The Android SDK is found through `ANDROID_HOME`. `adb` and `emulator` are not on `PATH`; use `emulator.ps1`.
+
+## Commands
+
+```powershell
+$godot = "F:\Godot_v4.7.2-stable_win64\Godot_v4.7.2-stable_win64_console.exe"
+
+# Unit tests (exit code 1 on any failure)
+& $godot --headless --path . --script res://tests/test_runner.gd -- --games=20
+
+# Run the game; preview another device class in a desktop window
+& $godot --path .
+& $godot --path . -- --simulate-device=phone      # phone | tablet | desktop
+& $godot --path . -- --simulate-device=phone --simulate-size=540x960
+
+# Screenshot every screen into a folder, then exit
+& $godot --path . -- --simulate-device=phone --verify-shots=C:\some\folder
+
+# Re-import assets after adding or changing files under assets/
+& $godot --headless --path . --import --quit
+
+# Builds (run the tests first unless -SkipTests)
+./build.ps1 -Target Local           # release/windows/briscola.exe + zip
+./build.ps1 -Target Android         # release/android/briscola.apk
+./build.ps1 -Target AndroidBundle   # release/android-bundle/briscola.aab (needs the release key)
+
+# Android emulator: start, install the APK, launch
+./emulator.ps1 medium_phone         # portrait phone layout
+./emulator.ps1 medium_tablet        # landscape tablet layout
+```
+
+The remaining flags (`--verify-deck`, `--verify-card-tooltip`, `--verify-window`, `--autoplay`) are listed in `README.md`.
+
+## Architecture
+
+- `src/core/` — rules, AI, deck registry, tracker, table talk. Plain `RefCounted` classes with `class_name`. They use no autoloads, scene tree or display calls, which is what lets the tests run headless. Keep it that way.
+- `src/autoload/` — seven singletons, registered in `project.godot`: `LayoutMetrics`, `AppSettings`, `StatsManager`, `DeckManager`, `SfxManager`, `MusicManager`, `SteamBridge`.
+- `src/scenes/` — `main.tscn` is the root shell: felt background, the active scene, the options and gallery overlays, global hotkeys and the verification runners. `main.switch_scene(name, params)` instantiates `menu`, `decks`, `play` or `result` and calls its `enter(main, params)`.
+- `src/ui/` — shared widgets and overlays (`StyledButton`, `CardSprite`, `PortraitNode`, `CardTrackerPanel`, `DrawUtils`, and the options, gallery and how-to-play overlays).
+- `tests/` and `tools/` are excluded from every export preset (`exclude_filter="tools/*,tests/*"`). Nothing under `src/` may reference them.
+
+**All UI is built in code.** The `.tscn` files other than `main.tscn` are a single node with a script. Each screen computes positions in `_make_layout()`, creates controls in `_build()` and paints in `_draw_*()`. To move or resize something, edit those functions, not a scene file.
+
+## Layout rules
+
+There are three device classes and two layouts:
+
+| Class | Decided by | Layout |
+| :--- | :--- | :--- |
+| Desktop | not a mobile OS | Landscape, 1280×800 playfield |
+| Tablet | short side ≥ 600dp | Landscape, 1280×800 playfield |
+| Phone | short side < 600dp | Portrait, canvas 720 wide and 1240–1700 tall |
+
+- Phone code lives in branches gated on `LayoutMetrics.is_portrait` (`_make_layout_portrait()`, `_build_portrait()`, `_draw_hud_portrait()` and so on). A phone change must not alter the landscape path, and the reverse.
+- `(640, 400)` is the screen centre in both layouts. `LayoutMetrics.left`, `right`, `top` and `bottom` are the visible bounds, already inset for notches and gesture bars. Landscape code may assume 0–1280 × 0–800. Portrait code must anchor to those four bounds, because the canvas height varies by device.
+- Portrait targets: no text under 20 units, main buttons about 84 units tall (1 unit is roughly 0.55dp on a typical phone).
+- Text that can run long (deck names, regional suit and rank names) goes through `DrawUtils.fit_font_size`, `draw_text_fit` or `draw_text_wrapped`. On `StyledButton`, set `fit_text`.
+- Modal dimming rectangles come from `LayoutMetrics.dim_rect()`, so they cover the notch and gesture strips.
+- Leave `display/window/handheld/orientation` on Sensor (6). `LayoutMetrics` locks phones to portrait and tablets to landscape at startup; pinning the project setting stops one of them from rotating into its layout.
+
+## Touch input
+
+`input_devices/pointing/emulate_mouse_from_touch` is **off**. Controls handle `InputEventMouseButton` and `InputEventScreenTouch` separately. Turning emulation back on makes Android deliver every touch twice, so toggles fire twice and cancel out.
+
+- A new interactive control needs both branches, or it will work on desktop and not on a phone (or the reverse).
+- When scrolling content under a finger, use the drag event's `relative`, not its `position` inside the control that is moving.
+
+## Verifying a change
+
+1. Run the unit tests. They cover `src/core/` and the audio synth, not the UI.
+2. For any UI change, follow the `verify-layout` skill: capture every screen for `desktop`, `tablet` and `phone` before the change, capture again after, and compare. The Card Decks and Options screens are static and must match pixel for pixel on any device class you did not mean to touch; gameplay screens differ by deal and animation and are judged by eye. For portrait work, include the 16:9 and 21:9 phone shapes.
+3. Touch, orientation and safe-area behaviour only show on Android. Follow the `android-device-check` skill: build the APK and drive it on both emulators.
+
+Two traps:
+
+- The test suite includes a timing benchmark for the music synth. It fails when the machine is busy, for example while an emulator is running the game. Re-run on an idle machine before treating it as a regression.
+- Desktop simulation uses the mouse, so it cannot reproduce touch bugs.
+
+## Skills
+
+Step-by-step procedures with their scripts, under `.agents/skills/`. Read the `SKILL.md` before starting the task it covers.
+
+- `verify-layout` — screenshot capture and pixel comparison across device classes (`capture-shots.ps1`, `compare-shots.ps1`, `contact-sheet.ps1`).
+- `android-device-check` — install and drive the game on the emulators: taps, swipes, screenshots, log, orientation (`device.ps1`).
+
+Two hooks in the game exist for these checks. During a `--verify-shots` run, buttons ignore mouse hover (`StyledButton.hover_enabled`), so the real mouse pointer cannot change a screenshot. And once the menu is on screen the game prints one line, `Briscola ready: <layout> layout, canvas WxH, bounds ...`, which the emulator helper waits for and which states the layout the device was given.
+
+## Android builds
+
+- Use `build.ps1`. A hand-run CLI export through Gradle never returns unless the Gradle daemon is disabled (`GRADLE_OPTS=-Dorg.gradle.daemon=false -Dkotlin.compiler.execution.strategy=in-process`); the script sets this.
+- Two presets: `"Android"` (APK, for emulators and sideloading) and `"Android Play Store"` (AAB). Each holds its own package name, `version/code` and `version/name`. Change both; `build.ps1` warns when they differ.
+- `android/` is the Gradle build template, generated from Godot's export templates and git-ignored. `build.ps1` reinstalls it when missing. Do not edit or commit it.
+- `emulator.ps1 <avd> -Action Stop` waits for the emulator to exit. Starting one again before it has finished saving state can freeze it.
+
+## Files to handle with care
+
+- **Secrets:** `keystore.properties`, `*.jks` and `.godot/export_credentials.cfg` hold the release signing key and its passwords. They are git-ignored. Never print their values, copy them into other files, or commit them.
+- `export_presets.cfg` is rewritten by the Godot editor. Make targeted edits and keep diffs small.
+- `release/` is build output and git-ignored.
+- `decks/` and `docs/` each contain a `.gdignore`. Keep it: without it Godot imports the images there and packs them into every build.
+- `*.import` and `*.uid` sidecar files are tracked. Commit the ones Godot generates for new assets and scripts, and move them together with the file they belong to.
+- Player data is in `user://options.cfg` and `user://stats.cfg`. `--verify-deck` and `--verify-card-tooltip` override a setting for one run without saving it.
+
+## Code style
+
+- Tabs for indentation. Static types on variables, parameters and return values.
+- `class_name` on anything shared; a `##` doc comment under `extends` saying what the file is for.
+- `snake_case` functions and variables, a leading `_` on private members, `UPPER_SNAKE` constants.
+- Layout values travel as a `Dictionary` built once per layout pass (`_L` in `play_scene.gd`); add a key there before adding a new member variable.
+- Comment the reason for a non-obvious number or workaround, not what the line does.
+
+## Adding a deck
+
+Follow "Adding New Card Decks" in `README.md`. In short: 45 PNGs under `assets/decks/<style_id>/`, register the deck in `DeckStyles.get_all_styles()`, update the count and ID in `_deck_styles_tests()` in `tests/test_runner.gd`, then re-import.

@@ -244,12 +244,42 @@ static func draw_concave_polygon(ci: CanvasItem, pts: PackedVector2Array, color:
 		ci.draw_colored_polygon(tri, color)
 
 
-static func draw_text_centered(ci: CanvasItem, font: Font, font_size: int, text: String, rect: Rect2, color: Color, shadow: bool = false) -> void:
+## draw_string's defaults, spelled out so a trailing oversampling factor can be passed.
+const TEXT_JST := TextServer.JUSTIFICATION_KASHIDA | TextServer.JUSTIFICATION_WORD_BOUND
+
+
+## oversampling: 0 = the viewport's own factor (normal text). Pass a higher factor for text drawn
+## rotated, so its glyphs are rasterised finer than the screen and stay smooth when resampled.
+static func draw_text_centered(ci: CanvasItem, font: Font, font_size: int, text: String, rect: Rect2, color: Color, shadow: bool = false, oversampling: float = 0.0) -> void:
 	var sz: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size)
 	var baseline_y: float = rect.position.y + (rect.size.y - font.get_height(font_size)) * 0.5 + font.get_ascent(font_size)
 	if shadow:
-		ci.draw_string(font, Vector2(rect.position.x + 1.5, baseline_y + 1.5), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, Color(0, 0, 0, color.a * 0.5))
-	ci.draw_string(font, Vector2(rect.position.x, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, color)
+		ci.draw_string(font, Vector2(rect.position.x + 1.5, baseline_y + 1.5), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, Color(0, 0, 0, color.a * 0.5), TEXT_JST, TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, oversampling)
+	ci.draw_string(font, Vector2(rect.position.x, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, color, TEXT_JST, TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, oversampling)
+
+
+## Largest size <= font_size (but >= min_size) at which text fits in max_w.
+static func fit_font_size(font: Font, text: String, font_size: int, max_w: float, min_size: int = 12) -> int:
+	var sz: int = font_size
+	while sz > min_size and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > max_w:
+		sz -= 1
+	return sz
+
+
+## draw_text_centered, shrinking the text (down to min_size) so it fits the rect's width.
+static func draw_text_fit(ci: CanvasItem, font: Font, font_size: int, text: String, rect: Rect2, color: Color, shadow: bool = false, min_size: int = 12) -> void:
+	draw_text_centered(ci, font, fit_font_size(font, text, font_size, rect.size.x - 4.0, min_size), text, rect, color, shadow)
+
+
+## Word-wraps text to max_w and draws the lines centered on center_x, starting at top_y.
+## Returns the y just below the last line.
+static func draw_text_wrapped(ci: CanvasItem, font: Font, font_size: int, text: String, center_x: float, top_y: float, max_w: float, color: Color, shadow: bool = false) -> float:
+	var y: float = top_y
+	var line_h: float = font.get_height(font_size)
+	for ln in StyledButton._wrap_text(font, text, font_size, max_w):
+		draw_text_centered(ci, font, font_size, ln, Rect2(center_x - max_w * 0.5 - 4.0, y, max_w + 8.0, line_h), color, shadow)
+		y += line_h
+	return y
 
 
 static func draw_flag(ci: CanvasItem, code: String, rect: Rect2) -> void:

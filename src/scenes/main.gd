@@ -18,6 +18,7 @@ var autoplay_speed: float = 0.0
 var _verify_dir: String = ""
 var _verify_deck: String = ""
 var _verify_card_tooltip: bool = false
+var _verify_no_card_tooltip: bool = false
 var _verify_window: bool = false
 
 
@@ -34,6 +35,8 @@ func _ready() -> void:
 			_verify_deck = a.substr("--verify-deck=".length())
 		elif a == "--verify-card-tooltip":
 			_verify_card_tooltip = true
+		elif a == "--verify-no-card-tooltip":
+			_verify_no_card_tooltip = true
 		elif a == "--verify-window":
 			_verify_window = true
 		elif a == "--autoplay":
@@ -45,13 +48,29 @@ func _ready() -> void:
 		AppSettings.deck_id = DeckManager.current_id
 	if _verify_card_tooltip:
 		AppSettings.card_tooltip_enabled = true
+	elif _verify_no_card_tooltip:
+		AppSettings.card_tooltip_enabled = false
 
 	switch_scene("menu")
+
+	_announce_ready()
 
 	if _verify_window:
 		call_deferred("_run_verify_window")
 	elif not _verify_dir.is_empty():
 		call_deferred("_run_verify_shots")
+
+
+## One log line for device checks (adb logcat), printed once the menu is really on screen: the first
+## frame can take seconds on a device (shader compilation), and touches sent before it are lost.
+## It also states the layout the device was given and the visible bounds it lays out against.
+func _announce_ready() -> void:
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	print("Briscola ready: %s layout, canvas %dx%d, bounds left=%d top=%d right=%d bottom=%d" % [
+		"phone" if LayoutMetrics.is_portrait else ("tablet" if LayoutMetrics.is_mobile else "desktop"),
+		int(LayoutMetrics.viewport_size.x), int(LayoutMetrics.viewport_size.y),
+		int(LayoutMetrics.left), int(LayoutMetrics.top), int(LayoutMetrics.right), int(LayoutMetrics.bottom)])
 
 
 func _on_layout_changed() -> void:
@@ -139,10 +158,19 @@ func _save_shot(filename: String) -> void:
 
 func _run_verify_shots() -> void:
 	var dev: String = LayoutMetrics.simulated_device if not LayoutMetrics.simulated_device.is_empty() else "desktop"
+	var phone: bool = (dev == "phone")
+	StyledButton.hover_enabled = false
 	await get_tree().create_timer(0.4).timeout
 	await _save_shot("%s_menu.png" % dev)
 
-	if dev == "desktop":
+	if phone:
+		AppSettings.players_mode = 4
+		current_scene._build()
+		await _save_shot("%s_menu2v2.png" % dev)
+		AppSettings.players_mode = 2
+		current_scene._build()
+
+	if dev == "desktop" or phone:
 		current_scene.open_how_to_play()
 		await _save_shot("%s_rules.png" % dev)
 		current_scene.close_how_to_play()
@@ -167,6 +195,23 @@ func _run_verify_shots() -> void:
 	await get_tree().create_timer(3.2).timeout
 	await _save_shot("%s_play1v1_tracker.png" % dev)
 
+	# Tracker closed, pause menu, and the 61-point prompt.
+	AppSettings.toggle_tracker()
+	await _save_shot("%s_play1v1.png" % dev)
+	current_scene._set_paused(true)
+	await _save_shot("%s_play1v1_pause.png" % dev)
+	current_scene._set_paused(false)
+	current_scene._prompt_data = { "winner": 1, "t": 1.0 }
+	for pb in current_scene._prompt_buttons:
+		pb.visible = true
+	current_scene._ui_layer.queue_redraw()
+	await _save_shot("%s_play1v1_prompt.png" % dev)
+	current_scene._prompt_data = {}
+	for pb in current_scene._prompt_buttons:
+		pb.visible = false
+	current_scene._ui_layer.queue_redraw()
+	AppSettings.toggle_tracker()
+
 	if dev == "desktop":
 		open_options()
 		DeckManager.step_style(1)
@@ -180,6 +225,28 @@ func _run_verify_shots() -> void:
 	switch_scene("play", { "level": "hard", "n": 4 })
 	await get_tree().create_timer(3.0).timeout
 	await _save_shot("%s_play2v2.png" % dev)
+
+	# Stop autoplay, wait for the human turn, then capture the table-talk menu and speech bubble.
+	autoplay_speed = 0.0
+	Engine.time_scale = 4.0
+	for _i in range(2400):
+		if current_scene._awaiting:
+			break
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	if current_scene._awaiting:
+		await _save_shot("%s_play2v2_turn.png" % dev)
+		current_scene._talk_open = true
+		current_scene._ui_layer.queue_redraw()
+		await _save_shot("%s_play2v2_talk.png" % dev)
+		# Say the first thing the rules allow, to capture the human speech bubble.
+		for ki in range(Talk.KINDS.size()):
+			if current_scene._choose_talk(ki):
+				break
+		await get_tree().create_timer(0.4).timeout
+		await _save_shot("%s_play2v2_bubble.png" % dev)
+		current_scene._talk_open = false
+	autoplay_speed = 4.0
 
 	if dev == "desktop":
 		open_options()

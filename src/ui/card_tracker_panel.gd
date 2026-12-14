@@ -28,6 +28,10 @@ var game: GameState = null
 var hud_scale: float = 1.0
 var bottom_y: float = 736.0
 var left_x: float = 18.0
+## Phone portrait: no room for an always-on legend, so the panel collapses to a chip when the tracker is off.
+var compact: bool = false
+
+const CHIP_SIZE := Vector2(196.0, 72.0)
 
 
 func _ready() -> void:
@@ -48,7 +52,10 @@ func refresh_layout() -> void:
 	var hs: float = hud_scale
 	var row_h: float = roundf(19.0 * hs)
 	var head_h: float = roundf((28.0 if LayoutMetrics.is_mobile else 30.0) * hs)
-	if AppSettings.tracker_enabled:
+	if compact and not AppSettings.tracker_enabled:
+		position = Vector2(left_x, bottom_y - CHIP_SIZE.y)
+		size = CHIP_SIZE
+	elif AppSettings.tracker_enabled:
 		var w: float = roundf(320.0 * hs)
 		var suit_h: float = roundf((22.0 if LayoutMetrics.is_mobile else 24.0) * hs)
 		var foot_h: float = roundf((44.0 if LayoutMetrics.is_mobile else 50.0) * hs)
@@ -77,8 +84,21 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if AppSettings.tracker_enabled and game != null:
 		_draw_tracker()
+	elif compact:
+		_draw_chip()
 	else:
 		_draw_legend()
+
+
+func _draw_chip() -> void:
+	var font := ThemeDB.fallback_font
+	DrawUtils.draw_round_rect_fill(self, Rect2(Vector2(3.0, 5.0), size), 10.0, Color(0, 0, 0, 0.35))
+	DrawUtils.draw_round_rect_fill(self, Rect2(Vector2.ZERO, size), 10.0, Color(0.03, 0.08, 0.05, 0.82))
+	DrawUtils.draw_round_rect_line(self, Rect2(Vector2.ZERO, size), 10.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
+	var cy: float = size.y * 0.5
+	draw_circle(Vector2(24.0, cy - 9.0), 6.5, Color(0.95, 0.76, 0.32, 1.0))
+	DrawUtils.draw_ellipse_line(self, Vector2(24.0, cy + 9.0), 6.0, 6.0, Color(0.98, 0.94, 0.84, 1.0), 2.0, 20)
+	DrawUtils.draw_text_centered(self, font, 24, "Card tracker", Rect2(36.0, 0.0, size.x - 40.0, size.y), CREAM, true)
 
 
 func _draw_legend() -> void:

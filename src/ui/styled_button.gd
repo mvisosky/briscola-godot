@@ -7,6 +7,10 @@ signal clicked
 const GOLD := Color(0.96, 0.82, 0.42)
 const CREAM := Color(0.98, 0.95, 0.86)
 
+## Switched off by screenshot verification runs: the capture window opens under wherever the
+## real mouse pointer happens to be, and a hover highlight would make two captures differ.
+static var hover_enabled: bool = true
+
 var label: String = "":
 	set(v):
 		if label != v:
@@ -42,6 +46,15 @@ var disabled_btn: bool = false:
 		if disabled_btn != v:
 			disabled_btn = v
 			queue_redraw()
+## Portrait phone layouts: shrink label / sub so they never spill outside the button.
+var fit_text: bool = false
+## Optional small right-aligned text on the label row of a portrait-icon button (e.g. a win/loss record).
+var corner_text: String = "":
+	set(v):
+		if corner_text != v:
+			corner_text = v
+			queue_redraw()
+var corner_size: int = 20
 
 var _hover: float = 0.0
 var _hovered_now: bool = false
@@ -75,7 +88,7 @@ func get_hover() -> float:
 
 
 func _process(dt: float) -> void:
-	var target: float = 1.0 if (_hovered_now and not disabled_btn) else 0.0
+	var target: float = 1.0 if (_hovered_now and hover_enabled and not disabled_btn) else 0.0
 	var prev: float = _hover
 	_hover += (target - _hover) * minf(1.0, dt * 12.0)
 	if absf(_hover - prev) > 0.001:
@@ -135,8 +148,12 @@ func _draw() -> void:
 			nh = float(note_lines.size()) * font.get_height(note_size)
 		var top_y: float = y_off + (size.y - th - sh - nh) * 0.5
 		_draw_left_text(font, label, Vector2(tx, top_y), font_size, CREAM, true)
+		if not corner_text.is_empty():
+			var c_y: float = top_y + (th - font.get_height(corner_size)) * 0.5 + font.get_ascent(corner_size)
+			draw_string(font, Vector2(tx, c_y), corner_text, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 18.0 - tx, corner_size, Color(0.86, 0.90, 0.84, 0.9))
 		if not sub.is_empty():
-			_draw_left_text(font, sub, Vector2(tx, top_y + th), sub_size, GOLD, false)
+			var sub_sz: int = DrawUtils.fit_font_size(font, sub, sub_size, tw, 14) if fit_text else sub_size
+			_draw_left_text(font, sub, Vector2(tx, top_y + th + (sh - font.get_height(sub_sz)) * 0.5), sub_sz, GOLD, false)
 		if not note_lines.is_empty():
 			var ny: float = top_y + th + sh
 			var line_h: float = font.get_height(note_size)
@@ -161,7 +178,8 @@ func _draw() -> void:
 			var ty: float = r.position.y + (r.size.y - th) * 0.5
 			_draw_left_text(font, label, Vector2(start_x + fw + gap, ty), font_size, CREAM, true)
 	else:
-		DrawUtils.draw_text_centered(self, font, font_size, label, r, CREAM, true)
+		var lbl_sz: int = DrawUtils.fit_font_size(font, label, font_size, size.x - 16.0, 14) if fit_text else font_size
+		DrawUtils.draw_text_centered(self, font, lbl_sz, label, r, CREAM, true)
 
 
 func _draw_left_text(font: Font, text: String, pos: Vector2, sz: int, col: Color, shadow: bool) -> void:

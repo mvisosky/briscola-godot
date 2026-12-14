@@ -11,10 +11,10 @@ The classic Italian trick-taking card game, built in **Godot 4.7.2** (GDScript +
 - **Reactive Personas & Humour Dialogue:** Illustrated vector portraits that blink, breathe, think, and shift expression smoothly as the points spread turns for or against them, with toggleable speech-bubble quips (`Q`).
 - **Game Modes & Matches:** **1 vs 1** and **2 vs 2 with partners** (including open *briscola parlata* table talk), plus **Single game**, **Best of 3**, and **Best of 5**.
 - **11 Regional Card Decks:** **Classico** (house deck, Planet Earth origin flag) plus 10 illustrated regional decks (**Napoletane**, **Piacentine**, **Trevisane**, **Bergamasche**, **Bresciane**, **Trentine**, **Triestine**, **Primiera Bolognese**, **Sarde**, and French-suited **Lombarde/Milanesi**). Regional suit and rank names propagate across the Briscola badge, Card Tracker, Table Talk, and card tooltips. Filter by country flag on the **Card Decks** screen or press `F2` anywhere for the 40-card gallery.
-- **Card Tracker & Tooltips:** Press `C` (or tap the bottom-left panel on mobile) to track remaining counting cards, 0-point counts, points out, and briscole out. Enable **Show card rank tooltip** in **Options** to display each visible dealt/played card's suit, rank, and points rotated cleanly along the top edge of the card (and upright above the sideways Briscola trump card).
+- **Card Tracker & Tooltips:** Press `C` (or tap the bottom-left panel on tablets, or the **Card tracker** chip above your hand on phones) to track remaining counting cards, 0-point counts, points out, and briscole out. Enable **Show card rank tooltip** in **Options** to display each visible dealt/played card's suit, rank, and points rotated cleanly along the top edge of the card (and upright above the sideways Briscola trump card).
 - **Options:** Platform-aware settings modal persisted to `user://options.cfg` — Music/SFX volume sliders, Deck selector with live 4-card fan preview & Browse Decks link, Card Tracker toggle, Opponent Quips toggle, and Card Rank Tooltip toggle, plus Window Size presets and Fullscreen/Windowed mode on Desktop (hidden on Android/iOS).
 - **Procedural Audio:** 4 original "elevator music" songs synthesized live on a background thread (`MusicManager`) and procedural card sound effects (`shuffle`, `deal`, `play`, `sweep`).
-- **Cross-Platform Responsive Layouts:** Tailored for Windows Desktop, Android Phone & Tablet (with minimal offline permissions), and future iOS iPhone/iPad export.
+- **Cross-Platform Responsive Layouts:** Tailored for Windows Desktop, Android Phone & Tablet (with minimal offline permissions), and future iOS iPhone/iPad export. Desktop and tablets use a 1280×800 landscape playfield; phones (short side under 600dp) are locked to **portrait** with their own layout on a 720-wide canvas — larger cards and text, full-width controls, and scrolling deck lists.
 
 ## Project Layout
 - `src/core/` — Pure Briscola rules, AI solvers (`ai.gd`, `ai4.gd`), deck registry (`deck_styles.gd`), tracker, and table-talk logic.
@@ -52,10 +52,11 @@ Open `f:\Projects\briscola-godot` in Godot 4.7.2, or run from PowerShell:
 
 ### Runtime Verification CLI Flags
 Pass these after `--` when running from Godot or `briscola.exe`:
-- `--simulate-device=phone|tablet|desktop` — Preview responsive mobile/desktop layouts without changing saved window settings.
-- `--verify-shots=<dir>` — Capture screenshots across Menu, Decks, Options, and 1v1/2v2 Gameplay into `<dir>`.
+- `--simulate-device=phone|tablet|desktop` — Preview responsive mobile/desktop layouts without changing saved window settings. `phone` opens a portrait window (19.5:9 by default) with the phone layout.
+- `--simulate-size=WxH` — Window size for the simulated device, e.g. `540x960` (16:9) or `480x1120` (21:9) to check other phone shapes.
+- `--verify-shots=<dir>` — Capture screenshots across Menu, Decks, Options, 1v1/2v2 Gameplay (including the pause menu, the 61-point prompt, and table talk), and the Result screen into `<dir>`. Desktop and phone runs also capture How to play and the 40-card gallery.
 - `--verify-deck=<id>` — Temporarily override the active deck style for a verification run.
-- `--verify-card-tooltip` — Temporarily enable card rank tooltips for a verification run without altering `user://options.cfg`.
+- `--verify-card-tooltip` / `--verify-no-card-tooltip` — Temporarily force card rank tooltips on or off for a verification run without altering `user://options.cfg`.
 - `--verify-window` — Exercise window resize presets and fullscreen toggle on Desktop.
 - `--autoplay` / `--autoplay4` — Auto-play the human seat (1v1 or 2v2) at accelerated speed.
 
@@ -131,9 +132,32 @@ The Python deck scripts in `tools/` (`extract_deck_cards.py`, `resize_deck_cards
 ## Exporting (Windows Local, Steam, Android, iOS)
 Export templates for **Godot 4.7.2.stable** must be installed (`Editor -> Manage Export Templates` inside Godot).
 
-`build.ps1` supports `-Target Local|Steam|Android|All`, `-SkipTests`, `-RegenerateDecks`, `-AndroidDebug`, and `-GodotPath`:
+`build.ps1` supports `-Target Local|Steam|Android|AndroidBundle|All`, `-SkipTests`, `-RegenerateDecks`, `-AndroidDebug`, and `-GodotPath`:
 
 - **Windows Standalone:** `./build.ps1 -Target Local` -> `release/windows/briscola.exe` & `release/briscola-win64.zip`
 - **Windows Steam Depot:** `./build.ps1 -Target Steam` -> `release/steam-depot/` & `release/steam-vdf/` (see [steam/README-STEAM.md](steam/README-STEAM.md))
-- **Android (APK, minimal offline permissions):** Godot 4.7.2 uses ETC2/ASTC VRAM compression (`textures/vram_compression/import_etc2_astc=true`) and the prebuilt template's default SDK (`minSdk 24` / `targetSdk 36`, no Gradle override needed). Configure Android SDK & debug keystore paths in Godot (`Editor Settings -> Export -> Android`), then run `./build.ps1 -Target Android` -> `release/android/briscola.apk`. If no release keystore is configured, `build.ps1` automatically signs a sideloadable APK with Godot's debug keystore (configure `Keystore -> Release` in `Project -> Export -> Android` for Play Store releases).
+- **Android APK (emulators & sideloading, minimal offline permissions):** `./build.ps1 -Target Android` -> `release/android/briscola.apk`, from the `"Android"` export preset. Install it with `adb install -r release/android/briscola.apk` or by dragging it onto a running emulator. Without a release keystore (or with `-AndroidDebug`) the APK is signed with Godot's debug keystore.
+- **Android App Bundle (Play Console upload):** `./build.ps1 -Target AndroidBundle` -> `release/android-bundle/briscola.aab`, from the `"Android Play Store"` export preset. A bundle cannot be installed on a device directly, and Play Console only accepts a release-signed one, so this target stops if no release keystore is available.
+- **Android setup & signing:** Godot 4.7.2 uses ETC2/ASTC VRAM compression (`textures/vram_compression/import_etc2_astc=true`) and the template's default SDK (`minSdk 24` / `targetSdk 36`); both presets build through the Gradle template in `android/`. That folder is git-ignored — Godot generates it from its export templates — so on a fresh clone `build.ps1` installs it automatically during the first Android export (in the editor: `Project -> Install Android Build Template`). Configure the Android SDK path in Godot (`Editor Settings -> Export -> Android`). For release signing, `build.ps1` reads `keystore.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; git-ignored) and hands it to Godot for that export only; if the file is absent it uses the keystore set on the preset (`Project -> Export -> Android -> Keystore`). The two presets hold their own copies of the package name and version, so change `version/code` and `version/name` in both — `build.ps1` warns when they differ.
 - **iOS (iPhone & iPad):** Open `export_presets.cfg` preset `"iOS"` on macOS with Xcode & Apple signing configured.
+
+### Running on an Android Emulator
+`emulator.ps1` starts a virtual device, installs `release/android/briscola.apk` on it, and launches the game. It finds the Android SDK through `ANDROID_HOME`, so `adb` and `emulator` do not need to be on `PATH`.
+
+```powershell
+./emulator.ps1 -List                              # virtual devices and whether they are running
+./emulator.ps1 medium_phone                       # start if needed, install the APK, launch the game
+./emulator.ps1 medium_tablet -Action Start        # one step at a time: Start | Install | Launch | Stop
+./emulator.ps1 medium_phone -Action Install -Reinstall   # replace a copy signed with another key (wipes its saved data)
+./emulator.ps1 medium_phone -Action Stop -Force   # end an emulator that has frozen
+```
+
+A device whose short side is under 600dp (e.g. `medium_phone`) gets the portrait phone layout; a larger one (e.g. `medium_tablet`) gets the landscape tablet layout. Once its menu is on screen the game logs one line stating which it chose (`Briscola ready: phone layout, canvas 720x1600, bounds ...`), visible with `adb logcat -s godot`. `-Action Stop` waits until the emulator has fully exited: it saves its state on the way out, and restarting it before that finishes can freeze it.
+
+### Screen Orientation (Android & iOS)
+`display/window/handheld/orientation` is set to **Sensor** so the exported manifest / plist allows both orientations. `LayoutMetrics` then locks the device at startup: **portrait** on phones, **sensor-landscape** on tablets (`DisplayServer.screen_set_orientation`). Keep the project setting on Sensor — pinning it to landscape or portrait would stop one of the two device classes from rotating into its layout.
+
+### Layout Code Conventions
+All screens are positioned in code. `LayoutMetrics.left/right/top/bottom` are the visible (safe-area) bounds in playfield coordinates, and `(640, 400)` is always the screen centre. Landscape code may assume the 1280×800 playfield; portrait code (gated on `LayoutMetrics.is_portrait`) must anchor to those bounds, because a phone's canvas is 720 wide and 1240–1700 tall depending on the device.
+
+Touch input: every control handles `InputEventScreenTouch` / `InputEventScreenDrag` itself, so `input_devices/pointing/emulate_mouse_from_touch` is switched **off** in `project.godot`. With it on, Android delivers each touch twice (as a touch and as an imitation mouse event) and toggles fire twice. When scrolling content under the finger, use the drag's `relative` movement, not its `position` inside the moving control.
