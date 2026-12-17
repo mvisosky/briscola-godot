@@ -13,11 +13,17 @@
   Without either, the APK falls back to Godot's debug keystore; the bundle refuses to build,
   because Play Console only accepts a release-signed bundle.
 
+  Firebase Crashlytics + Analytics:
+    google-services.test.json  -> used by default for -Target Android (emulator / sideload)
+    google-services.prod.json  -> required by default for -Target AndroidBundle (Play Console)
+    Override either with -FirebaseEnv test | prod.
+
 .EXAMPLE
   ./build.ps1 -Target Local
   ./build.ps1 -Target Steam
   ./build.ps1 -Target Android
   ./build.ps1 -Target Android -AndroidDebug
+  ./build.ps1 -Target Android -FirebaseEnv prod
   ./build.ps1 -Target AndroidBundle
   ./build.ps1 -Target All -RegenerateDecks
 #>
@@ -25,6 +31,8 @@ param(
   [ValidateSet("Local", "Steam", "Android", "AndroidBundle", "All")]
   [string]$Target = "Local",
   [string]$GodotPath = "F:\Godot_v4.7.2-stable_win64",
+  [ValidateSet("", "test", "prod")]
+  [string]$FirebaseEnv = "",
   [switch]$RegenerateDecks,
   [switch]$SkipTests,
   [switch]$AndroidDebug
@@ -186,12 +194,31 @@ function Get-AndroidExportEnv([hashtable]$signingEnv = @{}) {
 }
 
 # The Gradle build template under android/ is git-ignored (Godot generates it from its export
-# templates), so a fresh clone does not have it. When it is missing, ask Godot to install it as
-# part of the export. An existing template is never reinstalled: that would overwrite any edits.
-function Get-AndroidTemplateArgs {
-  if (Test-Path (Join-Path $root "android\build\build.gradle")) { return @() }
-  Write-Host "Android build template not found under android/; Godot will install it during this export."
-  return @("--install-android-build-template")
+# templates), so a fresh clone does not have it. Install it from Godot's android_source.zip
+# before applying the Firebase overlay; an existing template is never overwritten.
+function Initialize-AndroidBuildTemplate {
+  $androidBuildDir = Join-Path $root "android\build"
+  if (Test-Path (Join-Path $androidBuildDir "build.gradle")) { return }
+  $androidSourceZip = Join-Path $tplDir "android_source.zip"
+  if (-not (Test-Path $androidSourceZip)) {
+    throw "Android build template not found under android/ and '$androidSourceZip' is missing."
+  }
+  Write-Host "Installing Android build template into android/build/..."
+  New-Item -ItemType Directory -Force $androidBuildDir | Out-Null
+  [System.IO.Compression.ZipFile]::ExtractToDirectory($androidSourceZip, $androidBuildDir)
+  Set-Content -Path (Join-Path $root "android\.build_version") -Value "4.7.2.stable" -NoNewline -Encoding ASCII
+}
+
+function Resolve-FirebaseEnv([string]$defaultEnv) {
+  if (-not [string]::IsNullOrEmpty($FirebaseEnv)) { return $FirebaseEnv }
+  return $defaultEnv
+}
+
+function Apply-FirebaseAndroidOverlay([string]$envName, [switch]$RequireConfig) {
+  $overlayScript = Join-Path $root "tools\android_firebase\apply_overlay.ps1"
+  if (Test-Path $overlayScript) {
+    & $overlayScript -ProjectRoot $root -FirebaseEnv $envName -RequireConfig:$RequireConfig
+  }
 }
 
 # The two Android presets describe the same app; warn when their identity or version drift apart.
@@ -207,15 +234,18 @@ function Test-AndroidPresetsInSync {
 
 function Export-AndroidApk {
   $apkFile = Join-Path $releaseDir "android\briscola.apk"
-  $templateArgs = @(Get-AndroidTemplateArgs)
+  $fbEnv = Resolve-FirebaseEnv "test"
+  $requireFb = -not [string]::IsNullOrEmpty($FirebaseEnv)
+  Initialize-AndroidBuildTemplate
+  Apply-FirebaseAndroidOverlay $fbEnv -RequireConfig:$requireFb
   $signing = Get-AndroidReleaseSigning $androidApkPreset
   if ($AndroidDebug -or -not $signing) {
     Write-Host "No Android release keystore configured (or -AndroidDebug specified); exporting APK signed with Godot's debug keystore for sideloading."
     Write-Host "For release-signed builds, add keystore.properties or configure Keystore -> Release in Godot Editor (Project -> Export -> Android -> Keystore)."
-    Export-Preset $androidApkPreset $apkFile -DebugExport -EnvVars (Get-AndroidExportEnv) -ExtraArgs $templateArgs
+    Export-Preset $androidApkPreset $apkFile -DebugExport -EnvVars (Get-AndroidExportEnv)
   } else {
     Write-Host "Release-signing the APK using $($signing.Source)."
-    Export-Preset $androidApkPreset $apkFile -EnvVars (Get-AndroidExportEnv $signing.Env) -ExtraArgs $templateArgs
+    Export-Preset $androidApkPreset $apkFile -EnvVars (Get-AndroidExportEnv $signing.Env)
   }
   Write-Host "Built Android APK (emulator / sideload): $apkFile"
 }
@@ -226,17 +256,19 @@ function Export-AndroidBundle {
   }
   Test-AndroidPresetsInSync
   $aabFile = Join-Path $releaseDir "android-bundle\briscola.aab"
-  $templateArgs = @(Get-AndroidTemplateArgs)
+  $fbEnv = Resolve-FirebaseEnv "prod"
+  Initialize-AndroidBuildTemplate
+  Apply-FirebaseAndroidOverlay $fbEnv -RequireConfig
   if ($AndroidDebug) {
     Write-Warning "-AndroidDebug: building a debug-signed bundle. Play Console will not accept it; use it only to test with bundletool."
-    Export-Preset $androidBundlePreset $aabFile -DebugExport -EnvVars (Get-AndroidExportEnv) -ExtraArgs $templateArgs
+    Export-Preset $androidBundlePreset $aabFile -DebugExport -EnvVars (Get-AndroidExportEnv)
   } else {
     $signing = Get-AndroidReleaseSigning $androidBundlePreset
     if (-not $signing) {
       throw "No Android release keystore available. Play Console needs a release-signed bundle: add keystore.properties (storeFile, storePassword, keyAlias, keyPassword) to the project root, or set Keystore -> Release, Release User and Release Password on the '$androidBundlePreset' preset in Godot."
     }
     Write-Host "Release-signing the bundle using $($signing.Source)."
-    Export-Preset $androidBundlePreset $aabFile -EnvVars (Get-AndroidExportEnv $signing.Env) -ExtraArgs $templateArgs
+    Export-Preset $androidBundlePreset $aabFile -EnvVars (Get-AndroidExportEnv $signing.Env)
   }
   Write-Host "Built Android App Bundle (Play Console upload): $aabFile"
 }

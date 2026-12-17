@@ -20,6 +20,7 @@ var _verify_deck: String = ""
 var _verify_card_tooltip: bool = false
 var _verify_no_card_tooltip: bool = false
 var _verify_window: bool = false
+var _test_crash: bool = false
 
 
 func _ready() -> void:
@@ -43,6 +44,8 @@ func _ready() -> void:
 			autoplay_speed = 3.0
 		elif a == "--autoplay4":
 			autoplay_speed = 3.0
+		elif a == "--test-crash" and OS.is_debug_build():
+			_test_crash = true
 
 	if not _verify_deck.is_empty() and DeckManager.set_style(_verify_deck):
 		AppSettings.deck_id = DeckManager.current_id
@@ -59,6 +62,8 @@ func _ready() -> void:
 		call_deferred("_run_verify_window")
 	elif not _verify_dir.is_empty():
 		call_deferred("_run_verify_shots")
+	elif _test_crash and OS.is_debug_build():
+		CrashReporter.call_deferred("trigger_test_crash")
 
 
 ## One log line for device checks (adb logcat), printed once the menu is really on screen: the first
@@ -93,6 +98,16 @@ func switch_scene(scene_name: String, params: Dictionary = {}) -> void:
 
 	current_scene = packed.instantiate()
 	scene_container.add_child(current_scene)
+	CrashReporter.log_breadcrumb("scene:" + scene_name)
+	CrashReporter.set_key_string("active_scene", scene_name)
+	if scene_name == "play":
+		var mode_str: String = "%dv%d" % [int(AppSettings.players_mode / 2), int(AppSettings.players_mode / 2)]
+		var diff_str: String = str(params.get("difficulty", "medium"))
+		CrashReporter.set_key_string("game_mode", mode_str)
+		CrashReporter.set_key_string("difficulty", diff_str)
+		CrashReporter.set_key_int("match_target", AppSettings.match_best_of)
+		CrashReporter.set_key_string("deck_id", AppSettings.deck_id)
+		CrashReporter.log_event("match_started", "mode", mode_str)
 	if current_scene.has_method("enter"):
 		current_scene.enter(self, params)
 
