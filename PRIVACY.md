@@ -1,16 +1,18 @@
 # Privacy Policy for Briscola
 
-**Effective date:** December 13, 2026
+**Effective date:** December 16, 2026
 
 This Privacy Policy describes how **Briscola** handles information when you use the Android app (`com.mvisosky.briscola`) or the Windows desktop version.
 
 ## Information Collection and Use
 
-**Briscola does not collect, transmit, or share any personal information or usage data.**
+Briscola's gameplay runs completely offline — there are no user accounts, no online multiplayer, and no advertising.
 
-- **Offline Only:** Briscola runs entirely offline on your device and does not communicate with any external servers. There are no accounts and no online play; every opponent and partner is a computer player.
-- **No Analytics or Advertising:** The game contains no ads, no analytics SDKs, no crash-reporting telemetry, and no advertising identifiers.
-- **Zero Device Permissions:** The Android app requests no Android permissions (no network access, location, microphone, camera, contacts, or external storage).
+- **Windows Desktop:** Runs 100% offline with zero telemetry, no analytics, and no crash reporting.
+- **Android (`com.mvisosky.briscola`):** Integrates **Firebase Crashlytics** and **Firebase Analytics** (provided by Google LLC) to help diagnose crashes and monitor app stability:
+  - **Crash & diagnostic data:** Stack traces, crash-state breadcrumbs (such as active screen, layout mode, game mode, difficulty, and deck style), Crashlytics installation UUID, and device/OS metadata (device model, OS version, app version).
+  - **Stability & session metrics:** Basic crash-free user/session counts and lightweight match-start events via Firebase Analytics.
+  - **Network permissions:** The Android app requests `INTERNET` and `ACCESS_NETWORK_STATE` permissions solely to transmit crash reports and diagnostic telemetry to Firebase. It does not request location, camera, microphone, contacts, or external storage permissions.
 
 ## Local Data Storage
 
@@ -28,13 +30,15 @@ You can clear this data at any time:
 
 ## Third-Party Services
 
-Briscola does not integrate with any third-party services that collect data.
+The Windows desktop version does not integrate any third-party services that collect data.
 
-The store you download Briscola from (such as Google Play) operates under its own privacy policy, which covers the download itself and any statistics the store gathers. Briscola sends nothing to it.
+The Android version uses **Google Firebase Crashlytics** and **Google Analytics for Firebase** (Google LLC) for crash reporting and app stability diagnostics. Their handling of diagnostic data is governed by the [Google Privacy Policy](https://policies.google.com/privacy) and [Firebase Privacy and Security](https://firebase.google.com/support/privacy).
+
+The store you download Briscola from (such as Google Play) operates under its own privacy policy, which covers the download itself and any statistics the store gathers.
 
 ## Children's Privacy
 
-Because Briscola collects no personal data from any user, it does not knowingly collect personal information from children under 13 (or the applicable age in your region).
+Briscola does not require accounts or knowingly collect personal information such as names, email addresses, or contact details from children under 13 (or the applicable age in your region). Crash and stability diagnostics on Android are limited to technical app/device state.
 
 ## Changes to This Privacy Policy
 

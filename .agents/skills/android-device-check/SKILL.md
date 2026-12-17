@@ -111,6 +111,7 @@ Pick what applies to the change. For a release candidate, do all of it on both e
 - **Play:** tap a card in the hand and confirm it is played. Hold the empty table and confirm the game speeds up.
 - **Overlays:** Options, How to play, the pause menu and (in 2 vs 2) Talk open, respond to taps and close.
 - **Log:** `Get-GameLog -ErrorsOnly` returns nothing.
+- **Firebase Crashlytics (when `google-services.test.json` is present):** `adb logcat -s godot FirebaseCrashlytics` shows `CrashReporter: BriscolaCrashlytics singleton active` and `Initializing Firebase Crashlytics`. On `-AndroidDebug` builds, a test crash can be triggered via `Invoke-DeviceAdb shell am start -n com.mvisosky.briscola/com.godot.game.GodotAppLauncher --ez briscola_test_crash true`.
 
 ### 6. Leave the emulator as you found it
 

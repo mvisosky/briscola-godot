@@ -15,6 +15,11 @@ config/description="The classic Italian trick-taking card game."
 run/main_scene="res://src/scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon.png"
+boot_splash/bg_color=Color(0.02, 0.1, 0.05, 1)
+boot_splash/show_image=true
+boot_splash/image="res://assets/icon.png"
+boot_splash/fullsize=false
+boot_splash/minimum_display_time=0
 
 [autoload]
 
@@ -25,6 +30,7 @@ DeckManager="*res://src/autoload/deck_manager.gd"
 SfxManager="*res://src/autoload/sfx_manager.gd"
 MusicManager="*res://src/autoload/music_manager.gd"
 SteamBridge="*res://src/autoload/steam_bridge.gd"
+CrashReporter="*res://src/autoload/crash_reporter.gd"
 
 [display]
 

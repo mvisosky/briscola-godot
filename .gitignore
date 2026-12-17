@@ -44,7 +44,8 @@ mono_crash.*.json
 keystore.properties
 .env
 .env.*
-google-services.json
+google-services*.json
+google-services*.json
 *service-account*.json
 
 # Steamworks / SteamPipe build artifacts

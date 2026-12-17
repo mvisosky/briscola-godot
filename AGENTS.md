@@ -33,9 +33,10 @@ $godot = "F:\Godot_v4.7.2-stable_win64\Godot_v4.7.2-stable_win64_console.exe"
 & $godot --headless --path . --import --quit
 
 # Builds (run the tests first unless -SkipTests)
-./build.ps1 -Target Local           # release/windows/briscola.exe + zip
-./build.ps1 -Target Android         # release/android/briscola.apk
-./build.ps1 -Target AndroidBundle   # release/android-bundle/briscola.aab (needs the release key)
+./build.ps1 -Target Local                         # release/windows/briscola.exe + zip
+./build.ps1 -Target Android                       # release/android/briscola.apk (Firebase: test)
+./build.ps1 -Target AndroidBundle                 # release/android-bundle/briscola.aab (Firebase: prod, needs release key)
+./build.ps1 -Target AndroidBundle -FirebaseEnv test # release-signed internal-test AAB (Firebase: test)
 
 # Android emulator: start, install the APK, launch
 ./emulator.ps1 medium_phone         # portrait phone layout
@@ -47,10 +48,10 @@ The remaining flags (`--verify-deck`, `--verify-card-tooltip`, `--verify-window`
 ## Architecture
 
 - `src/core/` — rules, AI, deck registry, tracker, table talk. Plain `RefCounted` classes with `class_name`. They use no autoloads, scene tree or display calls, which is what lets the tests run headless. Keep it that way.
-- `src/autoload/` — seven singletons, registered in `project.godot`: `LayoutMetrics`, `AppSettings`, `StatsManager`, `DeckManager`, `SfxManager`, `MusicManager`, `SteamBridge`.
+- `src/autoload/` — eight singletons, registered in `project.godot`: `LayoutMetrics`, `AppSettings`, `StatsManager`, `DeckManager`, `SfxManager`, `MusicManager`, `SteamBridge`, `CrashReporter`.
 - `src/scenes/` — `main.tscn` is the root shell: felt background, the active scene, the options and gallery overlays, global hotkeys and the verification runners. `main.switch_scene(name, params)` instantiates `menu`, `decks`, `play` or `result` and calls its `enter(main, params)`.
 - `src/ui/` — shared widgets and overlays (`StyledButton`, `CardSprite`, `PortraitNode`, `CardTrackerPanel`, `DrawUtils`, and the options, gallery and how-to-play overlays).
-- `tests/` and `tools/` are excluded from every export preset (`exclude_filter="tools/*,tests/*"`). Nothing under `src/` may reference them.
+- `tests/` and `tools/` are excluded from every export preset (`exclude_filter="tools/*,tests/*,google-services*.json,skills-lock.json"`). Nothing under `src/` may reference them.
 
 **All UI is built in code.** The `.tscn` files other than `main.tscn` are a single node with a script. Each screen computes positions in `_make_layout()`, creates controls in `_build()` and paints in `_draw_*()`. To move or resize something, edit those functions, not a scene file.
 
@@ -95,6 +96,7 @@ Step-by-step procedures with their scripts, under `.agents/skills/`. Read the `S
 
 - `verify-layout` — screenshot capture and pixel comparison across device classes (`capture-shots.ps1`, `compare-shots.ps1`, `contact-sheet.ps1`).
 - `android-device-check` — install and drive the game on the emulators: taps, swipes, screenshots, log, orientation (`device.ps1`).
+- **Firebase agent skills** (`firebase-basics`, `firebase-crashlytics`, `firebase-analytics`, etc.) — installed at the **project level only** under `.agents/skills/` (never globally). Always use these for Firebase tasks; update locally via `npx -y skills update --agent antigravity --yes`.
 
 Two hooks in the game exist for these checks. During a `--verify-shots` run, buttons ignore mouse hover (`StyledButton.hover_enabled`), so the real mouse pointer cannot change a screenshot. And once the menu is on screen the game prints one line, `Briscola ready: <layout> layout, canvas WxH, bounds ...`, which the emulator helper waits for and which states the layout the device was given.
 
@@ -102,12 +104,13 @@ Two hooks in the game exist for these checks. During a `--verify-shots` run, but
 
 - Use `build.ps1`. A hand-run CLI export through Gradle never returns unless the Gradle daemon is disabled (`GRADLE_OPTS=-Dorg.gradle.daemon=false -Dkotlin.compiler.execution.strategy=in-process`); the script sets this.
 - Two presets: `"Android"` (APK, for emulators and sideloading) and `"Android Play Store"` (AAB). Each holds its own package name, `version/code` and `version/name`. Change both; `build.ps1` warns when they differ.
-- `android/` is the Gradle build template, generated from Godot's export templates and git-ignored. `build.ps1` reinstalls it when missing. Do not edit or commit it.
+- `android/` is the Gradle build template, generated from Godot's export templates and git-ignored. `build.ps1` reinstalls it when missing and applies `tools/android_firebase/apply_overlay.ps1` using `google-services.test.json` (default for `-Target Android`, adds `-test` `versionNameSuffix`) or `google-services.prod.json` (required by default for `-Target AndroidBundle`, no suffix; override with `-FirebaseEnv test|prod`). Do not edit or commit `android/`.
+- `apply_overlay.ps1` also strips `com.google.android.gms.permission.AD_ID` (`tools:node="remove"`) and sets `google_analytics_adid_collection_enabled=false` in `android/build/src/main/AndroidManifest.xml` so Play Console's "No advertising ID" declaration stays valid.
 - `emulator.ps1 <avd> -Action Stop` waits for the emulator to exit. Starting one again before it has finished saving state can freeze it.
 
 ## Files to handle with care
 
-- **Secrets:** `keystore.properties`, `*.jks` and `.godot/export_credentials.cfg` hold the release signing key and its passwords. They are git-ignored. Never print their values, copy them into other files, or commit them.
+- **Secrets & Firebase configs:** `keystore.properties`, `*.jks`, `.godot/export_credentials.cfg`, and `google-services*.json` (`google-services.test.json`, `google-services.prod.json`) are git-ignored (and excluded from `.pck` exports). Never print their secret values, copy them into other files, or commit them.
 - `export_presets.cfg` is rewritten by the Godot editor. Make targeted edits and keep diffs small.
 - `release/` is build output and git-ignored.
 - `decks/` and `docs/` each contain a `.gdignore`. Keep it: without it Godot imports the images there and packs them into every build.
