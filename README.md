@@ -2,6 +2,8 @@
 
 The classic Italian trick-taking card game, built in **Godot 4.7.2** (GDScript + `gl_compatibility` renderer).
 
+2026-12-20 - Now on Google Play Store for Android. [Play Store Listing (external link)](https://play.google.com/store/apps/details?id=com.mvisosky.briscola "Briscola")
+
 ## Features
 - **AI Opponents (4 difficulties):**
   - **Easy — Nonna Rosa:** Mostly random play.
