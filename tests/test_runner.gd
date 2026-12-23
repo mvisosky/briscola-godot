@@ -267,6 +267,43 @@ func _solver_test() -> void:
 		var v2: int = BriscolaAI.solve(g.clone(false), me)
 		_check(v1 == v2, "fast solver matches minimax (seed %d: %d vs %d)" % [seed_val, v1, v2])
 
+	# Penultimate trick (deck.size() == 2) exact enumeration in insane()
+	var gp := GameState.create(1234, 1, 2)
+	while gp.deck.size() > 2:
+		var p: int = gp.turn
+		gp.play(p, BriscolaAI.medium(gp, p))
+		if gp.table.size() == 2:
+			gp.resolve()
+			gp.draw_phase()
+	var r_lead_a := RandomNumberGenerator.new()
+	r_lead_a.seed = 11
+	var r_lead_b := RandomNumberGenerator.new()
+	r_lead_b.seed = 99
+	var res_lead_a: Dictionary = BriscolaAI.insane(gp.clone(true), gp.turn, r_lead_a)
+	var res_lead_b: Dictionary = BriscolaAI.insane(gp.clone(true), gp.turn, r_lead_b)
+	_check(int(res_lead_a["samples"]) == 4 and res_lead_a["choice"] == res_lead_b["choice"], "insane deck==2 lead enumerates all 4 worlds deterministically")
+	gp.play(gp.turn, int(res_lead_a["choice"]))
+	var res_fol_a: Dictionary = BriscolaAI.insane(gp.clone(true), gp.turn, r_lead_a)
+	var res_fol_b: Dictionary = BriscolaAI.insane(gp.clone(true), gp.turn, r_lead_b)
+	_check(int(res_fol_a["samples"]) == 3 and res_fol_a["choice"] == res_fol_b["choice"], "insane deck==2 follow enumerates all 3 worlds deterministically")
+
+	# Threshold-aware medium(): spend big trump when taking locks >= 61 or stops opp >= 61
+	var gt_win := GameState.create(55, 2, 2)
+	gt_win.trump_suit = 4
+	gt_win.scores = PackedInt32Array([0, 52, 30])
+	gt_win.table = [{ "p": 2, "c": Cards.id(1, 10) }] # Re (4 pts)
+	gt_win.hands[1] = [Cards.id(2, 2), Cards.id(4, 1), Cards.id(3, 4)] # Asso di briscola at index 1
+	gt_win.turn = 1
+	_check(BriscolaAI.medium(gt_win, 1) == 1, "medium spends big trump to cross 61 immediately")
+
+	var gt_def := GameState.create(56, 2, 2)
+	gt_def.trump_suit = 4
+	gt_def.scores = PackedInt32Array([0, 35, 57])
+	gt_def.table = [{ "p": 2, "c": Cards.id(1, 10) }] # Re (4 pts -> opp reaches 61)
+	gt_def.hands[1] = [Cards.id(2, 2), Cards.id(4, 1), Cards.id(3, 4)]
+	gt_def.turn = 1
+	_check(BriscolaAI.medium(gt_def, 1) == 1, "medium spends big trump to stop opponent crossing 61")
+
 
 func _minimax4(g: GameState, team: int) -> float:
 	if g.is_over():
@@ -399,6 +436,30 @@ func _four_player_tests() -> void:
 						ok_none = false
 			_check(ok_none, "talk: 'no briscole' claim respected in sampled worlds")
 			break
+
+	# Talk: "none" claim + 1 draw + 1 trump played => 0 trumps remain in hand
+	var gn := GameState.create(124, 4, 4)
+	var tsn: int = gn.trump_suit
+	# Pick a trump not in seat 1's hand and not the face-up bottom trump_card.
+	var played_trump: int = 0
+	for r in range(2, 8):
+		var cand: int = Cards.id(tsn, r)
+		if cand != gn.trump_card and not gn.hands[1].has(cand):
+			played_trump = cand
+			break
+	gn.say(2, "none")
+	# Simulate 1 draw + 1 trump play while keeping the 40-card partition valid.
+	gn.deck.pop_back()
+	gn.played.append(played_trump)
+	gn.history.append({ "t": "d", "p": 2, "c": 0 })
+	gn.history.append({ "t": "p", "p": 2, "c": played_trump, "deck_n": gn.deck.size(), "lead": 0 })
+	var ok_none_played: bool = true
+	for _t in range(40):
+		var wn := BriscolaAI4.determinize(gn, 1, rng)
+		for x in wn.hands[2]:
+			if Cards.suit(x) == tsn:
+				ok_none_played = false
+	_check(ok_none_played, "talk: 'none' + 1 draw + 1 trump played leaves 0 trumps in sampled hand")
 
 	# Claims stay true after speaker plays
 	var claims: int = 0
