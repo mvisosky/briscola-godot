@@ -1,17 +1,43 @@
 class_name BriscolaAI4
 extends RefCounted
 ## Computer players for 4-player Briscola with partners (seats 1 & 3 vs 2 & 4).
-## Listens to public table talk and speaks to its own partner.
+## Listens to public table talk ("briscola parlata") and speaks to its own partner.
+##
+## Difficulty progression:
+##   - easy:   35% medium() heuristic, 65% random.
+##   - medium: Partnership heuristic (loads points onto winning partner, obeys
+##             "load"/"low" requests, checks whether a card is unbeatable, and
+##             defends/clinches 61 points in 4th seat).
+##   - hard:   150 constraint-filtered determinized worlds respecting table talk,
+##             rolled out with medium() and solved via Solver4 once the deck empties.
+##   - insane: Same constrained determinization + Solver4 engine with a 0.9s/move
+##             budget (evaluates far more worlds, especially when the deck is empty
+##             and the remaining 9 cards are split across 3 hidden hands).
 
+## Maps 1-based seat id (1..4) -> team id (1 or 2); index 0 unused.
 const TEAM: Array[int] = [0, 1, 2, 1, 2]
+## Fixed world count per move on Hard.
 const HARD_SAMPLES: int = 150
+## Default wall-clock budget per move on Insane (seconds).
 const INSANE_BUDGET: float = 0.9
 
 
+## Returns the partner's seat id (1 <-> 3, 2 <-> 4).
 static func partner_of(p: int) -> int:
 	return ((p + 1) % 4) + 1
 
 
+## Win-threshold utility for endgame world averaging (61+ wins, 60 draws).
+## Keeps a small margin tie-breaker so all-win or all-loss worlds prefer safer lines.
+static func _win_utility(diff: int) -> float:
+	if diff > 0:
+		return 1000.0 + float(diff) * 0.01
+	if diff < 0:
+		return -1000.0 + float(diff) * 0.01
+	return 0.0
+
+
+## Penalty for discarding card c when conceding a trick (lower = safer to throw).
 static func _discard_cost(c: int, ts: int) -> float:
 	var v: float = Cards.PTS[c] * 3.0 + Cards.STR[c] * 0.25
 	if Cards.SUIT_OF[c] == ts:
@@ -19,6 +45,7 @@ static func _discard_cost(c: int, ts: int) -> float:
 	return v
 
 
+## Penalty for leading card c onto an empty table (lower = safer to lead).
 static func _lead_cost(c: int, ts: int) -> float:
 	var v: float = Cards.PTS[c] * 2.5 + Cards.STR[c] * 0.3
 	if Cards.SUIT_OF[c] == ts:
@@ -28,6 +55,7 @@ static func _lead_cost(c: int, ts: int) -> float:
 	return v
 
 
+## Index of the cheapest card in hand to discard.
 static func _discard_idx(hand: Array, ts: int) -> int:
 	var best: float = INF
 	var bi: int = 0
@@ -39,6 +67,9 @@ static func _discard_idx(hand: Array, ts: int) -> int:
 	return bi
 
 
+## Index of the best non-trump point card to feed ("load") into a trick our partner
+## is winning; prefers highest points and breaks ties toward weaker rank. Falls back
+## to cheapest discard when holding no plain point cards.
 static func _load_idx(hand: Array, ts: int) -> int:
 	var bi: int = -1
 	var bv: int = -1
@@ -53,6 +84,9 @@ static func _load_idx(hand: Array, ts: int) -> int:
 	return bi if bi != -1 else _discard_idx(hand, ts)
 
 
+## Builds a mask of cards that CANNOT be held by an opponent (1 = safe/accounted for):
+## seat p's own hand, played cards, the visible bottom trump_card while still in the
+## deck, and trumps publicly known to be in our partner's hand (via talk or last draw).
 static func _threats(g: GameState, p: int) -> PackedByteArray:
 	var gone := PackedByteArray()
 	gone.resize(41)
@@ -73,6 +107,8 @@ static func _threats(g: GameState, p: int) -> PackedByteArray:
 	return gone
 
 
+## Returns true if no remaining threat card (card opponents could possibly hold) can
+## beat card c—meaning c is guaranteed to hold the trick against later opponents.
 static func holds(c: int, g: GameState, p: int, gone: PackedByteArray = PackedByteArray()) -> bool:
 	var g_mask: PackedByteArray = gone if gone.size() == 41 else _threats(g, p)
 	var ts: int = g.trump_suit
@@ -82,6 +118,7 @@ static func holds(c: int, g: GameState, p: int, gone: PackedByteArray = PackedBy
 	return true
 
 
+## Checks whether our partner issued a "load" or "low" request during the current trick.
 static func partner_request(g: GameState, p: int) -> String:
 	if g.talk.is_empty():
 		return ""
@@ -95,6 +132,7 @@ static func partner_request(g: GameState, p: int) -> String:
 	return ""
 
 
+## Rule-based 4-player Medium heuristic (also used as the rollout policy for Hard/Insane).
 static func medium(g: GameState, p: int) -> int:
 	var hand: Array = g.hands[p]
 	var cnt: int = hand.size()
@@ -102,6 +140,8 @@ static func medium(g: GameState, p: int) -> int:
 		return 0
 	var ts: int = g.trump_suit
 	var n_tab: int = g.table.size()
+
+	# Leading 1st onto an empty table: play lowest-risk card.
 	if n_tab == 0:
 		var best_v: float = INF
 		var bi: int = 0
@@ -115,11 +155,14 @@ static func medium(g: GameState, p: int) -> int:
 	var best_p: int = g.trick_winner()
 	var best_c: int = g.trick_winner_card()
 	var trick_pts: int = g.trick_points()
-	var last: bool = (n_tab == 3)
+	var last: bool = (n_tab == 3) # true when acting 4th (last to play in the trick)
 	var req: String = partner_request(g, p)
 	var late_game: bool = g.deck.size() <= 4
 	var discard: int = _discard_idx(hand, ts)
 
+	# Case A: Our partner is currently winning the trick.
+	# Feed points ("load") if we play last, partner asked for points, or partner's card
+	# cannot be beaten by opponents; otherwise stay low.
 	if TEAM[best_p] == TEAM[p]:
 		if req == "low":
 			return discard
@@ -127,6 +170,9 @@ static func medium(g: GameState, p: int) -> int:
 			return _load_idx(hand, ts)
 		return discard
 
+	# Case B: An opponent is currently winning the trick.
+	# 1) Try to overtake with a non-trump of the winning suit; before 4th seat, only
+	#    risk a carico (>4 pts) if it is unbeatable by remaining opponents.
 	var gone: PackedByteArray = PackedByteArray() if last else _threats(g, p)
 	var best_same: int = -1
 	var best_same_pts: int = -1
@@ -140,6 +186,7 @@ static func medium(g: GameState, p: int) -> int:
 	if best_same != -1 and (last or trick_pts + best_same_pts >= 2):
 		return best_same
 
+	# 2) Find cheapest winning trump (penalizing early Asso/Tre of trumps on small pots).
 	var cheap_trump: int = -1
 	var cheap_trump_cost: float = INF
 	for i in range(cnt):
@@ -153,10 +200,20 @@ static func medium(g: GameState, p: int) -> int:
 				cheap_trump = i
 				cheap_trump_cost = cost
 
+	# 3) Decide whether spending cheap_trump beats conceding with discard.
 	var discard_pts: int = Cards.PTS[hand[discard]]
 	if cheap_trump != -1:
 		var tc: int = hand[cheap_trump]
 		var big_trump: bool = Cards.RANK_OF[tc] == 1 or Cards.RANK_OF[tc] == 3
+		# In 4th seat, taking is guaranteed: spend any trump to clinch 61 or block 61.
+		if last:
+			var my_team: int = TEAM[p]
+			var my_score: int = g.scores[my_team]
+			var opp_score: int = g.scores[3 - my_team]
+			if my_score < 61 and my_score + trick_pts + Cards.PTS[tc] >= 61:
+				return cheap_trump
+			if my_score < 61 and opp_score < 61 and opp_score + trick_pts + discard_pts >= 61:
+				return cheap_trump
 		if trick_pts >= 10:
 			return cheap_trump
 		if trick_pts >= 3 and (not big_trump or late_game):
@@ -166,11 +223,13 @@ static func medium(g: GameState, p: int) -> int:
 		if Cards.SUIT_OF[hand[discard]] == ts and not big_trump:
 			return cheap_trump
 
+	# If we skipped a 0-point same-suit overtake earlier, take it now rather than dump.
 	if best_same != -1:
 		return best_same
 	return discard
 
 
+## Beginner 4-player opponent: uses medium() 35% of the time, otherwise random.
 static func easy(g: GameState, p: int, rng: RandomNumberGenerator) -> int:
 	if rng.randf() < 0.35:
 		return medium(g, p)
@@ -178,13 +237,16 @@ static func easy(g: GameState, p: int, rng: RandomNumberGenerator) -> int:
 
 
 ## Thread-safe in-place make/unmake alpha-beta solver for 4-player empty-deck endgames.
+## Seats 1 & 3 cooperate (same maximizing/minimizing side) against seats 2 & 4.
+## Note: unlike 1v1, empty-deck 2v2 still has hidden cards across 3 other hands, so
+## this solver is called per sampled world (double-dummy) inside sample_choice().
 class Solver4 extends RefCounted:
-	var sh: Array[PackedInt32Array] = []
-	var sn := PackedInt32Array([0, 0, 0, 0, 0])
-	var tc := PackedInt32Array()
-	var tp := PackedInt32Array()
-	var ts: int = 1
-	var steam: int = 1
+	var sh: Array[PackedInt32Array] = [] # sh[1..4]: each seat's active hand
+	var sn := PackedInt32Array([0, 0, 0, 0, 0]) # current hand sizes per seat
+	var tc := PackedInt32Array() # cards played along the search path, indexed by ply
+	var tp := PackedInt32Array() # seat that played tc[ply]
+	var ts: int = 1              # trump suit
+	var steam: int = 1           # maximizing team (1 or 2)
 
 	func _init() -> void:
 		sh.resize(5)
@@ -195,6 +257,7 @@ class Solver4 extends RefCounted:
 		tc.resize(16)
 		tp.resize(16)
 
+	## Loads an empty-deck GameState into solver buffers; returns current table size.
 	func load_world(w: GameState, team: int) -> int:
 		assert(w.deck.is_empty(), "solver needs an empty deck")
 		for p in range(1, 5):
@@ -211,6 +274,8 @@ class Solver4 extends RefCounted:
 			tp[k] = w.table[k]["p"]
 		return tn
 
+	## Recursive team alpha-beta over the remaining <= 12 plies (3 tricks x 4 cards).
+	## `tn` is how many cards are already on the current trick (0..3).
 	func _search(turn: int, ply: int, tn: int, alpha: int, beta: int, out: PackedInt32Array = PackedInt32Array()) -> int:
 		var hand: PackedInt32Array = sh[turn]
 		var n: int = sn[turn]
@@ -221,6 +286,7 @@ class Solver4 extends RefCounted:
 		var has_out: bool = out.size() > 0
 
 		for i in range(n):
+			# Make move: swap-remove card i and record it at tc[ply]/tp[ply].
 			var c: int = hand[i]
 			var last: int = hand[n - 1]
 			hand[i] = last
@@ -230,8 +296,10 @@ class Solver4 extends RefCounted:
 
 			var v: int
 			if tn < 3:
+				# Trick still in progress: advance to next seat counter-clockwise.
 				v = _search((turn % 4) + 1, ply + 1, tn + 1, alpha, beta)
 			else:
+				# 4th card completes the trick: evaluate winner & total points over tc[ply-3..ply].
 				var s: int = ply - 3
 				var bc: int = tc[s]
 				var bw: int = tp[s]
@@ -249,12 +317,16 @@ class Solver4 extends RefCounted:
 						bc = x
 						bw = tp[k]
 				var gain: int = pts if TEAM[bw] == steam else -pts
+				# Winner bw leads the next trick (tn = 0); shift alpha-beta window by gain.
 				v = gain + _search(bw, ply + 1, 0, alpha - gain, beta - gain)
 
+			# Unmake move.
 			sn[turn] = n
 			hand[n - 1] = last
 			hand[i] = c
 
+			# Keep alpha un-updated when collecting all root values: failing low on
+			# non-best moves would return upper bounds and bias multi-world averages.
 			if has_out:
 				out[i] = v
 			elif maximizing:
@@ -273,10 +345,12 @@ class Solver4 extends RefCounted:
 					break
 		return best
 
+	## Exact final team point differential for `team` on an empty-deck world.
 	func solve(w: GameState, team: int) -> int:
 		var tn: int = load_world(w, team)
 		return (w.scores[team] - w.scores[3 - team]) + _search(w.turn, tn, tn, -1000, 1000)
 
+	## Exact final team point differential for every card in w.hands[w.turn].
 	func solve_root(w: GameState) -> PackedInt32Array:
 		var team: int = TEAM[w.turn]
 		var tn: int = load_world(w, team)
@@ -289,16 +363,24 @@ class Solver4 extends RefCounted:
 		return out
 
 
+## Convenience wrapper around Solver4.solve().
 static func solve(w: GameState, team: int) -> int:
 	var s := Solver4.new()
 	return s.solve(w, team)
 
 
+## Convenience wrapper around Solver4.solve_root().
 static func solve_root(w: GameState) -> PackedInt32Array:
 	var s := Solver4.new()
 	return s.solve_root(w)
 
 
+## Extracts logical hand constraints for seats other than `me` from public history and
+## table talk so determinize() only generates deals consistent with what was announced:
+##   - fixed:  { card_id -> seat } for unplayed announced trump Asso/Tre and the face-up
+##             bottom trump_card after it has been drawn.
+##   - counts: Array of { p, kind, P, D } for set-based claims ("trumps", "none", "carico"),
+##             recording the cards P played and draws D taken by seat p since the claim.
 static func constraints(g: GameState, me: int) -> Dictionary:
 	var ts: int = g.trump_suit
 	var played_mask := PackedByteArray()
@@ -307,10 +389,12 @@ static func constraints(g: GameState, me: int) -> Dictionary:
 		played_mask[c] = 1
 	var fixed: Dictionary = {}
 	var counts: Array = []
+	# Once the deck empties, everyone saw which seat picked up the face-up trump_card.
 	if g.deck.is_empty() and played_mask[g.trump_card] == 0:
 		for e in g.history:
 			if e["t"] == "d" and e["c"] == g.trump_card and e["p"] != me:
 				fixed[e["c"]] = e["p"]
+	# Translate every public talk claim by another seat into a hard constraint.
 	for t in g.talk:
 		var tp: int = t["p"]
 		if tp != me:
@@ -333,6 +417,7 @@ static func constraints(g: GameState, me: int) -> Dictionary:
 	return { "fixed": fixed, "counts": counts }
 
 
+## Counts how many cards in `list` belong to trump suit `ts`.
 static func _count_trumps(list: Array, ts: int) -> int:
 	var cnt: int = 0
 	for c in list:
@@ -341,6 +426,7 @@ static func _count_trumps(list: Array, ts: int) -> int:
 	return cnt
 
 
+## Counts how many plain carichi (non-trump Asso/Tre) are in `list`.
 static func _count_carichi(list: Array, ts: int) -> int:
 	var cnt: int = 0
 	for c in list:
@@ -349,6 +435,10 @@ static func _count_carichi(list: Array, ts: int) -> int:
 	return cnt
 
 
+## Verifies whether a sampled world satisfies all count-based table-talk claims:
+##   - "trumps"/"carico": at least 1 matching card must still be in hand or played since claim.
+##   - "none":            trumps in hand + trumps played since claim cannot exceed draws D
+##                        taken since claim (since the seat held 0 trumps when speaking).
 static func _consistent(w: GameState, cons: Dictionary) -> bool:
 	var ts: int = w.trump_suit
 	for k in cons["counts"]:
@@ -358,7 +448,7 @@ static func _consistent(w: GameState, cons: Dictionary) -> bool:
 			if _count_trumps(h, ts) + _count_trumps(k["P"], ts) < 1:
 				return false
 		elif kind == "none":
-			if _count_trumps(h, ts) > k["D"]:
+			if _count_trumps(h, ts) + _count_trumps(k["P"], ts) > k["D"]:
 				return false
 		elif kind == "carico":
 			if _count_carichi(h, ts) + _count_carichi(k["P"], ts) < 1:
@@ -366,6 +456,10 @@ static func _consistent(w: GameState, cons: Dictionary) -> bool:
 	return true
 
 
+## Samples one random 4-player world consistent with seat me's view and public talk.
+## Fixed cards (known trump Asso/Tre or drawn trump_card) are placed directly into their
+## owner's hand; remaining unseen cards are shuffled into the other slots and checked
+## against count-based talk constraints (rejection sampling, up to 40 retries).
 static func determinize(g: GameState, me: int, rng: RandomNumberGenerator, cons: Dictionary = {}) -> GameState:
 	if cons.is_empty():
 		cons = constraints(g, me)
@@ -379,6 +473,7 @@ static func determinize(g: GameState, me: int, rng: RandomNumberGenerator, cons:
 	if deck_n > 0:
 		known[g.trump_card] = 1
 
+	# Reserve cards whose exact holder is publicly known.
 	var fixed_by: Array = [[], [], [], [], []]
 	for i in range(1, 5):
 		fixed_by[i] = []
@@ -393,6 +488,7 @@ static func determinize(g: GameState, me: int, rng: RandomNumberGenerator, cons:
 		if known[c] == 0:
 			pool.append(c)
 
+	# Rejection-sample until all count-based talk claims hold (cap retries for safety).
 	var w: GameState = null
 	for _try in range(40):
 		Cards.shuffle(pool, rng)
@@ -419,6 +515,8 @@ static func determinize(g: GameState, me: int, rng: RandomNumberGenerator, cons:
 	return w
 
 
+## Rolls out a determinized 4-player world with medium() until the deck empties, then
+## solves the last 3 tricks exactly via Solver4. Returns team point differential.
 static func _playout(w: GameState, team: int, solver: Solver4) -> int:
 	while true:
 		if w.is_over():
@@ -433,6 +531,9 @@ static func _playout(w: GameState, team: int, solver: Solver4) -> int:
 	return 0
 
 
+## Shared Monte Carlo sampling engine for 4-player Hard (fixed samples) and Insane
+## (time-budgeted). Uses 61-point win utility once the deck empties (exact Solver4
+## outcomes per sampled world) and raw team point margin during heuristic rollouts.
 static func sample_choice(g: GameState, p: int, rng: RandomNumberGenerator, opts: Dictionary) -> Dictionary:
 	var hand: Array = g.hands[p]
 	var cnt: int = hand.size()
@@ -454,12 +555,18 @@ static func sample_choice(g: GameState, p: int, rng: RandomNumberGenerator, opts
 	while true:
 		var world: GameState = determinize(g, p, rng, cons)
 		if g.deck.is_empty():
+			# Deck empty: remaining 9 unseen cards are split across 3 seats; solve each
+			# sampled deal with Solver4 and aggregate via 61-point win utility.
 			var vals: PackedInt32Array = solver.solve_root(world)
 			for i in range(cnt):
-				totals[i] += float(vals[i])
+				totals[i] += _win_utility(vals[i])
 		else:
+			# Mid-game: evaluate every legal card on the same sampled world.
 			for i in range(cnt):
 				var w: GameState = world.clone(false)
+				# Keep public table talk read-only during rollouts so medium() respects
+				# announced trumps in _threats() and active partner requests.
+				w.talk = g.talk
 				w.play(p, i)
 				if w.table.size() == 4:
 					w.resolve()
@@ -482,6 +589,8 @@ static func sample_choice(g: GameState, p: int, rng: RandomNumberGenerator, opts
 	return { "choice": bi, "samples": samples }
 
 
+## Public entry point: selects a 0-based card index for seat p at the given difficulty.
+## Honors explicit partner "load"/"low" requests when safe before falling back to search.
 static func choose(g: GameState, p: int, level: String, rng: RandomNumberGenerator = null, budget_override: float = -1.0) -> int:
 	if rng == null:
 		rng = RandomNumberGenerator.new()
@@ -492,7 +601,11 @@ static func choose(g: GameState, p: int, level: String, rng: RandomNumberGenerat
 	if level != "easy" and not g.table.is_empty():
 		var req: String = partner_request(g, p)
 		if req == "low":
-			return _discard_idx(hand, g.trump_suit)
+			# Respect partner's low call unless opponents already dropped a big trick
+			# (carico / 10+ pts), in which case hard/insane should evaluate winning it.
+			var opp_big: bool = TEAM[g.trick_winner()] != TEAM[p] and g.trick_points() >= 10
+			if not opp_big or level == "medium":
+				return _discard_idx(hand, g.trump_suit)
 		if req == "load" and TEAM[g.trick_winner()] == TEAM[p]:
 			return _load_idx(hand, g.trump_suit)
 	if level == "easy":
@@ -505,6 +618,7 @@ static func choose(g: GameState, p: int, level: String, rng: RandomNumberGenerat
 	return sample_choice(g, p, rng, { "samples": HARD_SAMPLES })["choice"]
 
 
+## Returns true if seat p already made a talk statement of `kind` within `tricks` tricks.
 static func _said_recently(g: GameState, p: int, kind: String, tricks: int) -> bool:
 	for k in range(g.talk.size() - 1, -1, -1):
 		var t: Dictionary = g.talk[k]
@@ -515,6 +629,10 @@ static func _said_recently(g: GameState, p: int, kind: String, tricks: int) -> b
 	return false
 
 
+## Decides what (if anything) seat p says before playing card index `idx`.
+## Only makes hand claims ("ace", "three", "trumps", "none", "carico") that remain
+## true for the cards KEPT after playing `idx`, so announcements never go stale
+## immediately on the same turn.
 static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumberGenerator = null) -> String:
 	if rng == null:
 		rng = RandomNumberGenerator.new()
@@ -526,6 +644,7 @@ static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumb
 	var ts: int = g.trump_suit
 	var n_tab: int = g.table.size()
 
+	# Cards that will remain in hand after playing idx.
 	var kept: Array = []
 	for k in range(hand.size()):
 		if k != idx:
@@ -538,6 +657,7 @@ static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumb
 			return false
 		return true
 
+	# Easy bots occasionally blurt out a random true claim.
 	if level == "easy":
 		if rng.randf() < 0.2:
 			var opts: Array[String] = []
@@ -548,6 +668,8 @@ static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumb
 				return opts[rng.randi_range(0, opts.size() - 1)]
 		return ""
 
+	# Tactical trick requests when acting 1st or 2nd: ask partner to load if our
+	# card is guaranteed to hold, or play low when leading a 0-point liscio.
 	if n_tab <= 1 and not hand.is_empty():
 		var wins_now: bool = (n_tab == 0) or Cards.beats(c, g.trick_winner_card(), ts)
 		if wins_now and holds(c, g, p):
@@ -555,10 +677,12 @@ static func speak(g: GameState, p: int, idx: int, level: String, rng: RandomNumb
 		if n_tab == 0 and Cards.PTS[c] == 0 and rng.randf() < 0.35:
 			return "low"
 
+	# High-value hand info: announce holding Asso or Tre of trumps while cards remain.
 	for k in ["ace", "three"]:
 		if not g.deck.is_empty() and claimable.call(k):
 			return k
 
+	# Occasional general hand info ("trumps", "none", "carico"), throttled to avoid spam.
 	if not g.deck.is_empty() and rng.randf() < 0.2:
 		var opts: Array[String] = []
 		for k in ["trumps", "none", "carico"]:
