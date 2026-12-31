@@ -1,0 +1,801 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "閉じる"
+
+msgid "UI_ON"
+msgstr "オン"
+
+msgid "UI_OFF"
+msgstr "オフ"
+
+msgid "UI_ON_LOWER"
+msgstr "オン"
+
+msgid "UI_OFF_LOWER"
+msgstr "オフ"
+
+msgid "UI_MAIN_MENU"
+msgstr "メインメニュー"
+
+msgid "UI_YOU"
+msgstr "あなた"
+
+msgid "UI_US"
+msgstr "自チーム"
+
+msgid "UI_THEM"
+msgstr "相手チーム"
+
+msgid "UI_YOUR_TEAM"
+msgstr "あなたのチーム"
+
+msgid "UI_OPPONENTS"
+msgstr "対戦相手"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "難易度：%s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "かんたん"
+
+msgid "DIFF_MEDIUM"
+msgstr "ふつう"
+
+msgid "DIFF_HARD"
+msgstr "むずかしい"
+
+msgid "DIFF_INSANE"
+msgstr "鬼"
+
+msgid "MATCH_SINGLE"
+msgstr "1回勝負"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d番勝負"
+
+msgid "MODE_1V1"
+msgstr "1対1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2対2  ·  ペア戦"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2対2"
+
+msgid "STATS_LINE"
+msgstr "%d勝  ·  %d敗  ·  %d分"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "イタリアの伝統カードゲーム"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s ＆ %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "パートナー：%s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "遊び方"
+
+msgid "MENU_CARD_DECKS"
+msgstr "カードデッキ"
+
+msgid "MENU_OPTIONS"
+msgstr "オプション"
+
+msgid "MENU_QUIT"
+msgstr "終了"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "難易度をタップして開始"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "難易度を選んで開始   ·   Tab 1対1/2対2   ·   B 試合数   ·   D デッキ   ·   O オプション   ·   F11 全画面   ·   M 音声   ·   N 音楽"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "オプション"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "BGM音量"
+
+msgid "OPT_SFX_VOL"
+msgstr "効果音音量"
+
+msgid "OPT_LANGUAGE"
+msgstr "言語"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "言語を選択"
+
+msgid "OPT_LANG_AUTO"
+msgstr "自動（システム）"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "自動（%s）"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "音声はミュート中"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "音声はミュート中 (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "BGMはオフです"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "BGMはオフです (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "ウィンドウサイズ"
+
+msgid "OPT_FULLSCREEN"
+msgstr "フルスクリーン"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "エディタの埋め込みプレビューではリサイズと全画面が固定されます — 「Embed Game on Next Play」をオフにするか単体実行してください"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "カードトラッカー"
+
+msgid "OPT_QUIPS"
+msgstr "相手のセリフ"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "カードの強さ・得点を表示"
+
+msgid "OPT_CARD_DECK"
+msgstr "カードデッキ"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "すべてのデッキスタイル"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "外側をタップして閉じる"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "上下 選択   ·   左右 変更   ·   Esc 閉じる"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "カードデッキスタイル"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "すべて"
+
+msgid "DECKS_TIP_ALL"
+msgstr "すべてのデッキスタイル"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "オリジナル特製デッキ"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "イタリア式スートのデッキ"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "スペイン式スートのデッキ"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "フランス式スートのデッキ"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "ドイツ式スートのデッキ"
+
+msgid "DECK_SELECTED"
+msgstr "選択中"
+
+msgid "DECK_USE"
+msgstr "使用する"
+
+msgid "DECK_VIEW_40"
+msgstr "全40枚"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "使用中"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "使用中"
+
+msgid "DECKS_BACK_MENU"
+msgstr "メニューへ戻る"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "スクロールバー、ホイール、または上下キーで全%dスタイルを閲覧"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  全40枚  ·  左右 デッキ切替  ·  背景クリックまたは Esc で閉じる"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "オリジナルデッキ：羊皮紙の縁飾り、月桂冠のエース、ルネサンス全身絵札"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "伝統のナポリ式：鷲のデナーリ、木版調の数札、全身絵札"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "伝統的な上下対称の絵札、王冠鷲のデナーリ、帯飾りの数札"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "ヴェネツィア式上下対称絵札、リボンのエース、湾曲した剣"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "伝統のベルガモ式上下対称絵札、Vinceraiのエース、交差する棍棒"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "伝統のブレシア式全身絵札、紋章風の杯、湾曲した剣"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "クラシックなトレンティーノ式全身絵札、数字入り数札、彩色エース"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "アドリア海式上下対称の銘入り絵札、格言付きエース、数字入り数札"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "ボローニャ式上下対称絵札、編み込まれた剣、華麗なエース"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "伝統のサルデーニャ式全身絵札、角数字入り、古典的な挿絵"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "北西イタリアのフランス式スートデッキ：上下対称絵札と標準スート"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "杯"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "硬貨"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "剣"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "棍棒"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "スペード"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "クラブ"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "ダイヤ"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "ハート"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "鈴"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "葉"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "どんぐり"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "エース"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "イタリア式"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "フランス式スート"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "ドイツ式スート"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "遊び方"
+
+msgid "RULES_TITLE_2V2"
+msgstr "遊び方  ·  2対2"
+
+msgid "RULE_1V1_1"
+msgstr "ブリスコラは40枚の%sデッキと4つのスート（%s（%s）、%s（%s）、%s（%s）、%s（%s））を使います。"
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "ブリスコラは40枚の%sデッキと4つのスート（%s、%s、%s、%s）を使います。"
+
+msgid "RULE_1V1_2"
+msgstr "各プレイヤーの手札は3枚。山札の下に1枚を表向きに置き、そのスートがゲーム全体のブリスコラ（切り札）になります。"
+
+msgid "RULE_1V1_3"
+msgstr "同じスートを出す義務はありません。最も強い切り札がトリックを取り、切り札がなければ最初に出たスートの最強札が勝ちます。"
+
+msgid "RULE_1V1_4"
+msgstr "カードの強さ（強い順）：%s、3、%s、%s、%s、7、6、5、4、2。"
+
+msgid "RULE_1V1_5"
+msgstr "得点：%s＝11点、3＝10点、%s＝4点、%s＝3点、%s＝2点。他の札は0点。山札全体の合計は120点です。"
+
+msgid "RULE_1V1_6"
+msgstr "トリックを取ったプレイヤーが最初に山札を引き、次のトリックの先手になります。表向きの切り札は最後に引かれます。"
+
+msgid "RULE_1V1_7"
+msgstr "すべての札を出し終えたとき、61点以上で勝利。60点ずつなら引き分けです。"
+
+msgid "RULE_2V2_1"
+msgstr "4人が2人ずつのチームに分かれます。正面がパートナー、左右が対戦相手です。手番は右回りに進みます。"
+
+msgid "RULE_2V2_2"
+msgstr "各プレイヤーは40枚の%sデッキ（%s、%s、%s、%s）から3枚を持ちます。山札の下に1枚を表向きにしてブリスコラ（切り札）とします。"
+
+msgid "RULE_2V2_3"
+msgstr "同じスートを出す義務はありません。最も強い切り札がトリックを取り、切り札がなければ最初に出たスートの最強札が勝ちます。"
+
+msgid "RULE_2V2_4"
+msgstr "強さ（強い順）：%s、3、%s、%s、%s、7、6、5、4、2。得点：%s＝11、3＝10、%s＝4、%s＝3、%s＝2。"
+
+msgid "RULE_2V2_5"
+msgstr "勝者が最初に引き、続いて順番に引いて、勝者が次を先導します。ペアの得点を合算し、120点中61点以上で勝利です。"
+
+msgid "RULE_2V2_6"
+msgstr "テーブルトーク：自分の番でTキー（または「パートナーと話す」）を押すと、手札の合図や高得点要求（\"Caricami!\"）、逃げ（\"Liscio\"）を伝えられます。事実の申告のみ可能です。"
+
+msgid "RULE_2V2_7"
+msgstr "発言は全員に聞こえ、相手にも筒抜けです。AIもパートナーと会話します。宣言した切り札は場に出されるまで名前の下に表示されます。"
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "トラッカー"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "カード得点"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "タップでトラッカー"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "強い順"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "合計120点  ·  61点で勝利"
+
+msgid "TRACKER_HEADER"
+msgstr "カードトラッカー"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "タップで隠す"
+
+msgid "TRACKER_C_HIDES"
+msgstr "Cで隠す"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d点  ·  残り%d枚の%sが未出"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "未出"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "手札"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "既出"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "メニュー"
+
+msgid "PLAY_TALK_BTN"
+msgstr "パートナーと話す"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "パートナー"
+
+msgid "PLAY_OPPONENT"
+msgstr "対戦相手"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "切り札"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "切り札"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "マッチ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  第%d戦"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "獲得トリック"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%sの獲得札"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d点"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "（%d点）"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d点 · 切り札"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "残り%d枚"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "シャッフル中..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "カードを配っています..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "あなたの先手 — カードを選択"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "あなたの番 — %sの札に応じる"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "あなたの番 — カードを選択"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%sが思考中"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "%s%s%s を出す"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "切り札：%s（%s）"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "切り札：%s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "トリック獲得"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "トリック獲得  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%sがトリック獲得"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%sがトリック獲得  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "山札が尽きました — 最後の3枚！"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "%s（%s）所持"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "タップで出札   ·   テーブル長押しで早送り"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T トーク"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "ミュート"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "ミュート解除"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "クリックまたは1–3で出札%s   ·   Space長押しで早送り   ·   M 音声%s   ·   N 音楽   ·   Q セリフ%s   ·   C トラッカー"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "一時停止"
+
+msgid "PAUSE_RESUME"
+msgstr "再開"
+
+msgid "PROMPT_YOU_61"
+msgstr "61点到達 — あなたの勝利です！"
+
+msgid "PROMPT_OPP_61"
+msgstr "%sが61点に達し勝利しました"
+
+msgid "PROMPT_TEAM_61"
+msgstr "チームが61点到達 — 勝利です！"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s＆%sが61点に達し勝利しました"
+
+msgid "PROMPT_QUESTION"
+msgstr "ここで終了しますか？それとも最終得点まで残りを続けますか？"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter：今すぐ終了   ·   P：最後まで続ける"
+
+msgid "PROMPT_END_NOW"
+msgstr "今すぐ終了"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "最後まで続ける"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "テーブルトーク"
+
+msgid "TALK_SUBHEADER"
+msgstr "全員に聞こえます"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "切り札"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s（切り札）"
+
+msgid "TALK_SAY_ACE"
+msgstr "%s di %s を持っているぞ！"
+
+msgid "TALK_SAY_THREE"
+msgstr "Tre di %s を持っているぞ！"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "切り札はあるよ。"
+
+msgid "TALK_SAY_NONE"
+msgstr "切り札はなし。"
+
+msgid "TALK_SAY_CARICO"
+msgstr "高得点札（Carico）を持っている。"
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami！点数を乗せてくれ！"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio！弱い札で流して。"
+
+msgid "TALK_MENU_ACE"
+msgstr "%s di %s を持っている"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s（%s）"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Tre di %s を持っている"
+
+msgid "TALK_DESC_THREE"
+msgstr "3（%s）"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "切り札がある"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "切り札を1枚以上所持"
+
+msgid "TALK_MENU_NONE"
+msgstr "切り札がない"
+
+msgid "TALK_DESC_NONE"
+msgstr "切り札を1枚も持っていない"
+
+msgid "TALK_MENU_CARICO"
+msgstr "高得点札（Carico）がある"
+
+msgid "TALK_DESC_CARICO"
+msgstr "切り札以外の%sまたは3"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami！点を乗せて！"
+
+msgid "TALK_DESC_LOAD"
+msgstr "この場はいただき：得点札を出して"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio！安く流して"
+
+msgid "TALK_DESC_LOW"
+msgstr "この場に点数を無駄遣いしないで"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "あなたの勝利！"
+
+msgid "RES_TEAM_WINS"
+msgstr "チームの勝利！"
+
+msgid "RES_OPP_WINS"
+msgstr "%sの勝利"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%sの勝利"
+
+msgid "RES_DRAW"
+msgstr "引き分け — 60対60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "マッチ勝利！"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "チームでマッチ勝利！"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%sがマッチ勝利"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%sがマッチ勝利"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "あなた ＆ %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "途中終了 — 残り%d枚未使用"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  第%d戦   ·   マッチ：%s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "獲得した得点札"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "チームの得点札"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%sの得点札"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d点  ·  %d枚獲得"
+
+msgid "RES_NO_COUNTING"
+msgstr "得点札なし"
+
+msgid "RES_NEXT_GAME"
+msgstr "次の勝負へ"
+
+msgid "RES_NEW_MATCH"
+msgstr "新しいマッチ"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "もう一度遊ぶ"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "ほとんど気まぐれに出してくる"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "堅実で手堅い打ち回し"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "出た札をすべて数えている"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "あなたの一手をすべて見通す"
+
+msgid "QUIP_EASY_START_1"
+msgstr "さあ食べて、食べて……おっと、カードを出してね！"
+
+msgid "QUIP_EASY_START_2"
+msgstr "おいで、ノンナの隣にお座り。"
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "まあ！グラッツェ、かわいい子。"
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "これはノンナがもらっておくね。"
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "ブラボー、宝物ちゃん！"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "あら、私に似たのね。"
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "ブリスコラよ、アモーレ！"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "ごめんね、いい子ちゃん……ブリスコラ！"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "ノンナもまだまだ現役よ！"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "ブラヴィッシモ！さあ何かお食べ。"
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "アローラ、始めようか！"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "さあ配ってくれ、甥っ子！"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "エッコ・ファット！よし決まり！"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "俺の山へいらっしゃい！"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "マンナッジャ……やられた。"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "ふん、ビギナーズラックさ。"
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "ブリスコラ！"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "はっ！ブリスコラだ！"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "エスプレッソはお前の奢りだな！"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "ちっ！ツキが良かっただけだ。"
+
+msgid "QUIP_HARD_START_1"
+msgstr "始めるとしましょうか。"
+
+msgid "QUIP_HARD_START_2"
+msgstr "確率の妙を味わいましょう。"
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "計算通りです。"
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "その通り。"
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "ふむ、想定外ですね。"
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "興味深い選択です。"
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "ブリスコラ。初歩的です。"
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "もちろん、ブリスコラです。"
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "確率は備えた者に味方します。"
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "統計的な特異値ですね。"
+
+msgid "QUIP_INSANE_START_1"
+msgstr "君の手札はすでに読めている。"
+
+msgid "QUIP_INSANE_START_2"
+msgstr "始めようか、我が友よ？"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "デリツィオーゾ。極上だ。"
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "実にわかりやすい。"
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "……今のうちに喜んでおくがいい。"
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "めったにないご褒美だな。"
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "ブリスコラ、当然ながら。"
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "切り札を忘れていたのか？"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "予見通りだ。"
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "あり得ない！"

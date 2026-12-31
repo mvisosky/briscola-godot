@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Закрити"
+
+msgid "UI_ON"
+msgstr "Увімк."
+
+msgid "UI_OFF"
+msgstr "Вимк."
+
+msgid "UI_ON_LOWER"
+msgstr "увімк."
+
+msgid "UI_OFF_LOWER"
+msgstr "вимк."
+
+msgid "UI_MAIN_MENU"
+msgstr "Головне меню"
+
+msgid "UI_YOU"
+msgstr "Ви"
+
+msgid "UI_US"
+msgstr "Ми"
+
+msgid "UI_THEM"
+msgstr "Вони"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Ваша команда"
+
+msgid "UI_OPPONENTS"
+msgstr "Суперники"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Складність: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Легко"
+
+msgid "DIFF_MEDIUM"
+msgstr "Середньо"
+
+msgid "DIFF_HARD"
+msgstr "Складно"
+
+msgid "DIFF_INSANE"
+msgstr "Божевілля"
+
+msgid "MATCH_SINGLE"
+msgstr "Одна партія"
+
+msgid "MATCH_BEST_OF"
+msgstr "Найкращий із %d"
+
+msgid "MODE_1V1"
+msgstr "1 на 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 на 2  ·  у парах"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 на 2"
+
+msgid "STATS_LINE"
+msgstr "Перемог %d  ·  Поразок %d  ·  Нічиїх %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Класична італійська карткова гра"
+
+msgid "MENU_VS_PAIR"
+msgstr "проти %s і %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Партнер: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Правила"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Колоди"
+
+msgid "MENU_OPTIONS"
+msgstr "Налаштування"
+
+msgid "MENU_QUIT"
+msgstr "Вихід"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Торкніться складності, щоб почати"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Оберіть складність   ·   Tab 1 на 1 / 2 на 2   ·   B довжина матчу   ·   D колоди   ·   O налаштування   ·   F11 повний екран   ·   M звук   ·   N музика"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Налаштування"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Гучність музики"
+
+msgid "OPT_SFX_VOL"
+msgstr "Звукові ефекти"
+
+msgid "OPT_LANGUAGE"
+msgstr "Мова"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Оберіть мову"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Авто (система)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Авто (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Звук вимкнено"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Звук вимкнено (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Музику вимкнено"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Музику вимкнено (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Розмір вікна"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Повний екран"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Вбудований попередній перегляд редактора блокує зміну розміру й повний екран"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Трекер карт"
+
+msgid "OPT_QUIPS"
+msgstr "Репліки суперників"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Підказка гідності карти"
+
+msgid "OPT_CARD_DECK"
+msgstr "Колода карт"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Усі колоди"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Торкніться ззовні, щоб закрити"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Вгору / Вниз вибір   ·   Вліво / Вправо змінити   ·   Esc закрити"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Стилі колод"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Усі"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Усі стилі колод"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Фірмова колода гри"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Колоди з італійськими мастями"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Колоди з іспанськими мастями"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Колоди з французькими мастями"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Колоди з німецькими мастями"
+
+msgid "DECK_SELECTED"
+msgstr "Обрано"
+
+msgid "DECK_USE"
+msgstr "Обрати"
+
+msgid "DECK_VIEW_40"
+msgstr "Усі 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "АКТИВНА"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Активна"
+
+msgid "DECKS_BACK_MENU"
+msgstr "До меню"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Тягніть смугу, крутіть коліщатко або тисніть Вгору/Вниз: %d стиль"
+msgstr[1] "Тягніть смугу, крутіть коліщатко або тисніть Вгору/Вниз: %d стилі"
+msgstr[2] "Тягніть смугу, крутіть коліщатко або тисніть Вгору/Вниз: усі %d стилів"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Усі 40 карт  ·  Вліво / Вправо зміна колоди  ·  Клік по фону або Esc закриває"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Фірмова колода: пергамент у рамці, лаврові тузи та ростові ренесансні фігури"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Класичні неаполітанські динарії з орлом, гравюрні масті та ростові фігури"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Традиційні двоглаві фігури, динарії з коронованим орлом і перев'язані масті"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Венеційські двоглаві фігури, тузи зі стрічками та вигнуті мечі"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Автентичні бергамські двоглаві фігури, туз Vincerai та схрещені палиці"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Традиційні ростові фігури з Брешії, геральдичні кубки та вигнуті мечі"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Класичні ростові фігури з Трентіно, пронумеровані масті й розписні тузи"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Адріатичні двоглаві фігури з титулами, прислів'я на тузах і нумерація"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Болонські двоглаві фігури, переплетені мечі та пишно оздоблені тузи"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Традиційні ростові сардинські фігури, нумеровані кути та класичні віньєтки"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Північно-західна італійська колода французьких мастей із двоглавими фігурами"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Кубки"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Монети"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Мечі"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Палиці"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Піки"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Трефи"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Бубни"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Чирви"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Дзвіночки"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Листя"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Жолуді"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Туз"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "італійська"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "з французькими мастями"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "з німецькими мастями"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Як грати"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Як грати  ·  2 на 2"
+
+msgid "RULE_1V1_1"
+msgstr "У Брісколу грають колодою з 40 карт (%s) чотирьох мастей: %s (%s), %s (%s), %s (%s) і %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "У Брісколу грають колодою з 40 карт (%s) чотирьох мастей: %s, %s, %s і %s."
+
+msgid "RULE_1V1_2"
+msgstr "У кожного гравця по 3 карти. Одна карта відкривається під колодою: її масть стає брісколою (козирем) на всю партію."
+
+msgid "RULE_1V1_3"
+msgstr "Ходити в масть не обов'язково. Взятку забирає старша бріскола; якщо козирів немає, перемагає старша карта масті заходу."
+
+msgid "RULE_1V1_4"
+msgstr "Старшинство карт, від найсильнішої: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Очки: %s — 11, 3 — 10, %s — 4, %s — 3, %s — 2. Інші карти очок не приносять. Усього в колоді 120 очок."
+
+msgid "RULE_1V1_6"
+msgstr "Той, хто взяв взятку, добирає першим і ходить наступним. Відкрита бріскола береться з колоди останньою."
+
+msgid "RULE_1V1_7"
+msgstr "Коли всі карти зіграно, перемагає гравець із 61 очком і більше. 60 на 60 — нічия."
+
+msgid "RULE_2V2_1"
+msgstr "Четверо гравців у двох парах. Ваш партнер сидить навпроти, суперники — ліворуч і праворуч. Черга ходу йде праворуч."
+
+msgid "RULE_2V2_2"
+msgstr "У кожного гравця по 3 карти з 40-карткової колоди (%s: %s, %s, %s, %s). Одна карта відкривається під колодою як бріскола (козир)."
+
+msgid "RULE_2V2_3"
+msgstr "Ходити в масть не обов'язково. Взятку забирає старша бріскола; без козирів перемагає старша карта масті заходу."
+
+msgid "RULE_2V2_4"
+msgstr "Старшинство карт: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Очки: %s — 11, 3 — 10, %s — 4, %s — 3, %s — 2."
+
+msgid "RULE_2V2_5"
+msgstr "Той, хто взяв взятку, добирає першим, далі інші по черзі, і відкриває наступний хід. Очки пари додаються: перемагає команда з 61 і більше зі 120."
+
+msgid "RULE_2V2_6"
+msgstr "Розмови за столом: у свій хід натисніть T (або Сказати партнеру), щоб повідомити про карти, попросити докинути очок («Caricami!») або скинути дрібну («Liscio»). Пропонуються лише правдиві заяви."
+
+msgid "RULE_2V2_7"
+msgstr "Говорять уголос: чують усі, включно із суперниками, а комп'ютерні гравці теж переговорюються. Оголошені козирі залишаються видимими під ім'ям, доки не зіграні."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Трекер карт"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "ОЧКИ КАРТ"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Торкніться для трекера"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "від найстаршої"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Усього 120  ·  61 для перемоги"
+
+msgid "TRACKER_HEADER"
+msgstr "ТРЕКЕР КАРТ"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Торкніться, щоб сховати"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C сховати"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d очк.  ·  %d %s у грі"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "у грі"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "на руках"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "зіграно"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Меню"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Сказати партнеру"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Ваш партнер"
+
+msgid "PLAY_OPPONENT"
+msgstr "Суперник"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "БРІСКОЛА"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Бріскола"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "МАТЧ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  партія %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Ваші взятки"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Взятки: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d очк."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d очк.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d очк. · Бріскола"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d карта"
+msgstr[1] "%d карти"
+msgstr[2] "%d карт"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Тасування..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Роздача..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Ваш захід — оберіть карту"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Ваш хід — відповідь на %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Ваш хід — оберіть карту"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s думає"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Зіграти %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Бріскола: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Бріскола: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Ви забираєте взятку"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Ви забираєте взятку  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s забирає взятку"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s забирає взятку  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Колода порожня — останні три карти!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "тримає %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Торкніться карти для ходу   ·   Утримуйте стіл для прискорення"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T репліка"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "вимк."
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "увімк."
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Клікніть карту або натисніть 1–3%s   ·   утримуйте Пробіл для прискорення   ·   M %s звук   ·   N музика   ·   Q репліки %s   ·   C трекер"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Пауза"
+
+msgid "PAUSE_RESUME"
+msgstr "Продовжити"
+
+msgid "PROMPT_YOU_61"
+msgstr "Ви набрали 61 — партія ваша!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s набирає 61 і перемагає"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Ваша команда набрала 61 — перемога!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s і %s набирають 61 і перемагають"
+
+msgid "PROMPT_QUESTION"
+msgstr "Завершити партію зараз чи дограти решту карт до фінального рахунку?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: завершити зараз   ·   P: дограти до кінця"
+
+msgid "PROMPT_END_NOW"
+msgstr "Завершити зараз"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Дограти до кінця"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "РОЗМОВИ ЗА СТОЛОМ"
+
+msgid "TALK_SUBHEADER"
+msgstr "чують усі"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "коз."
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (бріскола)"
+
+msgid "TALK_SAY_ACE"
+msgstr "У мене %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "У мене Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "У мене є козирі."
+
+msgid "TALK_SAY_NONE"
+msgstr "Козирів немає."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Тримаю каріко."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Докинь очок!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Скинь дрібну."
+
+msgid "TALK_MENU_ACE"
+msgstr "У мене %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "У мене Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Трійка (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Є козирі"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "принаймні одна бріскола"
+
+msgid "TALK_MENU_NONE"
+msgstr "Немає козирів"
+
+msgid "TALK_DESC_NONE"
+msgstr "жодної брісколи на руках"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Тримаю каріко"
+
+msgid "TALK_DESC_CARICO"
+msgstr "некозирний %s або Трійка"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Докинь очок!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "взятка наша: додай очок"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Скинь дрібну"
+
+msgid "TALK_DESC_LOW"
+msgstr "не витрачай очки на цю взятку"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Ви перемогли!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Ваша команда перемогла!"
+
+msgid "RES_OPP_WINS"
+msgstr "Перемагає %s"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "Перемагають %s"
+
+msgid "RES_DRAW"
+msgstr "Нічия — 60 на 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Ви виграли матч!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Ваша команда виграла матч!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s виграє матч"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s виграють матч"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Ви і %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Завершено достроково — залишилась %d незіграна карта"
+msgstr[1] "Завершено достроково — залишились %d незіграні карти"
+msgstr[2] "Завершено достроково — залишилось %d незіграних карт"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  партія %d   ·   Матч:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Ваші очкові карти"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Очкові карти вашої команди"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Очкові карти: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d очк.  ·  взята %d карта"
+msgstr[1] "%d очк.  ·  взяті %d карти"
+msgstr[2] "%d очк.  ·  взято %d карт"
+
+msgid "RES_NO_COUNTING"
+msgstr "Немає очкових карт"
+
+msgid "RES_NEXT_GAME"
+msgstr "Наступна партія"
+
+msgid "RES_NEW_MATCH"
+msgstr "Новий матч"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Грати знову"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Грає майже навмання"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Грає розумно й упевнено"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Рахує кожну зіграну карту"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Читає кожен ваш хід"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... тобто, грай!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Ходи, присядь до Нонни."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ой! Grazie, любий."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Ці Нонна залишить собі."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, скарбе мій!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ех, увесь у мене."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Бріскола, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Вибач, любий... бріскола!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Нонна ще тримає марку!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! А тепер поїж чогось."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, нумо грати!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Роздавай, небоже!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "До моєї стопки!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Ех, щастить новачкам."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Бріскола!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ха! Бріскола!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Еспресо з тебе!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Тьху! Щасливі карти."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Почнемо?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Витончена гра ймовірностей."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Як і розраховано."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Саме так."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Гм. Несподівано."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Цікавий вибір."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Бріскола. Елементарно."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Бріскола, звісно."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Ймовірність сприяє підготовленим."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Статистична аномалія."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Я вже знаю твої карти."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Почнемо, друже мій?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Як передбачувано."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Насолоджуйся, доки можеш."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Рідкісний подарунок для тебе."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Бріскола, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Забув про брісколу?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Як і було передбачено."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Неможливо!"

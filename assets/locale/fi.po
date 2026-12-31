@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Sulje"
+
+msgid "UI_ON"
+msgstr "Päällä"
+
+msgid "UI_OFF"
+msgstr "Pois"
+
+msgid "UI_ON_LOWER"
+msgstr "päällä"
+
+msgid "UI_OFF_LOWER"
+msgstr "pois"
+
+msgid "UI_MAIN_MENU"
+msgstr "Päävalikko"
+
+msgid "UI_YOU"
+msgstr "Sinä"
+
+msgid "UI_US"
+msgstr "Me"
+
+msgid "UI_THEM"
+msgstr "He"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Tiimisi"
+
+msgid "UI_OPPONENTS"
+msgstr "Vastustajat"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Vaikeustaso: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Helppo"
+
+msgid "DIFF_MEDIUM"
+msgstr "Keskitaso"
+
+msgid "DIFF_HARD"
+msgstr "Vaikea"
+
+msgid "DIFF_INSANE"
+msgstr "Älytön"
+
+msgid "MATCH_SINGLE"
+msgstr "Yksi peli"
+
+msgid "MATCH_BEST_OF"
+msgstr "Paras %d:stä"
+
+msgid "MODE_1V1"
+msgstr "1 vs 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 vs 2  ·  paripeli"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 vs 2"
+
+msgid "STATS_LINE"
+msgstr "Voitot %d  ·  Tappiot %d  ·  Tasapelit %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klassinen italialainen korttipeli"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Pari: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Ohjeet"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Korttipakat"
+
+msgid "MENU_OPTIONS"
+msgstr "Asetukset"
+
+msgid "MENU_QUIT"
+msgstr "Lopeta"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Aloita napauttamalla vaikeustasoa"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Valitse vaikeustaso   ·   Tab 1v1 / 2v2   ·   B ottelun pituus   ·   D pakat   ·   O asetukset   ·   F11 koko näyttö   ·   M äänet   ·   N musiikki"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Asetukset"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Musiikin voimakkuus"
+
+msgid "OPT_SFX_VOL"
+msgstr "Äänitehosteet"
+
+msgid "OPT_LANGUAGE"
+msgstr "Kieli"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Valitse kieli"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (järjestelmä)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Äänet on mykistetty"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Äänet on mykistetty (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Musiikki on pois päältä"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Musiikki on pois päältä (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Ikkunan koko"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Koko näyttö"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Editorin upotettu esikatselu lukitsee koon ja koko näytön — poista 'Embed Game on Next Play' tai aja erikseen"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Korttilaskuri"
+
+msgid "OPT_QUIPS"
+msgstr "Vastustajan repliikit"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Näytä kortin arvo vihjeessä"
+
+msgid "OPT_CARD_DECK"
+msgstr "Korttipakka"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Kaikki pakat"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Sulje napauttamalla ulkopuolelle"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Ylös / Alas valitse   ·   Vasen / Oikea muuta   ·   Esc sulkee"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Korttipakkatyylit"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Kaikki"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Kaikki pakkatyylit"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Alkuperäinen talon pakka"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Italialaiset maat"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Espanjalaiset maat"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Ranskalaiset maat"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Saksalaiset maat"
+
+msgid "DECK_SELECTED"
+msgstr "Valittu"
+
+msgid "DECK_USE"
+msgstr "Käytä"
+
+msgid "DECK_VIEW_40"
+msgstr "Katso 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "KÄYTÖSSÄ"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Käytössä"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Päävalikkoon"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Vedä vierityspalkkia, rullaa tai paina Ylös/Alas nähdäksesi %d tyylin"
+msgstr[1] "Vedä vierityspalkkia, rullaa tai paina Ylös/Alas nähdäksesi kaikki %d tyyliä"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Kaikki 40 korttia  ·  Vasen / Oikea vaihtaa pakkaa  ·  Taustan klikkaus tai Esc sulkee"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Talon pakka: kehystetty pergamentti, laakeriässät ja kokovartaloiset renessanssikuvakortit"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klassiset napolilaiset kotka-Denarit, puupiirrosmaat ja kokovartalokuvakortit"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Perinteiset kaksipäiset kuvakortit, kruunattu kotka-Denari ja nauhakuvioidut maat"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venetsialaiset kaksipäiset kuvakortit, nauhaässät ja käyrät miekat"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Aidot bergamolaiset kaksipäiset kuvakortit, Vincerai-ässä ja ristikkäiset sauvat"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Perinteiset brescialaiset kokovartalohahmot, heraldiset Maljat ja käyrät Miekat"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klassiset trentinolaiset kokovartalokuvakortit, numeroidut maat ja maalatut ässät"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adrianmeren kaksipäiset nimetyt kuvakortit, sananlaskut ässissä ja numeroidut maat"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Bolognalaiset kaksipäiset kuvakortit, punotut Miekat ja koristellut ässät"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Perinteiset sardinialaiset kokovartalokuvakortit, numeroidut kulmat ja klassiset vinjetit"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Luoteis-Italian ranskalaismaainen pakka kaksipäisillä kuvakorteilla ja perinteisillä mailla"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Maljat"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Kolikot"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Miekat"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Sauvat"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Pata"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Risti"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Ruutu"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Hertta"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Kulkuset"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Lehdet"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Terhot"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Ässä"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italialainen"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "ranskalaismaainen"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "saksalaismaainen"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Peliohjeet"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Peliohjeet  ·  2 vs 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscolassa pelataan 40 kortin pakalla (%s), jossa on neljä maata: %s (%s), %s (%s), %s (%s) ja %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscolassa pelataan 40 kortin pakalla (%s), jossa on neljä maata: %s, %s, %s ja %s."
+
+msgid "RULE_1V1_2"
+msgstr "Kullakin pelaajalla on 3 korttia kädessä. Yksi kortti käännetään kuvapuoli ylöspäin pakan alle. Sen maa on briscola (valtti) koko pelin ajan."
+
+msgid "RULE_1V1_3"
+msgstr "Maata ei tarvitse tunnustaa. Korkein valtti voittaa tikin; jos valttia ei pelata, korkein aloitusmaan kortti voittaa."
+
+msgid "RULE_1V1_4"
+msgstr "Korttien arvojärjestys vahvimmasta alkaen: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Pisteet: %s 11, 3 = 10, %s 4, %s 3, %s 2. Muut kortit ovat 0 pistettä. Pakassa on yhteensä 120 pistettä."
+
+msgid "RULE_1V1_6"
+msgstr "Tikin voittaja nostaa ensin ja aloittaa seuraavan tikin. Pakan alla näkyvä valttikortti nostetaan viimeisenä."
+
+msgid "RULE_1V1_7"
+msgstr "Kun kaikki kortit on pelattu, vähintään 61 pistettä kerännyt voittaa. 60–60 on tasapeli."
+
+msgid "RULE_2V2_1"
+msgstr "Neljä pelaajaa kahdessa parissa. Parisi istuu vastapäätäsi ja vastustajat vasemmalla ja oikealla. Vuoro kiertää oikealle."
+
+msgid "RULE_2V2_2"
+msgstr "Kullakin pelaajalla on 3 korttia 40 kortin pakasta (%s: %s, %s, %s, %s). Yksi kortti käännetään pakan alle briscolaksi (valtiksi)."
+
+msgid "RULE_2V2_3"
+msgstr "Maata ei tarvitse tunnustaa. Korkein valtti voittaa tikin; jos valttia ei pelata, korkein aloitusmaan kortti voittaa."
+
+msgid "RULE_2V2_4"
+msgstr "Arvojärjestys vahvimmasta: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Pisteet: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Tikin voittaja nostaa ensin, sitten muut vuorollaan, ja aloittaa seuraavan tikin. Parit yhdistävät pisteensä: 61 pistettä 120:sta riittää voittoon."
+
+msgid "RULE_2V2_6"
+msgstr "Pöytäpuhe: paina vuorollasi T (tai Puhu parille) kertoaksesi kädestäsi tai pyytääksesi pisteitä (\"Caricami!\") tai pientä korttia (\"Liscio\"). Vain tosia väitteitä tarjotaan."
+
+msgid "RULE_2V2_7"
+msgstr "Puhe on julkista: kaikki kuulevat sen, myös vastustajat, ja tietokonepelaajat puhuvat pareilleen. Ilmoitetut valtit näkyvät nimen alla kunnes ne pelataan."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Laskuri"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KORTTIPISTEET"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Avaa laskuri"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "vahvin ensin"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 yhteensä  ·  61 voittoon"
+
+msgid "TRACKER_HEADER"
+msgstr "KORTTILASKURI"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Piilota napauttamalla"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C piilottaa"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d p  ·  %d %s jäljellä"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "jäljellä"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "kädessä"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "pelattu"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Valikko"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Puhu parille"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Parisi"
+
+msgid "PLAY_OPPONENT"
+msgstr "Vastustaja"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "OTTELU"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  erä %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Tikkisi"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Tikit: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d p"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d p)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d p · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kortti"
+msgstr[1] "%d korttia"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Sekoitetaan..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Jaetaan..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Sinä aloitat — valitse kortti"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Vuorosi — vastaa (%s)"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Vuorosi — valitse kortti"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s miettii"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Pelaa %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Voitat tikin"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Voitat tikin  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s voittaa tikin"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s voittaa tikin  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Pakka on tyhjä — viimeiset kolme korttia!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "kädessä %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Pelaa napauttamalla korttia   ·   Nopeuta pitämällä pöytää pohjassa"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T puhe"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "mykistää"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "palauttaa"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klikkaa korttia tai paina 1–3%s   ·   Välilyönti nopeuttaa   ·   M %s äänet   ·   N musiikki   ·   Q repliikit %s   ·   C laskuri"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Tauko"
+
+msgid "PAUSE_RESUME"
+msgstr "Jatka"
+
+msgid "PROMPT_YOU_61"
+msgstr "Sait 61 pistettä — voitto on sinun!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s sai 61 pistettä ja voittaa"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Tiimisi sai 61 pistettä — voitto on teidän!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s saivat 61 pistettä ja voittavat"
+
+msgid "PROMPT_QUESTION"
+msgstr "Päätetäänkö peli nyt vai pelataanko loput kortit lopputulosta varten?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: lopeta nyt   ·   P: pelaa loppuun"
+
+msgid "PROMPT_END_NOW"
+msgstr "Lopeta nyt"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Pelaa loppuun"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "PÖYTÄPUHE"
+
+msgid "TALK_SUBHEADER"
+msgstr "kaikki kuulevat"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "valttia"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Minulla on %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Minulla on Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Minulla on valtteja."
+
+msgid "TALK_SAY_NONE"
+msgstr "Ei valtteja täällä."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Minulla on carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Pisteitä pöytään!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Pelaa pientä."
+
+msgid "TALK_MENU_ACE"
+msgstr "Minulla on %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Minulla on Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Kolmonen (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Minulla on valtteja"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "vähintään yksi valtti"
+
+msgid "TALK_MENU_NONE"
+msgstr "Ei valtteja täällä"
+
+msgid "TALK_DESC_NONE"
+msgstr "ei yhtään valttia"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Minulla on carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "ei-valtti %s tai Tre"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Pisteitä pöytään!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "tikki on meidän: heitä pisteitä"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Pelaa pientä"
+
+msgid "TALK_DESC_LOW"
+msgstr "älä hukkaa pisteitä tähän tikkiin"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Voitit!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Tiimisi voitti!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s voitti"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s voittivat"
+
+msgid "RES_DRAW"
+msgstr "Tasapeli — 60–60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Voitit ottelun!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Tiimisi voitti ottelun!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s voitti ottelun"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s voittivat ottelun"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Sinä & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Päättyi etuajassa — %d kortti pelaamatta"
+msgstr[1] "Päättyi etuajassa — %d korttia pelaamatta"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  erä %d   ·   Ottelu:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Pistekorttisi"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Tiimisi pistekortit"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Pistekortit: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d p  ·  %d kortti"
+msgstr[1] "%d p  ·  %d korttia"
+
+msgid "RES_NO_COUNTING"
+msgstr "Ei pistekortteja"
+
+msgid "RES_NEXT_GAME"
+msgstr "Seuraava erä"
+
+msgid "RES_NEW_MATCH"
+msgstr "Uusi ottelu"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Pelaa uudelleen"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Pelaa enimmäkseen sattumanvaraisesti"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Pelaa järkeviä, varmoja kortteja"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Laskee jokaisen pelatun kortin"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Lukee jokaisen siirtosi"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... tarkoitin, pelaa!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Tule istumaan Nonnan viereen."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oi! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Nonna pitää nämä tallessa."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Kas, olet tullut minuun."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Anteeksi, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna osaa yhä!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Syö nyt jotakin."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, pelataan!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Jaa kortit, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Suoraan pinoon!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Höh, aloittelijan tuuria."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Sinä tarjoat espresson!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Pyh! Onnekkaat kortit."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Aloitammeko?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Hieno todennäköisyyspeli."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Kuten laskettu."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Juuri näin."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Odottamatonta."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Mielenkiintoinen valinta."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Alkeellista."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, tietenkin."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Todennäköisyys suosii valmistautunutta."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Tilastollinen poikkeama."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Tiedän jo kätesi."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Aloitammeko, ystäväni?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Miten ennalta-arvattavaa."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Nauti siitä vielä kun voit."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Harvinainen herkku sinulle."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Unohditko briscolan?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Kuten ennustettu."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Mahdotonta!"

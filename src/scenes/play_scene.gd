@@ -30,7 +30,8 @@ var _seats: Dictionary = {}   # seat -> { portrait: PortraitNode, name: String, 
 var _shown_scores := [0, 0, 0]
 var _trump_shown: bool = false
 var _highlight_card: int = 0
-var _status_text: String = ""
+var _status_kind: String = ""
+var _status_seat: int = 0
 var _thinking_seat: int = 0
 var _awaiting: bool = false
 var _paused: bool = false
@@ -94,8 +95,27 @@ func enter(main_node: Node, params: Dictionary = {}) -> void:
 	LayoutMetrics.layout_changed.connect(_on_resize)
 	AppSettings.deck_changed.connect(_on_deck_changed)
 	AppSettings.settings_changed.connect(_on_settings_changed)
+	AppSettings.language_changed.connect(_on_language_changed)
 
 	call_deferred("_run_flow")
+
+
+func _on_language_changed(_loc: String) -> void:
+	if not is_inside_tree() or _game == null:
+		return
+	_L = _make_layout(_n, _match_st != null)
+	for p in range(2, _n + 1):
+		if _seats.has(p):
+			_seats[p]["sub"] = _seat_sub_text(p)
+	_apply_seat_layout()
+	_refresh_live_claims()
+	_build_buttons()
+	_deck_layer.queue_redraw()
+	_hud_layer.queue_redraw()
+	if _tooltip_layer != null:
+		_tooltip_layer.queue_redraw()
+	_ui_layer.queue_redraw()
+	_tracker_panel.queue_redraw()
 
 
 func _on_deck_changed(_id: String) -> void:
@@ -130,6 +150,8 @@ func _exit_tree() -> void:
 		AppSettings.deck_changed.disconnect(_on_deck_changed)
 	if AppSettings.settings_changed.is_connected(_on_settings_changed):
 		AppSettings.settings_changed.disconnect(_on_settings_changed)
+	if AppSettings.language_changed.is_connected(_on_language_changed):
+		AppSettings.language_changed.disconnect(_on_language_changed)
 	if _ai_task_id != -1:
 		WorkerThreadPool.wait_for_task_completion(_ai_task_id)
 		_ai_task_id = -1
@@ -145,6 +167,7 @@ func _build_layers() -> void:
 	add_child(_deck_layer)
 
 	_hud_layer = Control.new()
+	_hud_layer.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_hud_layer.position = Vector2(LayoutMetrics.left, LayoutMetrics.top)
 	_hud_layer.size = Vector2(LayoutMetrics.right - LayoutMetrics.left, LayoutMetrics.bottom - LayoutMetrics.top)
 	_hud_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -166,6 +189,7 @@ func _build_layers() -> void:
 	add_child(_toast_layer)
 
 	_ui_layer = Control.new()
+	_ui_layer.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_ui_layer.position = Vector2(LayoutMetrics.left, LayoutMetrics.top)
 	_ui_layer.size = Vector2(LayoutMetrics.right - LayoutMetrics.left, LayoutMetrics.bottom - LayoutMetrics.top)
 	_ui_layer.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -178,12 +202,20 @@ func _build_layers() -> void:
 	_refresh_tracker_rect()
 
 
+func _seat_sub_text(p: int) -> String:
+	var diff_lbl: String = BriscolaAI.label(_level)
+	if _n == 2:
+		return Locales.t("UI_DIFFICULTY_FMT") % diff_lbl
+	var role_lbl: String = Locales.t("PLAY_YOUR_PARTNER") if p == 3 else Locales.t("PLAY_OPPONENT")
+	return "%s  ·  %s" % [role_lbl, diff_lbl]
+
+
 func _build_seats() -> void:
 	for p in range(2, _n + 1):
 		var who: String = PortraitNode.CAST4[_level][p] if _n == 4 else _level
 		var pt := PortraitNode.new(who)
 		pt.show_plaque = true
-		var sub: String = (BriscolaAI.LABELS[_level] + " difficulty") if _n == 2 else (("Your partner" if p == 3 else "Opponent") + "  ·  " + BriscolaAI.LABELS[_level])
+		var sub: String = _seat_sub_text(p)
 		pt.sub_text = sub
 		_portraits_layer.add_child(pt)
 		_seats[p] = { "portrait": pt, "name": pt.char_name(), "partner": (_n == 4 and p == 3), "sub": sub }
@@ -243,7 +275,7 @@ func _build_buttons() -> void:
 	var mob := LayoutMetrics.is_mobile
 
 	_menu_btn = StyledButton.new()
-	_menu_btn.label = "Menu"
+	_menu_btn.label = Locales.t("PLAY_MENU_BTN")
 	_menu_btn.position = Vector2(float(_L["hud_l"]) + ox, (730.0 if mob else 744.0) + oy)
 	_menu_btn.size = Vector2(roundf(132.0 + 22.0 * pf) if mob else 100.0, roundf(52.0 + 6.0 * pf) if mob else 40.0)
 	_menu_btn.font_size = int(roundf(20.0 + 5.0 * pf)) if mob else 18
@@ -251,12 +283,12 @@ func _build_buttons() -> void:
 	_ui_layer.add_child(_menu_btn)
 
 	_talk_btn = StyledButton.new()
-	_talk_btn.label = "Talk to partner"
+	_talk_btn.label = Locales.t("PLAY_TALK_BTN")
 	_talk_btn.position = Vector2(float(_L["talk_btn_x"]) + ox, (694.0 if mob else 704.0) + oy)
 	_talk_btn.size = Vector2(roundf(204.0 + 32.0 * pf) if mob else 186.0, roundf(52.0 + 6.0 * pf) if mob else 44.0)
 	_talk_btn.font_size = int(roundf(20.0 + 4.0 * pf)) if mob else 19
 	_talk_btn.base_color = Color(0.12, 0.22, 0.30)
-	_talk_btn.visible = false
+	_talk_btn.visible = _can_talk()
 	_talk_btn.clicked.connect(func():
 		_talk_open = not _talk_open
 		_ui_layer.queue_redraw()
@@ -289,9 +321,9 @@ func _build_buttons() -> void:
 		pbs = 32
 		pause_ys = [ppr.position.y + 112.0, ppr.position.y + 218.0, ppr.position.y + 324.0]
 	var pause_specs := [
-		["Resume", pause_ys[0], Color(0.45, 0.07, 0.10), func(): _set_paused(false)],
-		["Options", pause_ys[1], Color(0.12, 0.22, 0.30), func(): _main.open_options()],
-		["Main menu", pause_ys[2], Color(0.45, 0.07, 0.10), func(): _main.switch_scene("menu")],
+		[Locales.t("PAUSE_RESUME"), pause_ys[0], Color(0.45, 0.07, 0.10), func(): _set_paused(false)],
+		[Locales.t("MENU_OPTIONS"), pause_ys[1], Color(0.12, 0.22, 0.30), func(): _main.open_options()],
+		[Locales.t("UI_MAIN_MENU"), pause_ys[2], Color(0.45, 0.07, 0.10), func(): _main.switch_scene("menu")],
 	]
 	for spec in pause_specs:
 		var b := StyledButton.new()
@@ -316,7 +348,7 @@ func _build_buttons() -> void:
 		prs = 30
 		pry = _prompt_panel_rect().position.y + 226.0
 	var b_end := StyledButton.new()
-	b_end.label = "End now"
+	b_end.label = Locales.t("PROMPT_END_NOW")
 	b_end.position = Vector2(640.0 - prw - 20.0 + ox, pry + oy)
 	b_end.size = Vector2(prw, prh)
 	b_end.font_size = prs
@@ -327,7 +359,7 @@ func _build_buttons() -> void:
 	_prompt_buttons.append(b_end)
 
 	var b_cont := StyledButton.new()
-	b_cont.label = "Play it out"
+	b_cont.label = Locales.t("PROMPT_PLAY_OUT")
 	b_cont.position = Vector2(640.0 + 20.0 + ox, pry + oy)
 	b_cont.size = Vector2(prw, prh)
 	b_cont.font_size = prs
@@ -457,7 +489,7 @@ func _make_layout_portrait(n: int) -> Dictionary:
 		"seats": {
 			2: { "px": s2x, "py": side_py, "pw": side_pw, "name_sz": 20, "sub": "", "claim_w": 168.0, "bmax": s2x - s4x - 104.0,
 				"bx": s2x - 52.0, "by": side_py - 34.0, "tx": s2x - 40.0, "ty": side_py - 8.0, "right": true },
-			3: { "px": top_px, "py": top_py, "pw": top_pw, "name_sz": 24, "sub": "Your partner", "bmax": rt - 12.0 - (top_px + 58.0),
+			3: { "px": top_px, "py": top_py, "pw": top_pw, "name_sz": 24, "sub": Locales.t("PLAY_YOUR_PARTNER"), "bmax": rt - 12.0 - (top_px + 58.0),
 				"bx": rt - 12.0, "by": y0 + 26.0, "tx": top_px + 50.0, "ty": y0 + 50.0, "right": true },
 			4: { "px": s4x, "py": side_py, "pw": side_pw, "name_sz": 20, "sub": "", "claim_w": 168.0, "bmax": s2x - s4x - 104.0,
 				"bx": s4x + 52.0, "by": side_py - 34.0, "tx": s4x + 40.0, "ty": side_py - 8.0, "right": false },
@@ -675,7 +707,7 @@ func _layout_hand(p: int, dur: float = 0.35) -> void:
 
 
 func _name_of(p: int) -> String:
-	return "You" if p == HUMAN else String(_seats[p]["name"])
+	return Locales.t("UI_YOU") if p == HUMAN else String(_seats[p]["name"])
 
 
 func _can_talk() -> bool:
@@ -754,7 +786,7 @@ func _refresh_live_claims() -> void:
 	for p in range(2, _n + 1):
 		var claims := Talk.live_claims(_game, p, DeckManager.current_id)
 		var pt: PortraitNode = _seats[p]["portrait"]
-		pt.live_claim_text = "" if claims.is_empty() else ("holds %s di %s" % [" & ".join(claims), tr_lbl])
+		pt.live_claim_text = "" if claims.is_empty() else (Locales.t("PLAY_HOLDS_TRUMP") % [" & ".join(claims), tr_lbl])
 
 
 func _human_choose() -> int:
@@ -867,13 +899,15 @@ func _react_to_trick(w: int, pts: int, played_map: Dictionary) -> void:
 
 func _run_flow() -> void:
 	var first: int = (_game.dealer % _n) + 1
-	_status_text = "Shuffling..."
+	_status_kind = "shuffling"
+	_status_seat = 0
 	_hud_layer.queue_redraw()
 	SfxManager.play("shuffle")
 	await _wait_game(1.3)
 	if _aborted: return
 
-	_status_text = "Dealing..."
+	_status_kind = "dealing"
+	_status_seat = 0
 	_hud_layer.queue_redraw()
 	for k in range(3):
 		for j in range(_n):
@@ -901,7 +935,10 @@ func _run_flow() -> void:
 	_trump_shown = true
 	_deck_layer.queue_redraw()
 	_tracker_panel.queue_redraw()
-	_toast_layer.push_toast("Briscola: %s (%s)" % [DeckManager.suit_name(_game.trump_suit), DeckManager.suit_name_en(_game.trump_suit)], Vector2(640, float(_L.get("center_y", 400.0))), GOLD)
+	var trump_nm := DeckManager.suit_name(_game.trump_suit)
+	var trump_gloss := DeckManager.suit_name_gloss(_game.trump_suit)
+	var briscola_toast := (Locales.t("PLAY_TOAST_BRISCOLA_NO_GLOSS") % trump_nm) if trump_gloss.is_empty() else (Locales.t("PLAY_TOAST_BRISCOLA") % [trump_nm, trump_gloss])
+	_toast_layer.push_toast(briscola_toast, Vector2(640, float(_L.get("center_y", 400.0))), GOLD)
 	var greeter: int = _rng.randi_range(2, _n)
 	for p in range(2, _n + 1):
 		_seats[p]["portrait"].event("start", p != greeter)
@@ -914,18 +951,20 @@ func _run_flow() -> void:
 			var leading: bool = _game.table.is_empty()
 			if p == HUMAN:
 				if leading:
-					_status_text = "Your lead — choose a card"
+					_status_kind = "your_lead"
 				elif _n == 2:
-					_status_text = "Your turn — answer " + _name_of(2) + "'s card"
+					_status_kind = "your_turn_answer"
 				else:
-					_status_text = "Your turn — choose a card"
+					_status_kind = "your_turn"
+				_status_seat = 0
 				_hud_layer.queue_redraw()
 				var chosen: int = await _human_choose()
 				if _aborted: return
 				await _play_card(p, chosen)
 			else:
 				var seat: Dictionary = _seats[p]
-				_status_text = seat["name"] + " is thinking..."
+				_status_kind = "thinking"
+				_status_seat = p
 				_thinking_seat = p
 				seat["portrait"].set_base("thinking")
 				_hud_layer.queue_redraw()
@@ -942,7 +981,8 @@ func _run_flow() -> void:
 				await _play_card(p, chosen_ai)
 			if _aborted: return
 
-		_status_text = ""
+		_status_kind = ""
+		_status_seat = 0
 		_hud_layer.queue_redraw()
 		await _wait_game(0.45)
 		if _aborted: return
@@ -963,8 +1003,11 @@ func _run_flow() -> void:
 		_sprites[win_card].queue_redraw()
 		_react_to_trick(w, pts, played_map)
 
-		var who := "You take" if w == HUMAN else (_name_of(w) + " takes")
-		var msg := "%s the trick  +%d" % [who, pts] if pts > 0 else (who + " the trick")
+		var msg: String
+		if w == HUMAN:
+			msg = (Locales.t("PLAY_YOU_TAKE_TRICK_PTS") % pts) if pts > 0 else Locales.t("PLAY_YOU_TAKE_TRICK")
+		else:
+			msg = (Locales.t("PLAY_OPP_TAKES_TRICK_PTS") % [_name_of(w), pts]) if pts > 0 else (Locales.t("PLAY_OPP_TAKES_TRICK") % _name_of(w))
 		_toast_layer.push_toast(msg, Vector2(640, float(_L["toast_y"])), TEAM_COL[wt])
 		await _wait_game(0.9)
 		if _aborted: return
@@ -993,7 +1036,8 @@ func _run_flow() -> void:
 
 		if not _decided and (_game.scores[1] > 60 or _game.scores[2] > 60) and not _game.is_over():
 			_decided = true
-			_status_text = ""
+			_status_kind = ""
+			_status_seat = 0
 			_hud_layer.queue_redraw()
 			var win_team: int = 1 if _game.scores[1] > 60 else 2
 			var speaker: int = _rng.randi_range(2, _n)
@@ -1011,7 +1055,7 @@ func _run_flow() -> void:
 			if _aborted: return
 		if not draws.is_empty():
 			if _game.deck.is_empty():
-				_toast_layer.push_toast("The deck is empty — last three cards!", Vector2(640, float(_L.get("center_y", 400.0))), CREAM)
+				_toast_layer.push_toast(Locales.t("PLAY_DECK_EMPTY"), Vector2(640, float(_L.get("center_y", 400.0))), CREAM)
 			await _wait_game(0.3)
 
 	if _aborted:
@@ -1326,26 +1370,34 @@ func _draw_deck() -> void:
 
 	var remain: int = _game.deck.size()
 	if remain > 0:
-		var font := ThemeDB.fallback_font
+		var font := DrawUtils.ui_font()
 		var label_y: float = dy + dh * 0.5 + (8.0 if LayoutMetrics.is_mobile else 26.0)
 		var lsz: int = int(roundf((20.0 if LayoutMetrics.is_mobile else 18.0) + 6.0 * LayoutMetrics.phone_factor))
-		var lbl := "%d %s" % [remain, "card" if remain == 1 else "cards"]
-		DrawUtils.draw_text_centered(_deck_layer, font, lsz, lbl, Rect2(dx + 20.0 - 100.0, label_y, 200.0, 30.0), CREAM, true)
+		var lbl := Locales.tn("PLAY_CARDS_LEFT", "PLAY_CARDS_LEFT_PLURAL", remain) % remain
+		DrawUtils.draw_text_fit(_deck_layer, font, lsz, lbl, Rect2(dx + 20.0 - 110.0, label_y, 220.0, 30.0), CREAM, true, 12)
 
 
 ## Text for the status pill: the base status, animated "thinking" dots, or the hovered card.
 func _status_line() -> String:
-	var st_txt := _status_text
 	if _thinking_seat > 0:
 		var dots: int = int(float(Time.get_ticks_msec()) / 333.0) % 4
-		st_txt = _name_of(_thinking_seat) + " is thinking" + ".".repeat(dots)
-	elif _awaiting and _hover_index >= 0 and _hover_index < _game.hands[HUMAN].size():
+		return (Locales.t("PLAY_STATUS_THINKING") % _name_of(_thinking_seat)) + ".".repeat(dots)
+	if _awaiting and _hover_index >= 0 and _hover_index < _game.hands[HUMAN].size():
 		var hc: int = _game.hands[HUMAN][_hover_index]
 		var hpts: int = Cards.points(hc)
-		var pts_part := " (%d pts)" % hpts if hpts > 0 else ""
-		var tr_part := " · Briscola" if Cards.suit(hc) == _game.trump_suit else ""
-		st_txt = "Play %s%s%s" % [DeckManager.card_name(hc), pts_part, tr_part]
-	return st_txt
+		var pts_part := (" " + (Locales.t("PLAY_PTS_PARENS") % hpts)) if hpts > 0 else ""
+		var tr_part := (" · " + Locales.t("PLAY_BRISCOLA_WORD")) if Cards.suit(hc) == _game.trump_suit else ""
+		return Locales.t("PLAY_HOVER_CARD") % [DeckManager.card_name(hc), pts_part, tr_part]
+	match _status_kind:
+		"shuffling": return Locales.t("PLAY_STATUS_SHUFFLING")
+		"dealing": return Locales.t("PLAY_STATUS_DEALING")
+		"your_lead": return Locales.t("PLAY_STATUS_YOUR_LEAD")
+		"your_turn_answer": return Locales.t("PLAY_STATUS_ANSWER") % _name_of(2)
+		"your_turn": return Locales.t("PLAY_STATUS_YOUR_TURN")
+		"thinking":
+			if _status_seat > 0:
+				return (Locales.t("PLAY_STATUS_THINKING") % _name_of(_status_seat)) + "..."
+	return ""
 
 
 ## Phone portrait HUD: Briscola + match chips in the top bar, scores beside the two piles,
@@ -1353,7 +1405,8 @@ func _status_line() -> String:
 func _draw_hud_portrait() -> void:
 	var ox: float = -LayoutMetrics.left
 	var oy: float = -LayoutMetrics.top
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
+	var dir := DrawUtils.text_dir()
 	var fill := Color(0.03, 0.08, 0.05, 0.78)
 	var line := Color(0.86, 0.68, 0.28, 0.85)
 	var bar_y: float = float(_L["bar_y"]) + oy
@@ -1369,11 +1422,19 @@ func _draw_hud_portrait() -> void:
 	if icon_tex != null:
 		_hud_layer.draw_texture_rect(icon_tex, Rect2(br.position.x + 12.0, bar_y + (bar_h - 60.0) * 0.5, 60.0, 60.0), false)
 	var tx: float = br.position.x + 82.0
-	_hud_layer.draw_string(font, Vector2(tx, bar_y + 8.0 + font.get_ascent(20)), "BRISCOLA", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, GOLD)
+	var chip_tw: float = bw - 82.0 - 12.0
+	var badge_sz: int = DrawUtils.fit_font_size(font, Locales.t("PLAY_BRISCOLA_BADGE"), 20, chip_tw, 14)
+	_hud_layer.draw_string(font, Vector2(tx, bar_y + 8.0 + font.get_ascent(badge_sz)), Locales.t("PLAY_BRISCOLA_BADGE"), HORIZONTAL_ALIGNMENT_LEFT, -1, badge_sz, GOLD, DrawUtils.TEXT_JST, dir)
 	var suit_nm: String = DeckManager.suit_name(_game.trump_suit)
-	var suit_sz: int = DrawUtils.fit_font_size(font, suit_nm, 34, bw - 82.0 - 12.0, 22)
-	_hud_layer.draw_string(font, Vector2(tx, bar_y + 29.0 + (font.get_height(34) - font.get_height(suit_sz)) * 0.5 + font.get_ascent(suit_sz)), suit_nm, HORIZONTAL_ALIGNMENT_LEFT, -1, suit_sz, CREAM)
-	_hud_layer.draw_string(font, Vector2(tx, bar_y + 68.0 + font.get_ascent(20)), DeckManager.suit_name_en(_game.trump_suit), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, DIM)
+	var suit_gloss: String = DeckManager.suit_name_gloss(_game.trump_suit)
+	var suit_sz: int = DrawUtils.fit_font_size(font, suit_nm, 34, chip_tw, 22)
+	if suit_gloss.is_empty():
+		var mid_y: float = bar_y + 34.0 + (bar_h - 42.0 - font.get_height(suit_sz)) * 0.5 + font.get_ascent(suit_sz)
+		_hud_layer.draw_string(font, Vector2(tx, mid_y), suit_nm, HORIZONTAL_ALIGNMENT_LEFT, -1, suit_sz, CREAM)
+	else:
+		_hud_layer.draw_string(font, Vector2(tx, bar_y + 26.0 + (font.get_height(34) - font.get_height(suit_sz)) * 0.5 + font.get_ascent(suit_sz)), suit_nm, HORIZONTAL_ALIGNMENT_LEFT, -1, suit_sz, CREAM)
+		var g_sz: int = DrawUtils.fit_font_size(font, suit_gloss, 20, chip_tw, 14)
+		_hud_layer.draw_string(font, Vector2(tx, bar_y + 64.0 + font.get_ascent(g_sz)), suit_gloss, HORIZONTAL_ALIGNMENT_LEFT, -1, g_sz, DIM, DrawUtils.TEXT_JST, dir)
 
 	# Match chip
 	if _match_st != null:
@@ -1382,19 +1443,19 @@ func _draw_hud_portrait() -> void:
 		var mr := Rect2(mx, bar_y, mw, bar_h)
 		DrawUtils.draw_round_rect_fill(_hud_layer, mr, 12.0, fill)
 		DrawUtils.draw_round_rect_line(_hud_layer, mr, 12.0, line, 2.0)
-		var gm_txt := "%s  ·  game %d" % [MatchState.label(_match_st.best_of), _match_st.game_no()]
-		DrawUtils.draw_text_fit(_hud_layer, font, 22, gm_txt, Rect2(mx + 8.0, bar_y + 8.0, mw - 16.0, 30.0), GOLD, false, 16)
-		var us := "Us" if _n == 4 else "You"
-		var them: String = "Them" if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
+		var gm_txt := Locales.t("PLAY_MATCH_GAME_FMT") % [MatchState.label(_match_st.best_of), _match_st.game_no()]
+		DrawUtils.draw_text_fit(_hud_layer, font, 22, gm_txt, Rect2(mx + 8.0, bar_y + 8.0, mw - 16.0, 30.0), GOLD, false, 14)
+		var us := Locales.t("UI_US") if _n == 4 else Locales.t("UI_YOU")
+		var them: String = Locales.t("UI_THEM") if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
 		var row_y: float = bar_y + 46.0
 		var score_txt := "%d – %d" % [_match_st.wins[1], _match_st.wins[2]]
 		var score_w: float = font.get_string_size(score_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
 		DrawUtils.draw_text_centered(_hud_layer, font, 32, score_txt, Rect2(mx, row_y, mw, 44.0), GOLD, true)
-		var side_w: float = (mw - score_w) * 0.5 - 20.0
-		var us_sz: int = DrawUtils.fit_font_size(font, us, 24, side_w, 16)
-		_hud_layer.draw_string(font, Vector2(mx + 12.0, row_y + (44.0 - font.get_height(us_sz)) * 0.5 + font.get_ascent(us_sz)), us, HORIZONTAL_ALIGNMENT_LEFT, -1, us_sz, CREAM)
-		var them_sz: int = DrawUtils.fit_font_size(font, them, 24, side_w, 16)
-		_hud_layer.draw_string(font, Vector2(mx + 12.0, row_y + (44.0 - font.get_height(them_sz)) * 0.5 + font.get_ascent(them_sz)), them, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0, them_sz, CREAM)
+		var side_w: float = maxf(24.0, (mw - score_w) * 0.5 - 20.0)
+		var us_sz: int = DrawUtils.fit_font_size(font, us, 24, side_w, 13)
+		_hud_layer.draw_string(font, Vector2(mx + 12.0, row_y + (44.0 - font.get_height(us_sz)) * 0.5 + font.get_ascent(us_sz)), us, HORIZONTAL_ALIGNMENT_LEFT, -1, us_sz, CREAM, DrawUtils.TEXT_JST, dir)
+		var them_sz: int = DrawUtils.fit_font_size(font, them, 24, side_w, 13)
+		_hud_layer.draw_string(font, Vector2(mx + 12.0, row_y + (44.0 - font.get_height(them_sz)) * 0.5 + font.get_ascent(them_sz)), them, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0, them_sz, CREAM, DrawUtils.TEXT_JST, dir)
 
 	# Capture piles & scores: theirs under the pile (top right), yours to the left of the pile (above the hand).
 	var pw: float = float(_L["pile_w"])
@@ -1404,27 +1465,32 @@ func _draw_hud_portrait() -> void:
 		var pc: Vector2 = _L["piles"][t_i] + Vector2(ox, oy)
 		if _game.captured[t_i].is_empty():
 			DrawUtils.draw_round_rect_line(_hud_layer, Rect2(pc.x - pw * 0.5, pc.y - ph * 0.5, pw, ph), 8.0, Color(1, 1, 1, 0.14), 2.0)
-		var pts_txt := "%d pts" % _shown_scores[t_i]
+		var pts_txt := Locales.t("PLAY_PTS_FMT") % _shown_scores[t_i]
 		if t_i == 2:
-			var lbl: String = "Opponents" if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
+			var lbl: String = Locales.t("UI_OPPONENTS") if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
 			var ly: float = pc.y + ph * 0.5 + 4.0
-			_draw_shadowed(font, lbl, Vector2(right_x - 220.0, ly), 220.0, 20, DIM)
-			_draw_shadowed(font, pts_txt, Vector2(right_x - 220.0, ly + 24.0), 220.0, 28, GOLD)
+			var l_sz: int = DrawUtils.fit_font_size(font, lbl, 20, 220.0, 14)
+			var p_sz: int = DrawUtils.fit_font_size(font, pts_txt, 28, 220.0, 18)
+			_draw_shadowed(font, lbl, Vector2(right_x - 220.0, ly), 220.0, l_sz, DIM)
+			_draw_shadowed(font, pts_txt, Vector2(right_x - 220.0, ly + 24.0), 220.0, p_sz, GOLD)
 		else:
 			var tr_x: float = pc.x - pw * 0.5 - 12.0
-			_draw_shadowed(font, "Your team" if _n == 4 else "Your tricks", Vector2(tr_x - 220.0, pc.y - 40.0), 220.0, 22, DIM)
-			_draw_shadowed(font, pts_txt, Vector2(tr_x - 220.0, pc.y - 10.0), 220.0, 32, GOLD)
+			var lbl1: String = Locales.t("UI_YOUR_TEAM") if _n == 4 else Locales.t("PLAY_YOUR_TRICKS")
+			var l1_sz: int = DrawUtils.fit_font_size(font, lbl1, 22, 220.0, 14)
+			var p1_sz: int = DrawUtils.fit_font_size(font, pts_txt, 32, 220.0, 18)
+			_draw_shadowed(font, lbl1, Vector2(tr_x - 220.0, pc.y - 40.0), 220.0, l1_sz, DIM)
+			_draw_shadowed(font, pts_txt, Vector2(tr_x - 220.0, pc.y - 10.0), 220.0, p1_sz, GOLD)
 
 	# Status pill (leaves room for the Talk button when it is showing)
 	var status_dy: float = _portrait_status_y() - float(_L["status_y"])
-	if not _status_text.is_empty():
-		var st_txt := _status_line()
+	var st_txt := _status_line()
+	if not st_txt.is_empty():
 		var reg_l: float = 16.0
 		var reg_r: float = _hud_layer.size.x - 16.0
 		if _talk_btn != null and _talk_btn.visible and status_dy == 0.0:
 			reg_r = (_L["talk_rect"] as Rect2).position.x + ox - 10.0
 		var max_w: float = reg_r - reg_l
-		var st_sz: int = DrawUtils.fit_font_size(font, st_txt, 26, max_w - 40.0, 18)
+		var st_sz: int = DrawUtils.fit_font_size(font, st_txt, 26, max_w - 40.0, 16)
 		var st_w: float = clampf(font.get_string_size(st_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, st_sz).x + 44.0, minf(340.0, max_w), max_w)
 		var st_h: float = float(_L["status_h"]) - 4.0
 		var st_r := Rect2((reg_l + reg_r) * 0.5 - st_w * 0.5, _portrait_status_y() + oy, st_w, st_h)
@@ -1433,7 +1499,7 @@ func _draw_hud_portrait() -> void:
 		DrawUtils.draw_text_centered(_hud_layer, font, st_sz, st_txt, st_r, CREAM)
 
 	if _awaiting and bool(_L.get("hint", false)):
-		DrawUtils.draw_text_centered(_hud_layer, font, 22, "Tap a card to play   ·   Hold table to speed up", Rect2(640.0 + ox - 340.0, LayoutMetrics.bottom - 32.0 + oy, 680.0, 26.0), Color(1, 1, 1, 0.45))
+		DrawUtils.draw_text_fit(_hud_layer, font, 22, Locales.t("PLAY_HINT_MOBILE"), Rect2(640.0 + ox - 340.0, LayoutMetrics.bottom - 32.0 + oy, 680.0, 26.0), Color(1, 1, 1, 0.45), false, 14)
 
 	# Human table talk bubble (2v2)
 	if _n == 4 and not _human_talk_bubble.is_empty():
@@ -1448,9 +1514,10 @@ func _draw_hud_portrait() -> void:
 
 ## Right-aligned HUD text with a soft drop shadow (readable over the felt and over cards).
 func _draw_shadowed(font: Font, text: String, pos: Vector2, width: float, sz: int, col: Color) -> void:
+	var dir := DrawUtils.text_dir()
 	var base_y: float = pos.y + font.get_ascent(sz)
-	_hud_layer.draw_string(font, Vector2(pos.x + 1.5, base_y + 1.5), text, HORIZONTAL_ALIGNMENT_RIGHT, width, sz, Color(0, 0, 0, 0.5))
-	_hud_layer.draw_string(font, Vector2(pos.x, base_y), text, HORIZONTAL_ALIGNMENT_RIGHT, width, sz, col)
+	_hud_layer.draw_string(font, Vector2(pos.x + 1.5, base_y + 1.5), text, HORIZONTAL_ALIGNMENT_RIGHT, width, sz, Color(0, 0, 0, 0.5), DrawUtils.TEXT_JST, dir)
+	_hud_layer.draw_string(font, Vector2(pos.x, base_y), text, HORIZONTAL_ALIGNMENT_RIGHT, width, sz, col, DrawUtils.TEXT_JST, dir)
 
 
 func _draw_hud() -> void:
@@ -1466,22 +1533,30 @@ func _draw_hud() -> void:
 	var hy: float = (14.0 if LayoutMetrics.is_mobile else 18.0) + oy
 	var bw: float = roundf(230.0 * hs)
 	var bh: float = roundf(92.0 * hs)
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
+	var dir := DrawUtils.text_dir()
 	var pf := LayoutMetrics.phone_factor
 
 	# Briscola panel
 	DrawUtils.draw_round_rect_fill(_hud_layer, Rect2(hx, hy, bw, bh), 12.0, Color(0.03, 0.08, 0.05, 0.78))
 	DrawUtils.draw_round_rect_line(_hud_layer, Rect2(hx, hy, bw, bh), 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
-	var sz_b := int(roundf(15.0 * hs))
-	_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, hy + 8.0 * hs + font.get_ascent(sz_b)), "BRISCOLA", HORIZONTAL_ALIGNMENT_LEFT, -1, sz_b, GOLD)
+	var sz_b := DrawUtils.fit_font_size(font, Locales.t("PLAY_BRISCOLA_BADGE"), int(roundf(15.0 * hs)), bw - 24.0 * hs, 11)
+	_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, hy + 8.0 * hs + font.get_ascent(sz_b)), Locales.t("PLAY_BRISCOLA_BADGE"), HORIZONTAL_ALIGNMENT_LEFT, -1, sz_b, GOLD, DrawUtils.TEXT_JST, dir)
 	var icon_tex := DeckManager.get_suit_icon(_game.trump_suit)
 	if icon_tex != null:
 		var isz: float = 42.0 * hs
 		_hud_layer.draw_texture_rect(icon_tex, Rect2(hx + 34.0 * hs - isz * 0.5, hy + 54.0 * hs - isz * 0.5, isz, isz), false)
-	var sz_it := int(roundf(26.0 * hs))
-	_hud_layer.draw_string(font, Vector2(hx + 66.0 * hs, hy + 30.0 * hs + font.get_ascent(sz_it)), DeckManager.suit_name(_game.trump_suit), HORIZONTAL_ALIGNMENT_LEFT, -1, sz_it, CREAM)
-	var sz_en := int(roundf(15.0 * hs))
-	_hud_layer.draw_string(font, Vector2(hx + 68.0 * hs, hy + 62.0 * hs + font.get_ascent(sz_en)), DeckManager.suit_name_en(_game.trump_suit), HORIZONTAL_ALIGNMENT_LEFT, -1, sz_en, DIM)
+	var suit_nm := DeckManager.suit_name(_game.trump_suit)
+	var suit_gloss := DeckManager.suit_name_gloss(_game.trump_suit)
+	var suit_max_w: float = bw - 74.0 * hs
+	var sz_it := DrawUtils.fit_font_size(font, suit_nm, int(roundf(26.0 * hs)), suit_max_w, 16)
+	if suit_gloss.is_empty():
+		var cy_suit: float = hy + 28.0 * hs + (bh - 34.0 * hs - font.get_height(sz_it)) * 0.5 + font.get_ascent(sz_it)
+		_hud_layer.draw_string(font, Vector2(hx + 66.0 * hs, cy_suit), suit_nm, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_it, CREAM)
+	else:
+		_hud_layer.draw_string(font, Vector2(hx + 66.0 * hs, hy + 30.0 * hs + font.get_ascent(sz_it)), suit_nm, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_it, CREAM)
+		var sz_en := DrawUtils.fit_font_size(font, suit_gloss, int(roundf(15.0 * hs)), suit_max_w, 11)
+		_hud_layer.draw_string(font, Vector2(hx + 68.0 * hs, hy + 62.0 * hs + font.get_ascent(sz_en)), suit_gloss, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_en, DIM, DrawUtils.TEXT_JST, dir)
 
 	# Match score panel
 	if _match_st != null:
@@ -1490,20 +1565,24 @@ func _draw_hud() -> void:
 		var mh: float = roundf(48.0 * hs) if LayoutMetrics.is_mobile else 74.0
 		DrawUtils.draw_round_rect_fill(_hud_layer, Rect2(hx, top_y, mw, mh), 12.0, Color(0.03, 0.08, 0.05, 0.70))
 		DrawUtils.draw_round_rect_line(_hud_layer, Rect2(hx, top_y, mw, mh), 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
-		var sz_mt := int(roundf(14.0 * hs))
-		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, top_y + 4.0 * hs + font.get_ascent(sz_mt)), "MATCH", HORIZONTAL_ALIGNMENT_LEFT, -1, sz_mt, GOLD)
-		var sz_ms := int(roundf(12.0 * hs))
-		var gm_txt := "%s  ·  game %d" % [MatchState.label(_match_st.best_of), _match_st.game_no()]
-		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, top_y + 5.0 * hs + font.get_ascent(sz_ms)), gm_txt, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0 * hs, sz_ms, DIM)
-		var us := "Us" if _n == 4 else "You"
-		var them: String = "Them" if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
+		var match_badge := Locales.t("PLAY_MATCH_BADGE")
+		var sz_mt := DrawUtils.fit_font_size(font, match_badge, int(roundf(14.0 * hs)), mw * 0.34, 10)
+		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, top_y + 4.0 * hs + font.get_ascent(sz_mt)), match_badge, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_mt, GOLD, DrawUtils.TEXT_JST, dir)
+		var gm_txt := Locales.t("PLAY_MATCH_GAME_FMT") % [MatchState.label(_match_st.best_of), _match_st.game_no()]
+		var sz_ms := DrawUtils.fit_font_size(font, gm_txt, int(roundf(12.0 * hs)), mw * 0.58, 9)
+		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, top_y + 5.0 * hs + font.get_ascent(sz_ms)), gm_txt, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0 * hs, sz_ms, DIM, DrawUtils.TEXT_JST, dir)
+		var us := Locales.t("UI_US") if _n == 4 else Locales.t("UI_YOU")
+		var them: String = Locales.t("UI_THEM") if _n == 4 else String(PortraitNode.SHORT.get(_seats[2]["portrait"].level, _name_of(2)))
 		var row_y := top_y + roundf((23.0 if LayoutMetrics.is_mobile else 36.0) * ((hs / 1.14) if LayoutMetrics.is_mobile else 1.0))
-		var sz_tm := int(roundf(16.0 * hs))
 		var sz_sc := int(roundf(20.0 * hs))
-		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, row_y + font.get_ascent(sz_tm)), us, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_tm, CREAM)
-		var us_w: float = font.get_string_size(us, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_tm).x
-		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs + us_w + 12.0 * hs, row_y - 3.0 * hs + font.get_ascent(sz_sc)), "%d – %d" % [_match_st.wins[1], _match_st.wins[2]], HORIZONTAL_ALIGNMENT_LEFT, -1, sz_sc, GOLD)
-		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, row_y + font.get_ascent(sz_tm)), them, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0 * hs, sz_tm, CREAM)
+		var score_str := "%d – %d" % [_match_st.wins[1], _match_st.wins[2]]
+		var score_w := font.get_string_size(score_str, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_sc).x
+		var side_max_w := maxf(28.0, (mw - score_w) * 0.5 - 18.0 * hs)
+		var sz_us := DrawUtils.fit_font_size(font, us, int(roundf(16.0 * hs)), side_max_w, 11)
+		var sz_th := DrawUtils.fit_font_size(font, them, int(roundf(16.0 * hs)), side_max_w, 11)
+		DrawUtils.draw_text_centered(_hud_layer, font, sz_sc, score_str, Rect2(hx, row_y - 3.0 * hs, mw, font.get_height(sz_sc)), GOLD)
+		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, row_y + font.get_ascent(sz_us)), us, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_us, CREAM, DrawUtils.TEXT_JST, dir)
+		_hud_layer.draw_string(font, Vector2(hx + 12.0 * hs, row_y + font.get_ascent(sz_th)), them, HORIZONTAL_ALIGNMENT_RIGHT, mw - 24.0 * hs, sz_th, CREAM, DrawUtils.TEXT_JST, dir)
 
 	# Capture piles & scores
 	var pw: float = float(_L["pile_w"])
@@ -1513,19 +1592,20 @@ func _draw_hud() -> void:
 		var py: float = _L["piles"][t_i].y + oy
 		if _game.captured[t_i].is_empty():
 			DrawUtils.draw_round_rect_line(_hud_layer, Rect2(px - pw * 0.5, py - ph * 0.5, pw, ph), 10.0, Color(1, 1, 1, 0.12), 2.0)
-		var lbl := ("Your tricks" if t_i == 1 else (_name_of(2) + "'s tricks")) if _n == 2 else ("Your team" if t_i == 1 else "Opponents")
+		var lbl := (Locales.t("PLAY_YOUR_TRICKS") if t_i == 1 else (Locales.t("PLAY_OPP_TRICKS_FMT") % _name_of(2))) if _n == 2 else (Locales.t("UI_YOUR_TEAM") if t_i == 1 else Locales.t("UI_OPPONENTS"))
 		var lbl_sz := int(roundf(16.0 + 6.0 * pf))
 		var pts_sz := int(roundf(22.0 + 8.0 * pf))
 		var ty: float = (py - ph * 0.5 - 52.0 - 14.0 * pf) if t_i == 1 else (py + ph * 0.5 + 12.0)
-		DrawUtils.draw_text_centered(_hud_layer, font, lbl_sz, lbl, Rect2(px - 150, ty, 300, 26), DIM, true)
-		DrawUtils.draw_text_centered(_hud_layer, font, pts_sz, "%d pts" % _shown_scores[t_i], Rect2(px - 150, ty + float(lbl_sz) + 2.0, 300, 32), GOLD, true)
+		DrawUtils.draw_text_fit(_hud_layer, font, lbl_sz, lbl, Rect2(px - 150, ty, 300, 26), DIM, true, 12)
+		DrawUtils.draw_text_fit(_hud_layer, font, pts_sz, Locales.t("PLAY_PTS_FMT") % _shown_scores[t_i], Rect2(px - 150, ty + float(lbl_sz) + 2.0, 300, 32), GOLD, true, 14)
 
 	# Status pill
-	if not _status_text.is_empty():
-		var st_txt := _status_line()
-		var sz_st := int(roundf(20.0 + 6.0 * pf))
+	var st_txt := _status_line()
+	if not st_txt.is_empty():
+		var max_pill_w: float = LayoutMetrics.width - 120.0
+		var sz_st := DrawUtils.fit_font_size(font, st_txt, int(roundf(20.0 + 6.0 * pf)), max_pill_w - 44.0, 14)
 		var sh_st := roundf(38.0 + 10.0 * pf)
-		var sw_st := maxf(340.0, font.get_string_size(st_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_st).x + 44.0)
+		var sw_st := clampf(font.get_string_size(st_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_st).x + 44.0, 340.0, max_pill_w)
 		var sy_st := float(_L["status_y"]) + oy
 		DrawUtils.draw_round_rect_fill(_hud_layer, Rect2(640.0 + ox - sw_st * 0.5, sy_st, sw_st, sh_st), 12.0, Color(0.03, 0.08, 0.05, 0.60))
 		DrawUtils.draw_round_rect_line(_hud_layer, Rect2(640.0 + ox - sw_st * 0.5, sy_st, sw_st, sh_st), 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
@@ -1534,15 +1614,15 @@ func _draw_hud() -> void:
 	# Bottom control hint
 	if _awaiting:
 		if LayoutMetrics.is_mobile:
-			DrawUtils.draw_text_centered(_hud_layer, font, int(roundf(14.0 + 4.0 * pf)), "Tap a card to play   ·   Hold table to speed up", Rect2(640 + ox - 450, 777 + oy, 900, 24), Color(1, 1, 1, 0.45))
+			DrawUtils.draw_text_fit(_hud_layer, font, int(roundf(14.0 + 4.0 * pf)), Locales.t("PLAY_HINT_MOBILE"), Rect2(640 + ox - 450, 777 + oy, 900, 24), Color(1, 1, 1, 0.45), false, 11)
 		else:
-			var talk_hint := "   ·   T talks" if _n == 4 else ""
-			var h_txt := "Click a card or press 1–3%s   ·   hold Space to speed up   ·   M %s sound   ·   N music   ·   Q quips %s   ·   C tracker" % [
+			var talk_hint := ("   ·   " + Locales.t("PLAY_HINT_TALK_PART")) if _n == 4 else ""
+			var h_txt := Locales.t("PLAY_HINT_DESKTOP") % [
 				talk_hint,
-				"unmutes" if AppSettings.muted else "mutes",
-				"off" if AppSettings.quips_enabled else "on",
+				Locales.t("PLAY_HINT_UNMUTES") if AppSettings.muted else Locales.t("PLAY_HINT_MUTES"),
+				Locales.t("UI_OFF_LOWER") if AppSettings.quips_enabled else Locales.t("UI_ON_LOWER"),
 			]
-			DrawUtils.draw_text_centered(_hud_layer, font, 14, h_txt, Rect2(640 + ox - 550, 776 + oy, 1100, 22), Color(1, 1, 1, 0.45))
+			DrawUtils.draw_text_fit(_hud_layer, font, 14, h_txt, Rect2(640 + ox - 580, 776 + oy, 1160, 22), Color(1, 1, 1, 0.45), false, 10)
 
 	# Human table talk bubble (2v2)
 	if _n == 4 and not _human_talk_bubble.is_empty():
@@ -1581,7 +1661,7 @@ func _draw_card_tooltips() -> void:
 
 
 func _draw_single_card_tooltip(cid: int, card_pos: Vector2, card_w: float, rot: float, lift_px: float, align_mode: String) -> void:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var suit_id: int = Cards.suit(cid)
 	var rank_id: int = Cards.rank(cid)
 	var pts: int = Cards.points(cid)
@@ -1590,7 +1670,7 @@ func _draw_single_card_tooltip(cid: int, card_pos: Vector2, card_w: float, rot: 
 	var rank_lbl: String = DeckManager.rank_name(rank_id)
 	var suit_lbl: String = DeckManager.suit_name(suit_id)
 	var line1_txt: String = "%s · %s" % [rank_lbl, suit_lbl]
-	var pts_txt: String = ("%d pts · Briscola" % pts) if is_trump else ("%d pts" % pts)
+	var pts_txt: String = (Locales.t("PLAY_TOOLTIP_PTS_TRUMP") % pts) if is_trump else (Locales.t("PLAY_PTS_FMT") % pts)
 
 	var ts: float = clampf(card_w / 112.0, 0.85, 1.32)
 	var pad_x: float = 12.0 * ts
@@ -1692,7 +1772,8 @@ func _draw_overlays() -> void:
 	var ox: float = -LayoutMetrics.left
 	var oy: float = -LayoutMetrics.top
 	var pf := LayoutMetrics.phone_factor
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
+	var dir := DrawUtils.text_dir()
 
 	if _can_talk() and _talk_open:
 		var tg := _talk_geom()
@@ -1704,10 +1785,12 @@ func _draw_overlays() -> void:
 		DrawUtils.draw_round_rect_fill(_ui_layer, Rect2(tx, ty, tw, th), 12.0, Color(0.03, 0.08, 0.05, 0.95))
 		DrawUtils.draw_round_rect_line(_ui_layer, Rect2(tx, ty, tw, th), 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
 		var head: float = float(tg["head"])
-		var sz_t: int = int(tg["sz_t"])
-		_ui_layer.draw_string(font, Vector2(tx + 16, ty + 10 + font.get_ascent(sz_t)), "TABLE TALK", HORIZONTAL_ALIGNMENT_LEFT, -1, sz_t, GOLD)
-		var sz_s: int = int(tg["sz_s"])
-		_ui_layer.draw_string(font, Vector2(tx, ty + 12 + font.get_ascent(sz_s)), "everyone hears it", HORIZONTAL_ALIGNMENT_RIGHT, tw - 16, sz_s, DIM)
+		var talk_hdr := Locales.t("TALK_HEADER")
+		var talk_sub := Locales.t("TALK_SUBHEADER")
+		var sz_t: int = DrawUtils.fit_font_size(font, talk_hdr, int(tg["sz_t"]), tw * 0.48, 12)
+		_ui_layer.draw_string(font, Vector2(tx + 16, ty + 10 + font.get_ascent(sz_t)), talk_hdr, HORIZONTAL_ALIGNMENT_LEFT, -1, sz_t, GOLD, DrawUtils.TEXT_JST, dir)
+		var sz_s: int = DrawUtils.fit_font_size(font, talk_sub, int(tg["sz_s"]), tw * 0.46, 10)
+		_ui_layer.draw_string(font, Vector2(tx, ty + 12 + font.get_ascent(sz_s)), talk_sub, HORIZONTAL_ALIGNMENT_RIGHT, tw - 16, sz_s, DIM, DrawUtils.TEXT_JST, dir)
 		var hover_row: int = _hovered_talk_row(LayoutMetrics.to_playfield(get_viewport().get_mouse_position()))
 		var row_pad: float = float(tg["row_pad"])
 		var sz_num: int = int(tg["sz_num"])
@@ -1715,6 +1798,7 @@ func _draw_overlays() -> void:
 		var num_x: float = float(tg["num_x"])
 		var txt_x: float = float(tg["txt_x"])
 		var sub_dy: float = float(tg["sub_dy"])
+		var row_text_max: float = tw - txt_x - 14.0
 		for k in range(Talk.KINDS.size()):
 			var kind := Talk.KINDS[k]
 			var ry: float = ty + head + float(k) * tr
@@ -1724,8 +1808,10 @@ func _draw_overlays() -> void:
 			var a: float = 1.0 if ok else 0.32
 			_ui_layer.draw_string(font, Vector2(tx + num_x, ry + row_pad + 7 + font.get_ascent(sz_num)), str(k + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, sz_num, Color(GOLD.r, GOLD.g, GOLD.b, a))
 			var m: Array = Talk.menu_entry(kind, DeckManager.current_id, _game.trump_suit)
-			_ui_layer.draw_string(font, Vector2(tx + txt_x, ry + row_pad + font.get_ascent(sz_num)), m[0], HORIZONTAL_ALIGNMENT_LEFT, -1, sz_num, Color(CREAM.r, CREAM.g, CREAM.b, a))
-			_ui_layer.draw_string(font, Vector2(tx + txt_x, ry + row_pad + sub_dy + font.get_ascent(sz_sub)), m[1], HORIZONTAL_ALIGNMENT_LEFT, -1, sz_sub, Color(DIM.r, DIM.g, DIM.b, a * 0.9))
+			var m0_sz: int = DrawUtils.fit_font_size(font, String(m[0]), sz_num, row_text_max, 12)
+			var m1_sz: int = DrawUtils.fit_font_size(font, String(m[1]), sz_sub, row_text_max, 10)
+			_ui_layer.draw_string(font, Vector2(tx + txt_x, ry + row_pad + font.get_ascent(m0_sz)), m[0], HORIZONTAL_ALIGNMENT_LEFT, -1, m0_sz, Color(CREAM.r, CREAM.g, CREAM.b, a), DrawUtils.TEXT_JST, dir)
+			_ui_layer.draw_string(font, Vector2(tx + txt_x, ry + row_pad + sub_dy + font.get_ascent(m1_sz)), m[1], HORIZONTAL_ALIGNMENT_LEFT, -1, m1_sz, Color(DIM.r, DIM.g, DIM.b, a * 0.9), DrawUtils.TEXT_JST, dir)
 
 	if not _prompt_data.is_empty():
 		var a: float = minf(1.0, float(_prompt_data["t"]) * 4.0)
@@ -1742,22 +1828,22 @@ func _draw_overlays() -> void:
 		var title: String
 		var score_line: String
 		if _n == 2:
-			title = "You've reached 61 — the game is yours!" if win_t == 1 else (_name_of(2) + " has reached 61 and wins")
-			score_line = "You  %d   —   %d  %s" % [_game.scores[1], _game.scores[2], _name_of(2)]
+			title = Locales.t("PROMPT_YOU_61") if win_t == 1 else (Locales.t("PROMPT_OPP_61") % _name_of(2))
+			score_line = "%s  %d   —   %d  %s" % [Locales.t("UI_YOU"), _game.scores[1], _game.scores[2], _name_of(2)]
 		else:
-			title = "Your team has reached 61 — the game is yours!" if win_t == 1 else ("%s & %s reach 61 and win" % [PortraitNode.SHORT[_seats[2]["portrait"].level], PortraitNode.SHORT[_seats[4]["portrait"].level]])
-			score_line = "Your team  %d   —   %d  Opponents" % [_game.scores[1], _game.scores[2]]
+			title = Locales.t("PROMPT_TEAM_61") if win_t == 1 else (Locales.t("PROMPT_OPPS_61") % [PortraitNode.SHORT[_seats[2]["portrait"].level], PortraitNode.SHORT[_seats[4]["portrait"].level]])
+			score_line = "%s  %d   —   %d  %s" % [Locales.t("UI_YOUR_TEAM"), _game.scores[1], _game.scores[2], Locales.t("UI_OPPONENTS")]
 		if portrait:
 			# Narrow panel: the title and score shrink to fit, the question wraps onto two lines.
-			DrawUtils.draw_text_fit(_ui_layer, font, 34, title, Rect2(ppr.position.x + 16.0, ppr.position.y + 26.0, ppr.size.x - 32.0, 46.0), TEAM_COL[win_t], true, 22)
-			DrawUtils.draw_text_fit(_ui_layer, font, 30, score_line, Rect2(ppr.position.x + 16.0, ppr.position.y + 82.0, ppr.size.x - 32.0, 42.0), CREAM, false, 20)
-			DrawUtils.draw_text_wrapped(_ui_layer, font, 24, "End the game now, or play out the remaining cards for the final score?", 640.0 + ox, ppr.position.y + 138.0, ppr.size.x - 72.0, DIM)
+			DrawUtils.draw_text_fit(_ui_layer, font, 34, title, Rect2(ppr.position.x + 16.0, ppr.position.y + 26.0, ppr.size.x - 32.0, 46.0), TEAM_COL[win_t], true, 20)
+			DrawUtils.draw_text_fit(_ui_layer, font, 30, score_line, Rect2(ppr.position.x + 16.0, ppr.position.y + 82.0, ppr.size.x - 32.0, 42.0), CREAM, false, 18)
+			DrawUtils.draw_text_wrapped(_ui_layer, font, 24, Locales.t("PROMPT_QUESTION"), 640.0 + ox, ppr.position.y + 138.0, ppr.size.x - 64.0, DIM)
 		else:
-			DrawUtils.draw_text_centered(_ui_layer, font, int(roundf(28.0 + 6.0 * pf)), title, Rect2(640 + ox - 450, py + 22, 900, 42), TEAM_COL[win_t], true)
-			DrawUtils.draw_text_centered(_ui_layer, font, int(roundf(24.0 + 5.0 * pf)), score_line, Rect2(640 + ox - 450, py + 76, 900, 36), CREAM)
-			DrawUtils.draw_text_centered(_ui_layer, font, int(roundf(17.0 + 4.0 * pf)), "End the game now, or play out the remaining cards for the final score?", Rect2(640 + ox - 450, py + 130, 900, 30), DIM)
+			DrawUtils.draw_text_fit(_ui_layer, font, int(roundf(28.0 + 6.0 * pf)), title, Rect2(640.0 + ox - pw * 0.5 + 20.0, py + 22, pw - 40.0, 42), TEAM_COL[win_t], true, 18)
+			DrawUtils.draw_text_fit(_ui_layer, font, int(roundf(24.0 + 5.0 * pf)), score_line, Rect2(640.0 + ox - pw * 0.5 + 20.0, py + 76, pw - 40.0, 36), CREAM, false, 16)
+			DrawUtils.draw_text_wrapped(_ui_layer, font, int(roundf(17.0 + 4.0 * pf)), Locales.t("PROMPT_QUESTION"), 640.0 + ox, py + 124, pw - 48.0, DIM)
 			if not LayoutMetrics.is_mobile:
-				DrawUtils.draw_text_centered(_ui_layer, font, 13, "Enter: end now   ·   P: play it out", Rect2(640 + ox - 300, 506 + oy, 600, 24), Color(1, 1, 1, 0.45))
+				DrawUtils.draw_text_fit(_ui_layer, font, 13, Locales.t("PROMPT_KEY_HINT"), Rect2(640.0 + ox - pw * 0.5 + 20.0, 506 + oy, pw - 40.0, 24), Color(1, 1, 1, 0.45), false, 10)
 
 	if _paused:
 		_ui_layer.draw_rect(LayoutMetrics.dim_rect(_ui_layer.size), Color(0, 0, 0, 0.6))
@@ -1765,4 +1851,4 @@ func _draw_overlays() -> void:
 		pr.position += Vector2(ox, oy)
 		DrawUtils.draw_round_rect_fill(_ui_layer, pr, 12.0, Color(0.03, 0.08, 0.05, 0.92))
 		DrawUtils.draw_round_rect_line(_ui_layer, pr, 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
-		DrawUtils.draw_text_centered(_ui_layer, font, int(roundf(40.0 + 10.0 * pf)), "Paused", Rect2(640 + ox - 200, pr.position.y + 24, 400, 54), GOLD, true)
+		DrawUtils.draw_text_fit(_ui_layer, font, int(roundf(40.0 + 10.0 * pf)), Locales.t("PAUSE_TITLE"), Rect2(pr.position.x + 20.0, pr.position.y + 24, pr.size.x - 40.0, 54), GOLD, true, 24)

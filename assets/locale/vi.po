@@ -1,0 +1,801 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Đóng"
+
+msgid "UI_ON"
+msgstr "Bật"
+
+msgid "UI_OFF"
+msgstr "Tắt"
+
+msgid "UI_ON_LOWER"
+msgstr "bật"
+
+msgid "UI_OFF_LOWER"
+msgstr "tắt"
+
+msgid "UI_MAIN_MENU"
+msgstr "Menu chính"
+
+msgid "UI_YOU"
+msgstr "Bạn"
+
+msgid "UI_US"
+msgstr "Phe ta"
+
+msgid "UI_THEM"
+msgstr "Đối thủ"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Đội của bạn"
+
+msgid "UI_OPPONENTS"
+msgstr "Đối thủ"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Độ khó %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Dễ"
+
+msgid "DIFF_MEDIUM"
+msgstr "Trung bình"
+
+msgid "DIFF_HARD"
+msgstr "Khó"
+
+msgid "DIFF_INSANE"
+msgstr "Cực khó"
+
+msgid "MATCH_SINGLE"
+msgstr "Ván đơn"
+
+msgid "MATCH_BEST_OF"
+msgstr "Đấu %d ván"
+
+msgid "MODE_1V1"
+msgstr "1 đấu 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 đấu 2  ·  đồng đội"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 đấu 2"
+
+msgid "STATS_LINE"
+msgstr "Thắng %d  ·  Thua %d  ·  Hòa %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Trò chơi bài cổ điển của Ý"
+
+msgid "MENU_VS_PAIR"
+msgstr "đấu %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Đồng đội: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Cách chơi"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Bộ bài"
+
+msgid "MENU_OPTIONS"
+msgstr "Tùy chọn"
+
+msgid "MENU_QUIT"
+msgstr "Thoát"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Chạm vào độ khó để bắt đầu"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Chọn độ khó để bắt đầu   ·   Tab 1v1 / 2v2   ·   B số ván   ·   D bộ bài   ·   O tùy chọn   ·   F11 toàn màn hình   ·   M âm thanh   ·   N nhạc"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Tùy chọn"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Âm lượng nhạc"
+
+msgid "OPT_SFX_VOL"
+msgstr "Hiệu ứng âm thanh"
+
+msgid "OPT_LANGUAGE"
+msgstr "Ngôn ngữ"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Chọn ngôn ngữ"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Tự động (Hệ thống)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Tự động (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Âm thanh đang tắt tiếng"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Âm thanh đang tắt tiếng (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Nhạc nền đang tắt"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Nhạc nền đang tắt (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Kích thước cửa sổ"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Toàn màn hình"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Chế độ xem nhúng của trình chỉnh sửa khóa thay đổi kích thước và toàn màn hình — hãy bỏ chọn 'Embed Game on Next Play' hoặc chạy độc lập"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Bảng ghi nhớ bài"
+
+msgid "OPT_QUIPS"
+msgstr "Câu thoại đối thủ"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Hiện chú thích điểm lá bài"
+
+msgid "OPT_CARD_DECK"
+msgstr "Bộ bài"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Tất cả kiểu bộ bài"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Chạm bên ngoài để đóng"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Lên / Xuống chọn   ·   Trái / Phải đổi   ·   Esc đóng"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Các kiểu bộ bài"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Tất cả"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Tất cả kiểu bộ bài"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Bộ bài nguyên bản của trò chơi"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Bộ bài chất Ý"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Bộ bài chất Tây Ban Nha"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Bộ bài chất Pháp"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Bộ bài chất Đức"
+
+msgid "DECK_SELECTED"
+msgstr "Đã chọn"
+
+msgid "DECK_USE"
+msgstr "Dùng bộ này"
+
+msgid "DECK_VIEW_40"
+msgstr "Xem 40 lá"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ĐANG DÙNG"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Đang dùng"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Về menu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Kéo thanh cuộn, lăn chuột hoặc nhấn Lên/Xuống để xem cả %d kiểu bộ bài"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Đủ 40 lá bài  ·  Trái / Phải đổi bộ bài  ·  Nhấp nền hoặc Esc để đóng"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Bộ bài nguyên bản: khung giấy da, lá Át vòng nguyệt quế & quân hình toàn thân Phục Hưng"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Bộ Napoli cổ điển với đồng tiền đại bàng, hoa văn khắc gỗ & quân hình toàn thân"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Quân hình hai đầu truyền thống, đồng tiền đại bàng đội vương miện & hoa văn dải băng"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Quân hình hai đầu kiểu Venezia, lá Át dải ruy-băng & thanh kiếm cong"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Quân hình hai đầu chuẩn Bergamo, lá Át Vincerai & những chiếc gậy bắt chéo"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Nhân vật toàn thân truyền thống Brescia, Cốc gia huy & Kiếm cong"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Quân hình toàn thân cổ điển Trentino, lá số có đánh số & lá Át vẽ màu"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Quân hình hai đầu có danh hiệu vùng Adriatic, câu châm ngôn trên lá Át & lá đánh số"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Quân hình hai đầu Bologna, Kiếm đan xen & lá Át cầu kỳ"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Quân hình toàn thân truyền thống Sardinia, góc đánh số & tiểu họa cổ điển"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Bộ bài chất Pháp vùng Tây Bắc Ý với quân hình hai đầu và bộ chất quen thuộc"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Cốc"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Tiền"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Kiếm"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Gậy"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Bích"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Chuồn"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Rô"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Cơ"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Chuông"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Lá"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Hạt sồi"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Át"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "kiểu Ý"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "chất Pháp"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "chất Đức"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Cách chơi"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Cách chơi  ·  2 đấu 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola dùng bộ bài 40 lá %s gồm bốn chất: %s (%s), %s (%s), %s (%s) và %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola dùng bộ bài 40 lá %s gồm bốn chất: %s, %s, %s và %s."
+
+msgid "RULE_1V1_2"
+msgstr "Mỗi người cầm 3 lá bài. Một lá được lật ngửa dưới chồng bài: chất của nó là briscola (chất chủ) cho cả ván."
+
+msgid "RULE_1V1_3"
+msgstr "Không bắt buộc phải đánh cùng chất. Lá briscola lớn nhất thắng lượt; nếu không có briscola, lá lớn nhất cùng chất mở màn sẽ thắng."
+
+msgid "RULE_1V1_4"
+msgstr "Thứ tự mạnh từ cao xuống thấp: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Điểm số: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2. Các lá khác 0 điểm. Cả bộ bài có tổng cộng 120 điểm."
+
+msgid "RULE_1V1_6"
+msgstr "Người thắng lượt rút bài trước và đi đầu lượt tiếp theo. Lá briscola lật ngửa là lá được rút sau cùng."
+
+msgid "RULE_1V1_7"
+msgstr "Khi đánh hết bài, người đạt từ 61 điểm trở lên sẽ thắng. 60 điểm mỗi bên là hòa."
+
+msgid "RULE_2V2_1"
+msgstr "Bốn người chia làm hai đội hai người. Đồng đội ngồi đối diện bạn; đối thủ ngồi bên trái và phải. Lượt đánh xoay sang phải."
+
+msgid "RULE_2V2_2"
+msgstr "Mỗi người cầm 3 lá từ bộ bài 40 lá %s (%s, %s, %s, %s). Một lá được lật ngửa dưới chồng bài làm briscola (chất chủ)."
+
+msgid "RULE_2V2_3"
+msgstr "Không bắt buộc đánh cùng chất. Lá briscola lớn nhất thắng lượt; nếu không có briscola, lá lớn nhất cùng chất mở màn sẽ thắng."
+
+msgid "RULE_2V2_4"
+msgstr "Thứ tự mạnh: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Điểm: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2."
+
+msgid "RULE_2V2_5"
+msgstr "Người thắng lượt rút trước, rồi lần lượt những người khác, và mở màn lượt sau. Đồng đội gộp điểm: đội đạt từ 61/120 điểm trở lên sẽ thắng."
+
+msgid "RULE_2V2_6"
+msgstr "Trao đổi trên bàn: đến lượt bạn, nhấn T (hoặc Nói với đồng đội) để báo bài, nhờ đổ điểm (\"Caricami!\") hoặc đánh nhẹ (\"Liscio\"). Chỉ các tuyên bố đúng sự thật mới hiện ra."
+
+msgid "RULE_2V2_7"
+msgstr "Trao đổi công khai: mọi người đều nghe thấy, kể cả đối thủ, và máy cũng nói chuyện với đồng đội. Lá chủ đã báo sẽ hiện dưới tên người chơi cho tới khi đánh ra."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Ghi nhớ bài"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "ĐIỂM LÁ BÀI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Chạm mở bảng ghi nhớ"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "mạnh nhất trước"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Tổng 120  ·  61 để thắng"
+
+msgid "TRACKER_HEADER"
+msgstr "BẢNG GHI NHỚ BÀI"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Chạm để ẩn"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C để ẩn"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d đ  ·  còn %d %s chưa ra"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "chưa ra"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "trên tay"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "đã đánh"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Nói với đồng đội"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Đồng đội của bạn"
+
+msgid "PLAY_OPPONENT"
+msgstr "Đối thủ"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "TRẬN ĐẤU"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  ván %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Bài bạn ăn"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Bài %s ăn"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d đ"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d đ)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d đ · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "Còn %d lá"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Đang xào bài..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Đang chia bài..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Bạn đi trước — hãy chọn một lá"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Lượt bạn — đáp trả lá của %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Lượt bạn — hãy chọn một lá"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s đang suy nghĩ"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Đánh %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Bạn ăn lượt này"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Bạn ăn lượt này  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s ăn lượt này"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s ăn lượt này  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Hết chồng bài — ba lá cuối cùng!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "giữ %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Chạm lá bài để đánh   ·   Giữ mặt bàn để tua nhanh"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T nói chuyện"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "tắt tiếng"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "bật tiếng"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Nhấp lá bài hoặc nhấn 1–3%s   ·   giữ Space để tua nhanh   ·   M %s âm thanh   ·   N nhạc   ·   Q thoại %s   ·   C ghi nhớ"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Tạm dừng"
+
+msgid "PAUSE_RESUME"
+msgstr "Tiếp tục"
+
+msgid "PROMPT_YOU_61"
+msgstr "Bạn đã đạt 61 điểm — chiến thắng thuộc về bạn!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s đã đạt 61 điểm và chiến thắng"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Đội bạn đã đạt 61 điểm — chiến thắng thuộc về bạn!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s đạt 61 điểm và chiến thắng"
+
+msgid "PROMPT_QUESTION"
+msgstr "Kết thúc ván ngay bây giờ hay đánh nốt các lá còn lại để tính điểm cuối?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: kết thúc ngay   ·   P: đánh nốt"
+
+msgid "PROMPT_END_NOW"
+msgstr "Kết thúc ngay"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Đánh nốt"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "TRAO ĐỔI TRÊN BÀN"
+
+msgid "TALK_SUBHEADER"
+msgstr "ai cũng nghe thấy"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "lá chủ"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Tôi có lá %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Tôi có lá Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Tôi có lá chủ."
+
+msgid "TALK_SAY_NONE"
+msgstr "Tôi không có lá chủ."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Tôi đang giữ một lá điểm lớn (carico)."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Đổ điểm vào đây!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Đánh lá nhỏ thôi."
+
+msgid "TALK_MENU_ACE"
+msgstr "Tôi có %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "lá %s chất %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Tôi có Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "lá Ba chất %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Tôi có lá chủ"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "ít nhất một lá briscola"
+
+msgid "TALK_MENU_NONE"
+msgstr "Không có lá chủ"
+
+msgid "TALK_DESC_NONE"
+msgstr "không có lá briscola nào"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Tôi có lá điểm lớn"
+
+msgid "TALK_DESC_CARICO"
+msgstr "một lá %s hoặc Ba thường"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Đổ điểm đi!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "lượt này của ta: ném điểm vào"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Đánh nhẹ"
+
+msgid "TALK_DESC_LOW"
+msgstr "đừng phí điểm cho lượt này"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Bạn thắng!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Đội bạn thắng!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s thắng"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s thắng"
+
+msgid "RES_DRAW"
+msgstr "Hòa — mỗi bên 60 điểm"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Bạn thắng cả trận!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Đội bạn thắng cả trận!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s thắng cả trận"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s thắng cả trận"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Bạn & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Kết thúc sớm — còn %d lá chưa đánh"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  ván %d   ·   Trận:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Các lá ăn điểm của bạn"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Các lá ăn điểm của đội bạn"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Các lá ăn điểm của %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d đ  ·  ăn %d lá"
+
+msgid "RES_NO_COUNTING"
+msgstr "Không có lá ăn điểm"
+
+msgid "RES_NEXT_GAME"
+msgstr "Ván tiếp theo"
+
+msgid "RES_NEW_MATCH"
+msgstr "Trận mới"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Chơi lại"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Đánh khá tùy hứng"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Đánh bài chắc tay, hợp lý"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Đếm từng lá bài đã đánh"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Đọc vị từng nước đi của bạn"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Ăn đi, ăn đi... à nhầm, đánh bài đi cháu!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Lại đây ngồi chơi với Bà nhé."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ồ! Grazie, cháu yêu."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Mấy lá này Bà giữ cho nhé."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, cháu giỏi lắm!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "À, đánh y hệt tính Bà ngày xưa."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola đây, cưng ơi!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Xin lỗi cháu yêu... briscola nhé!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Bà vẫn còn gân lắm đấy!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Giờ đi ăn gì lót dạ đi cháu."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, vào ván thôi nào!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Chia bài đi, cháu trai!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto! Xong gọn!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Vào chồng bài của chú nhé!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia... tiếc quá!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Hừ, ăn may người mới thôi."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola này!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Ly espresso hôm nay cháu khao nhé!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Xì! Bài đẹp ăn may thôi."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Ta bắt đầu chứ?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Một trò chơi xác suất đầy tinh tế."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Đúng như tính toán."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Chính xác tuyệt đối."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hừm. Ngoài dự tính."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Nước đi thú vị đấy."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Quá cơ bản."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, tất nhiên rồi."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Xác suất luôn mỉm cười với người chuẩn bị kỹ."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Một ngoại lệ thống kê."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ta đã biết hết bài trên tay ngươi."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Bắt đầu chứ, bạn hiền?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso. Tuyệt hảo."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Thật dễ đoán."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Cứ tận hưởng khi còn có thể đi."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Một món quà hiếm hoi cho ngươi đấy."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, lẽ dĩ nhiên."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Ngươi quên mất lá briscola rồi sao?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Như đã tiên liệu."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Không thể nào!"

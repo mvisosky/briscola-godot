@@ -6,6 +6,7 @@ signal deck_changed(style_id: String)
 signal tracker_toggled(enabled: bool)
 signal quips_toggled(enabled: bool)
 signal card_tooltip_toggled(enabled: bool)
+signal language_changed(locale: String)
 
 const CFG_PATH := "user://options.cfg"
 const PRESETS: Array[Vector2i] = [
@@ -32,7 +33,10 @@ var card_tooltip_enabled: bool = false
 var deck_id: String = "classico"
 var players_mode: int = 2
 var match_best_of: int = 1
+var language_pref: String = "auto" # "auto" (OS locale) or a supported code from Locales.ALL
+var active_locale: String = Locales.DEFAULT_LOCALE
 var ignore_saved_window: bool = false
+var _override_locale: String = ""
 
 
 func is_embedded_in_editor() -> bool:
@@ -43,7 +47,12 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--verify-shots") or a.begins_with("--simulate-device=") or a == "--verify-window":
 			ignore_saved_window = true
+		elif a.begins_with("--verify-lang="):
+			var raw: String = a.substr("--verify-lang=".length())
+			if not raw.is_empty() and raw != "saved":
+				_override_locale = Locales.resolve_os_locale(raw)
 	load_settings()
+	apply_language(false)
 	apply_volumes()
 	get_tree().root.size_changed.connect(_on_root_size_changed)
 	if not ignore_saved_window and not LayoutMetrics.is_mobile and not is_embedded_in_editor():
@@ -79,12 +88,15 @@ func load_settings() -> void:
 		players_mode = 4 if pm == 4 else 2
 		var bo: int = int(cfg.get_value("gameplay", "best_of", 1))
 		match_best_of = bo if bo in MatchState.LENGTHS else 1
+		var saved_lang: String = String(cfg.get_value("general", "language", "auto"))
+		language_pref = "auto" if saved_lang == "auto" else Locales.resolve_os_locale(saved_lang)
 
 
 func save_settings() -> void:
-	if ignore_saved_window:
+	if ignore_saved_window or not _override_locale.is_empty():
 		return
 	var cfg := ConfigFile.new()
+	cfg.set_value("general", "language", language_pref)
 	cfg.set_value("audio", "music_volume", snappedf(music_volume, 0.01))
 	cfg.set_value("audio", "sfx_volume", snappedf(sfx_volume, 0.01))
 	cfg.set_value("audio", "muted", muted)
@@ -180,6 +192,47 @@ func cycle_match_length() -> void:
 	var idx: int = MatchState.LENGTHS.find(match_best_of)
 	match_best_of = MatchState.LENGTHS[(idx + 1) % MatchState.LENGTHS.size()]
 	save_settings()
+
+
+func apply_language(emit_signals: bool = true) -> void:
+	var next_loc: String
+	if not _override_locale.is_empty():
+		next_loc = _override_locale
+	elif language_pref == "auto":
+		next_loc = Locales.resolve_os_locale(OS.get_locale())
+	else:
+		next_loc = Locales.resolve_os_locale(language_pref)
+	active_locale = next_loc
+	TranslationServer.set_locale(active_locale)
+	# Refresh locale-prioritized CJK SystemFont fallback order.
+	DrawUtils.ui_font()
+	CrashReporter.set_key_string("app_locale", active_locale)
+	if emit_signals:
+		language_changed.emit(active_locale)
+		settings_changed.emit()
+
+
+func set_language(pref: String) -> void:
+	var next_pref: String = "auto" if pref == "auto" else Locales.resolve_os_locale(pref)
+	var prev_loc: String = active_locale
+	var prev_pref: String = language_pref
+	_override_locale = ""
+	language_pref = next_pref
+	apply_language(false)
+	save_settings()
+	if active_locale != prev_loc or language_pref != prev_pref:
+		language_changed.emit(active_locale)
+		settings_changed.emit()
+
+
+func step_language(dir: int) -> void:
+	var opts: Array[String] = ["auto"]
+	opts.append_array(Locales.codes())
+	var idx: int = opts.find(language_pref)
+	if idx < 0:
+		idx = 0
+	idx = (idx + dir + opts.size()) % opts.size()
+	set_language(opts[idx])
 
 
 func is_fullscreen() -> bool:

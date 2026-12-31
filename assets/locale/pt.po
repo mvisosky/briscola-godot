@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Fechar"
+
+msgid "UI_ON"
+msgstr "Sim"
+
+msgid "UI_OFF"
+msgstr "Não"
+
+msgid "UI_ON_LOWER"
+msgstr "ativas"
+
+msgid "UI_OFF_LOWER"
+msgstr "inativas"
+
+msgid "UI_MAIN_MENU"
+msgstr "Menu principal"
+
+msgid "UI_YOU"
+msgstr "Você"
+
+msgid "UI_US"
+msgstr "Nós"
+
+msgid "UI_THEM"
+msgstr "Eles"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Sua equipe"
+
+msgid "UI_OPPONENTS"
+msgstr "Rivais"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Dificuldade %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Fácil"
+
+msgid "DIFF_MEDIUM"
+msgstr "Média"
+
+msgid "DIFF_HARD"
+msgstr "Difícil"
+
+msgid "DIFF_INSANE"
+msgstr "Extrema"
+
+msgid "MATCH_SINGLE"
+msgstr "Partida única"
+
+msgid "MATCH_BEST_OF"
+msgstr "Melhor de %d"
+
+msgid "MODE_1V1"
+msgstr "1 contra 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 contra 2  ·  duplas"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 contra 2"
+
+msgid "STATS_LINE"
+msgstr "Vitórias %d  ·  Derrotas %d  ·  Empates %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "O clássico jogo de cartas italiano"
+
+msgid "MENU_VS_PAIR"
+msgstr "contra %s e %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Parceiro: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Como jogar"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Baralhos"
+
+msgid "MENU_OPTIONS"
+msgstr "Opções"
+
+msgid "MENU_QUIT"
+msgstr "Sair"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Toque numa dificuldade para começar"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Escolha a dificuldade   ·   Tab 1v1 / 2v2   ·   B duração   ·   D baralhos   ·   O opções   ·   F11 tela cheia   ·   M som   ·   N música"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Opções"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Volume da música"
+
+msgid "OPT_SFX_VOL"
+msgstr "Efeitos sonoros"
+
+msgid "OPT_LANGUAGE"
+msgstr "Idioma"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Escolher idioma"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (Sistema)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Som silenciado"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Som silenciado (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Música desligada"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Música desligada (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Tamanho da janela"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Tela cheia"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "A prévia integrada do editor bloqueia redimensionar/tela cheia — desmarque 'Embed Game on Next Play' ou execute à parte"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Contador de cartas"
+
+msgid "OPT_QUIPS"
+msgstr "Falas dos rivais"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Mostrar valor da carta"
+
+msgid "OPT_CARD_DECK"
+msgstr "Baralho"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Todos os baralhos"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Toque fora para fechar"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Cima / Baixo escolher   ·   Esquerda / Direita alterar   ·   Esc fecha"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Estilos de baralho"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Todos"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Todos os estilos de baralho"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Baralho original da casa"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Baralhos de naipes italianos"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Baralhos de naipes espanhóis"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Baralhos de naipes franceses"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Baralhos de naipes alemães"
+
+msgid "DECK_SELECTED"
+msgstr "Selecionado"
+
+msgid "DECK_USE"
+msgstr "Usar baralho"
+
+msgid "DECK_VIEW_40"
+msgstr "Ver 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ATIVO"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Ativo"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Voltar ao menu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Arraste a barra, use a roda ou Cima/Baixo para ver %d estilo"
+msgstr[1] "Arraste a barra, use a roda ou Cima/Baixo para ver todos os %d estilos"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  As 40 cartas  ·  Esquerda / Direita trocar baralho  ·  Clique no fundo ou Esc fecha"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Baralho da casa: pergaminho emoldurado, Ases com louros e figuras renascentistas inteiras"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Clássicos Denari napolitanos com águia, naipes gravados e figuras de corpo inteiro"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Figuras duplas tradicionais, Denari com águia coroada e naipes com faixas"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Figuras duplas venezianas, Ases com faixas e espadas curvas"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autênticas figuras duplas de Bérgamo, Ás Vincerai e bastões cruzados"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Figuras inteiras tradicionais de Bréscia, Taças heráldicas e Espadas curvas"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Figuras inteiras clássicas do Trentino, naipes numerados e Ases pintados"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Figuras duplas adriáticas com títulos, provérbios nos Ases e naipes numerados"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Figuras duplas bolonhesas, Espadas entrelaçadas e Ases ornamentados"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Figuras inteiras sardas tradicionais, cantos numerados e vinhetas clássicas"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Baralho do noroeste italiano de naipes franceses com figuras duplas e naipes clássicos"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Taças"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Moedas"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Espadas"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Bastões"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Espadas"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Paus"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Ouros"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Copas"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Sinos"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Folhas"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Bolotas"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Ás"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italiano"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "de naipes franceses"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "de naipes alemães"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Como jogar"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Como jogar  ·  2 contra 2"
+
+msgid "RULE_1V1_1"
+msgstr "A Briscola usa um baralho %s de 40 cartas em quatro naipes: %s (%s), %s (%s), %s (%s) e %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "A Briscola usa um baralho %s de 40 cartas em quatro naipes: %s, %s, %s e %s."
+
+msgid "RULE_1V1_2"
+msgstr "Cada jogador tem 3 cartas na mão. Uma carta fica virada sob o monte: o naipe dela é a briscola (trunfo) durante toda a partida."
+
+msgid "RULE_1V1_3"
+msgstr "Não é obrigatório seguir o naipe. A briscola mais alta vence a vaza; sem briscola, vence a carta mais alta do naipe jogado primeiro."
+
+msgid "RULE_1V1_4"
+msgstr "Força das cartas, da maior para a menor: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Pontos: %s 11, 3 = 10, %s 4, %s 3, %s 2. As demais cartas não valem pontos. O baralho soma 120 pontos no total."
+
+msgid "RULE_1V1_6"
+msgstr "Quem vence a vaza compra primeiro e abre a próxima. A briscola virada é a última carta comprada."
+
+msgid "RULE_1V1_7"
+msgstr "Quando todas as cartas terminam, vence quem fizer 61 pontos ou mais. 60 a 60 é empate."
+
+msgid "RULE_2V2_1"
+msgstr "Quatro jogadores em duas duplas. Seu parceiro senta à sua frente e os rivais à esquerda e à direita. A vez gira para a direita."
+
+msgid "RULE_2V2_2"
+msgstr "Cada jogador segura 3 cartas do baralho %s de 40 cartas (%s, %s, %s, %s). Uma carta virada sob o monte define a briscola (trunfo)."
+
+msgid "RULE_2V2_3"
+msgstr "Não é obrigatório seguir o naipe. A briscola mais alta vence a vaza; sem briscola, vence a carta mais alta do naipe inicial."
+
+msgid "RULE_2V2_4"
+msgstr "Força: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Pontos: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Quem ganha a vaza compra primeiro, depois os demais em ordem, e inicia a seguinte. As duplas somam seus pontos: 61 de 120 vencem."
+
+msgid "RULE_2V2_6"
+msgstr "Fala na mesa: na sua vez, aperte T (ou Falar ao parceiro) para indicar sua mão, pedir pontos (\"Caricami!\") ou carta baixa (\"Liscio\"). Só declarações verdadeiras aparecem."
+
+msgid "RULE_2V2_7"
+msgstr "Todos ouvem as falas, inclusive os rivais, e a IA também conversa com o parceiro. Os trunfos anunciados ficam visíveis sob o nome até serem jogados."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Contador"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "PONTOS DAS CARTAS"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Toque para contador"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "mais forte primeiro"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 no total  ·  61 para vencer"
+
+msgid "TRACKER_HEADER"
+msgstr "CONTADOR DE CARTAS"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Toque para ocultar"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C oculta"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pts  ·  %d %s em jogo"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "em jogo"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "na mão"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "jogadas"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Falar ao parceiro"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Seu parceiro"
+
+msgid "PLAY_OPPONENT"
+msgstr "Rival"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "SÉRIE"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  jogo %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Suas vazas"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Vazas de %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pts"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pts)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pts · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d carta"
+msgstr[1] "%d cartas"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Embaralhando..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Distribuindo..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Sua saída — escolha uma carta"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Sua vez — responda a %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Sua vez — escolha uma carta"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s está pensando"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Jogar %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Você leva a vaza"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Você leva a vaza  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s leva a vaza"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s leva a vaza  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Monte vazio — últimas três cartas!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "tem %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Toque numa carta para jogar   ·   Segure a mesa para acelerar"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T falar"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "silencia"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "ativa"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Clique ou aperte 1–3%s   ·   segure Espaço para acelerar   ·   M %s som   ·   N música   ·   Q falas %s   ·   C contador"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pausado"
+
+msgid "PAUSE_RESUME"
+msgstr "Continuar"
+
+msgid "PROMPT_YOU_61"
+msgstr "Você chegou a 61 — a partida é sua!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s chegou a 61 e venceu"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Sua equipe chegou a 61 — vitória!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s e %s chegaram a 61 e venceram"
+
+msgid "PROMPT_QUESTION"
+msgstr "Encerrar agora ou jogar as cartas restantes pelo placar final?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: encerrar   ·   P: jogar até o fim"
+
+msgid "PROMPT_END_NOW"
+msgstr "Encerrar agora"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Jogar até o fim"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "FALA NA MESA"
+
+msgid "TALK_SUBHEADER"
+msgstr "todos ouvem"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "trunfos"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Tenho o %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Tenho o Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Tenho briscolas."
+
+msgid "TALK_SAY_NONE"
+msgstr "Sem briscolas."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Estou com um carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Carrega pontos!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Jogue baixo."
+
+msgid "TALK_MENU_ACE"
+msgstr "Tenho o %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "o %s de %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Tenho o Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "o Três de %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Tenho briscolas"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "pelo menos um trunfo"
+
+msgid "TALK_MENU_NONE"
+msgstr "Sem briscolas"
+
+msgid "TALK_DESC_NONE"
+msgstr "nenhum trunfo na mão"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Estou com um carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "um %s ou Tre fora de trunfo"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Carrega!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "a vaza é nossa: coloque pontos"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Jogue baixo"
+
+msgid "TALK_DESC_LOW"
+msgstr "não gaste pontos nesta vaza"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Você venceu!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Sua equipe venceu!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s venceu"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s venceram"
+
+msgid "RES_DRAW"
+msgstr "Empate — 60 a 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Você venceu a série!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Sua equipe venceu a série!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s venceu a série"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s venceram a série"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Você e %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Encerrada antes — %d carta sem jogar"
+msgstr[1] "Encerrada antes — %d cartas sem jogar"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  jogo %d   ·   Série:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Suas cartas de ponto"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Cartas de ponto da equipe"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Cartas de ponto de %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pts  ·  %d carta ganha"
+msgstr[1] "%d pts  ·  %d cartas ganhas"
+
+msgid "RES_NO_COUNTING"
+msgstr "Nenhuma carta de ponto"
+
+msgid "RES_NEXT_GAME"
+msgstr "Próximo jogo"
+
+msgid "RES_NEW_MATCH"
+msgstr "Nova série"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Jogar de novo"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Joga quase ao acaso"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Faz jogadas sólidas e sensatas"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Conta cada carta jogada"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Lê cada jogada sua"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... quer dizer, jogue!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Venha, sente-se com a Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Estas ficam com a Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, você puxou a mim."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Desculpe, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "A Nonna ainda dá conta!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Agora vá comer algo."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, vamos jogar!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dá as cartas, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Vai pro meu monte!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Bah, sorte de principiante."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Há! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "O expresso fica por sua conta!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Que cartas sortudas."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Podemos começar?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Um fino jogo de probabilidades."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Conforme calculado."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Exatamente."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Inesperado."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Escolha interessante."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementar."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "A probabilidade favorece quem se prepara."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Uma anomalia estatística."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Já conheço a sua mão."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Vamos começar, meu amigo?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Tão previsível."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Aproveite enquanto dura."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Um raro agrado para você."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Esqueceu da briscola?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Como previsto."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Impossível!"

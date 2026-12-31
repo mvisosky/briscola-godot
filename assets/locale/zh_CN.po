@@ -1,0 +1,801 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "关闭"
+
+msgid "UI_ON"
+msgstr "开"
+
+msgid "UI_OFF"
+msgstr "关"
+
+msgid "UI_ON_LOWER"
+msgstr "开"
+
+msgid "UI_OFF_LOWER"
+msgstr "关"
+
+msgid "UI_MAIN_MENU"
+msgstr "主菜单"
+
+msgid "UI_YOU"
+msgstr "你"
+
+msgid "UI_US"
+msgstr "我方"
+
+msgid "UI_THEM"
+msgstr "对方"
+
+msgid "UI_YOUR_TEAM"
+msgstr "你的队伍"
+
+msgid "UI_OPPONENTS"
+msgstr "对手"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "%s难度"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "简单"
+
+msgid "DIFF_MEDIUM"
+msgstr "中等"
+
+msgid "DIFF_HARD"
+msgstr "困难"
+
+msgid "DIFF_INSANE"
+msgstr "疯狂"
+
+msgid "MATCH_SINGLE"
+msgstr "单局"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d局制"
+
+msgid "MODE_1V1"
+msgstr "1 对 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 对 2  ·  双人搭档"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 对 2"
+
+msgid "STATS_LINE"
+msgstr "胜 %d  ·  负 %d  ·  平 %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "经典意大利纸牌游戏"
+
+msgid "MENU_VS_PAIR"
+msgstr "对战 %s 与 %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "搭档：%s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "玩法说明"
+
+msgid "MENU_CARD_DECKS"
+msgstr "纸牌风格"
+
+msgid "MENU_OPTIONS"
+msgstr "选项"
+
+msgid "MENU_QUIT"
+msgstr "退出"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "轻触难度即可开始"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "选择难度开始   ·   Tab 切换 1v1 / 2v2   ·   B 局数   ·   D 牌组   ·   O 选项   ·   F11 全屏   ·   M 音效   ·   N 音乐"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "选项"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "音乐音量"
+
+msgid "OPT_SFX_VOL"
+msgstr "音效音量"
+
+msgid "OPT_LANGUAGE"
+msgstr "语言"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "选择语言"
+
+msgid "OPT_LANG_AUTO"
+msgstr "自动（跟随系统）"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "自动（%s）"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "声音已静音"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "声音已静音 (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "音乐已关闭"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "音乐已关闭 (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "窗口大小"
+
+msgid "OPT_FULLSCREEN"
+msgstr "全屏显示"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "编辑器内嵌预览会锁定窗口缩放与全屏——请取消勾选“Embed Game on Next Play”或独立运行"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "记牌器"
+
+msgid "OPT_QUIPS"
+msgstr "对手台词"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "显示牌面点数提示"
+
+msgid "OPT_CARD_DECK"
+msgstr "纸牌牌组"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "所有牌组风格"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "轻触外部关闭"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "上 / 下 选择   ·   左 / 右 调整   ·   Esc 关闭"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "纸牌风格"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "全部"
+
+msgid "DECKS_TIP_ALL"
+msgstr "所有牌组风格"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "原创招牌牌组"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "意大利花色牌组"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "西班牙花色牌组"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "法国花色牌组"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "德国花色牌组"
+
+msgid "DECK_SELECTED"
+msgstr "已选择"
+
+msgid "DECK_USE"
+msgstr "使用牌组"
+
+msgid "DECK_VIEW_40"
+msgstr "查看40张"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "使用中"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "使用中"
+
+msgid "DECKS_BACK_MENU"
+msgstr "返回主菜单"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "拖动滚动条、滑动滚轮或按上/下键浏览全部 %d 套风格"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  全部 40 张牌  ·  左 / 右 切换牌组  ·  点击背景或按 Esc 关闭"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "原创招牌牌组：羊皮纸画框、月桂花环 A 与文艺复兴全身人头牌"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "经典那不勒斯雄鹰金币牌、木刻点数与全身人头牌"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "传统双头人头牌、皇冠雄鹰金币与饰带点数"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "威尼斯双头人头牌、飘带 A 与弯剑花色"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "地道贝加莫双头人头牌、Vincerai A 与交叉权杖"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "传统布雷西亚全身人像、纹章圣杯与弯剑"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "经典特伦蒂诺全身人头牌、带编号点数与彩绘 A"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "亚得里亚海双头署名牌、格言 A 与带编号点数"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "博洛尼亚双头人头牌、交织宝剑与华丽 A"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "传统撒丁岛全身人头牌、角标数字与古典插画"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "意大利西北部法式花色牌组，配双头人头牌与标准花色"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "圣杯"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "金币"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "宝剑"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "权杖"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "黑桃"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "梅花"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "方块"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "红桃"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "铃铛"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "树叶"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "橡果"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "A"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "意大利式"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "法式花色"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "德式花色"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "玩法说明"
+
+msgid "RULES_TITLE_2V2"
+msgstr "玩法说明  ·  2 对 2"
+
+msgid "RULE_1V1_1"
+msgstr "布里斯科拉（Briscola）使用一副 40 张的%s牌组，包含四种花色：%s（%s）、%s（%s）、%s（%s）和 %s（%s）。"
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "布里斯科拉（Briscola）使用一副 40 张的%s牌组，包含四种花色：%s、%s、%s和%s。"
+
+msgid "RULE_1V1_2"
+msgstr "每位玩家手握 3 张牌。牌堆底部翻开一张明牌，其花色即为整局的主花色（Briscola，王牌）。"
+
+msgid "RULE_1V1_3"
+msgstr "无需跟花色。打出的最大王牌赢下本墩；若无人出王牌，则与首引牌同花色的最大牌获胜。"
+
+msgid "RULE_1V1_4"
+msgstr "牌力从大到小依次为：%s、3、%s、%s、%s、7、6、5、4、2。"
+
+msgid "RULE_1V1_5"
+msgstr "分值：%s 为 11 分，3 为 10 分，%s 为 4 分，%s 为 3 分，%s 为 2 分。其余牌不计分。整副牌总计 120 分。"
+
+msgid "RULE_1V1_6"
+msgstr "赢下本墩的玩家先摸牌，并领出下一墩。牌堆下翻开的王牌是最后被摸走的一张牌。"
+
+msgid "RULE_1V1_7"
+msgstr "所有牌打完后，获得 61 分及以上者获胜；双方各得 60 分则为平局。"
+
+msgid "RULE_2V2_1"
+msgstr "四名玩家分为两队。你的搭档坐在对面，两名对手分坐左右。出牌顺序向右轮转。"
+
+msgid "RULE_2V2_2"
+msgstr "每位玩家从 40 张的%s牌组（%s、%s、%s、%s）中手握 3 张牌。牌堆下翻开一张明牌作为本局王牌（Briscola）。"
+
+msgid "RULE_2V2_3"
+msgstr "无需跟花色。打出的最大王牌赢下本墩；若无人出王牌，则与首引牌同花色的最大牌获胜。"
+
+msgid "RULE_2V2_4"
+msgstr "牌力从大到小：%s、3、%s、%s、%s、7、6、5、4、2。分值：%s 11、3 = 10、%s 4、%s 3、%s 2。"
+
+msgid "RULE_2V2_5"
+msgstr "赢墩者先摸牌，其余玩家依次摸牌，由赢墩者领出下一墩。搭档合算总分：在 120 分中拿到 61 分及以上的队伍获胜。"
+
+msgid "RULE_2V2_6"
+msgstr "牌桌对话：轮到你时按 T（或点击“与搭档沟通”）告知搭档你的手牌，或示意垫高分牌（\"Caricami!\"）或垫小牌（\"Liscio\"）。系统仅提供符合手牌实情的选项。"
+
+msgid "RULE_2V2_7"
+msgstr "对话是公开的：包括对手在内的所有人都能听到，电脑玩家也会与搭档交流。已亮明的王牌会显示在玩家姓名下方，直到打出为止。"
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "记牌器"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "牌面分值"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "轻触打开记牌器"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "按牌力降序"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "总分 120  ·  61 分获胜"
+
+msgid "TRACKER_HEADER"
+msgstr "记牌器"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "轻触隐藏"
+
+msgid "TRACKER_C_HIDES"
+msgstr "按 C 隐藏"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d 分  ·  还剩 %d 张%s未出"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "未出"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "在手中"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "已出"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "菜单"
+
+msgid "PLAY_TALK_BTN"
+msgstr "与搭档沟通"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "你的搭档"
+
+msgid "PLAY_OPPONENT"
+msgstr "对手"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "王牌"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "王牌"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "赛局"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  第 %d 局"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "你的赢墩"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%s的赢墩"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d 分"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "（%d 分）"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d 分 · 王牌"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "剩 %d 张"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "正在洗牌..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "正在发牌..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "你先出牌 — 请选一张牌"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "轮到你 — 回应%s的出牌"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "轮到你 — 请选一张牌"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s正在思考"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "打出 %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "王牌：%s（%s）"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "王牌：%s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "你收下本墩"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "你收下本墩  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s收下本墩"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s收下本墩  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "牌堆已空 — 最后三张牌！"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "持有 %s（%s）"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "轻触出牌   ·   长按牌桌加速"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T 对话"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "静音"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "取消静音"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "点击出牌或按 1–3%s   ·   按住空格加速   ·   M %s音效   ·   N 音乐   ·   Q 台词%s   ·   C 记牌器"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "已暂停"
+
+msgid "PAUSE_RESUME"
+msgstr "继续游戏"
+
+msgid "PROMPT_YOU_61"
+msgstr "你已满 61 分 — 胜局已定！"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s已满 61 分获胜"
+
+msgid "PROMPT_TEAM_61"
+msgstr "你们已满 61 分 — 胜局已定！"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s与%s已满 61 分获胜"
+
+msgid "PROMPT_QUESTION"
+msgstr "现在结束本局，还是打完剩余手牌计算最终得分？"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter：立即结束   ·   P：打完本局"
+
+msgid "PROMPT_END_NOW"
+msgstr "立即结束"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "打完本局"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "牌桌对话"
+
+msgid "TALK_SUBHEADER"
+msgstr "全场均可听到"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "王牌"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s（王牌）"
+
+msgid "TALK_SAY_ACE"
+msgstr "我有 %s di %s！"
+
+msgid "TALK_SAY_THREE"
+msgstr "我有 Tre di %s！"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "我手上有王牌。"
+
+msgid "TALK_SAY_NONE"
+msgstr "我手上没王牌。"
+
+msgid "TALK_SAY_CARICO"
+msgstr "我手里有高分牌（Carico）。"
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami！给我垫高分！"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio！出小牌。"
+
+msgid "TALK_MENU_ACE"
+msgstr "我有 %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s（%s）"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "我有 Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "3（%s）"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "我手上有王牌"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "至少有一张王牌"
+
+msgid "TALK_MENU_NONE"
+msgstr "我手上没王牌"
+
+msgid "TALK_DESC_NONE"
+msgstr "一张王牌也没有"
+
+msgid "TALK_MENU_CARICO"
+msgstr "我手里有高分牌"
+
+msgid "TALK_DESC_CARICO"
+msgstr "一张非王牌的 %s 或 3"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami！垫高分！"
+
+msgid "TALK_DESC_LOAD"
+msgstr "这墩稳拿：尽管上分牌"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio！出小牌"
+
+msgid "TALK_DESC_LOW"
+msgstr "别在这墩浪费分牌"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "你赢了！"
+
+msgid "RES_TEAM_WINS"
+msgstr "你们队赢了！"
+
+msgid "RES_OPP_WINS"
+msgstr "%s获胜"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s获胜"
+
+msgid "RES_DRAW"
+msgstr "平局 — 各得 60 分"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "你赢得整场比赛！"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "你们队赢得整场比赛！"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s赢得整场比赛"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s赢得整场比赛"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "你与%s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "提前结束 — 尚余 %d 张未出"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  第 %d 局   ·   赛局：%s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "你的得分牌"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "你方的得分牌"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%s的得分牌"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d 分  ·  收下 %d 张"
+
+msgid "RES_NO_COUNTING"
+msgstr "无得分牌"
+
+msgid "RES_NEXT_GAME"
+msgstr "下一局"
+
+msgid "RES_NEW_MATCH"
+msgstr "新赛局"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "再来一局"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "出牌基本全凭心情"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "牌风稳健，章法有度"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "牢记每一张出过的牌"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "看穿你的每一步算计"
+
+msgid "QUIP_EASY_START_1"
+msgstr "快吃，快吃……哎呀，是快出牌！"
+
+msgid "QUIP_EASY_START_2"
+msgstr "来，坐奶奶身边玩两把。"
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "哎哟！谢谢你呀，宝贝。"
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "这些奶奶就收下啦。"
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "真棒呀，乖孩子！"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "哈哈，这牌风真随我。"
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "王牌来咯，亲爱的！"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "不好意思呀，宝贝……王牌！"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "奶奶宝刀未老呢！"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo！打得太好了，快去吃点东西吧。"
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora，咱们开局吧！"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "发牌吧，大侄子！"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "漂亮，成了！"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "通通归我啦！"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "哎呀，真是的……"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "切，新手运罢了。"
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "王牌！"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "哈！吃我一张王牌！"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "这杯浓缩咖啡你请客！"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "哼！净是运气牌。"
+
+msgid "QUIP_HARD_START_1"
+msgstr "我们可以开始了吗？"
+
+msgid "QUIP_HARD_START_2"
+msgstr "一场精妙的概率博弈。"
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "正如所料。"
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "分毫不差。"
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "嗯，出乎意料。"
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "有趣的选择。"
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "王牌。基础操作。"
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "当然是王牌。"
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "概率总是眷顾有准备的人。"
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "不过是一次统计学异常。"
+
+msgid "QUIP_INSANE_START_1"
+msgstr "你的底牌我早已了然于胸。"
+
+msgid "QUIP_INSANE_START_2"
+msgstr "开始吧，我的朋友？"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso，妙不可言。"
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "真是毫无悬念。"
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "……趁现在好好得意吧。"
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "就当给你一点难得的甜头。"
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "王牌，自然而然。"
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "你把王牌忘得一干二净了？"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "一切尽在预料之中。"
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "不可能！"

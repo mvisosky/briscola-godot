@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Închide"
+
+msgid "UI_ON"
+msgstr "Activat"
+
+msgid "UI_OFF"
+msgstr "Oprit"
+
+msgid "UI_ON_LOWER"
+msgstr "activate"
+
+msgid "UI_OFF_LOWER"
+msgstr "oprite"
+
+msgid "UI_MAIN_MENU"
+msgstr "Meniu principal"
+
+msgid "UI_YOU"
+msgstr "Tu"
+
+msgid "UI_US"
+msgstr "Noi"
+
+msgid "UI_THEM"
+msgstr "Ei"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Echipa ta"
+
+msgid "UI_OPPONENTS"
+msgstr "Adversari"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Dificultate: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Ușor"
+
+msgid "DIFF_MEDIUM"
+msgstr "Mediu"
+
+msgid "DIFF_HARD"
+msgstr "Greu"
+
+msgid "DIFF_INSANE"
+msgstr "Nebun"
+
+msgid "MATCH_SINGLE"
+msgstr "O singură partidă"
+
+msgid "MATCH_BEST_OF"
+msgstr "Cel mai bun din %d"
+
+msgid "MODE_1V1"
+msgstr "1 vs 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 vs 2  ·  perechi"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 vs 2"
+
+msgid "STATS_LINE"
+msgstr "Victorii %d  ·  Înfrângeri %d  ·  Egaluri %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Clasicul joc italian de cărți"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s și %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partener: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Cum se joacă"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Pachete"
+
+msgid "MENU_OPTIONS"
+msgstr "Opțiuni"
+
+msgid "MENU_QUIT"
+msgstr "Ieșire"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Atinge o dificultate pentru a începe"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Alege o dificultate   ·   Tab 1v1 / 2v2   ·   B lungime meci   ·   D pachete   ·   O opțiuni   ·   F11 ecran complet   ·   M sunet   ·   N muzică"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Opțiuni"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Volum muzică"
+
+msgid "OPT_SFX_VOL"
+msgstr "Efecte sonore"
+
+msgid "OPT_LANGUAGE"
+msgstr "Limbă"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Selectează limba"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automat (Sistem)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Sunetul este oprit"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Sunetul este oprit (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Muzica este oprită"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Muzica este oprită (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Dimensiune fereastră"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Ecran complet"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Previzualizarea integrată în editor blochează redimensionarea și ecranul complet"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Evidență cărți"
+
+msgid "OPT_QUIPS"
+msgstr "Replici adversari"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Arată numele și punctele cărții"
+
+msgid "OPT_CARD_DECK"
+msgstr "Pachet de cărți"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Toate pachetele"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Atinge în exterior pentru a închide"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Sus / Jos alege   ·   Stânga / Dreapta schimbă   ·   Esc închide"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Stiluri de pachete"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Toate"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Toate stilurile de pachete"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Pachetul original al jocului"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Pachete cu culori italiene"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Pachete cu culori spaniole"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Pachete cu culori franceze"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Pachete cu culori germane"
+
+msgid "DECK_SELECTED"
+msgstr "Selectat"
+
+msgid "DECK_USE"
+msgstr "Folosește"
+
+msgid "DECK_VIEW_40"
+msgstr "Vezi 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ACTIV"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Activ"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Înapoi la meniu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Trage bara, folosește rotița sau Sus/Jos pentru a vedea %d stil"
+msgstr[1] "Trage bara, folosește rotița sau Sus/Jos pentru a vedea toate cele %d stiluri"
+msgstr[2] "Trage bara, folosește rotița sau Sus/Jos pentru a vedea toate cele %d de stiluri"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Toate cele 40 de cărți  ·  Stânga / Dreapta schimbă pachetul  ·  Clic pe fundal sau Esc închide"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Pachetul casei: pergament înrămat, Ași cu lauri și figuri renascentiste întregi"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Clasici Denari napolitani cu vultur, simboluri gravate și figuri întregi"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Figuri duble tradiționale, Denari cu vultur încoronat și simboluri cu benzi"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Figuri duble venețiene, Ași cu panglici și spade curbate"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Figuri duble autentice din Bergamo, Asul Vincerai și bâte încrucișate"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Figuri întregi tradiționale din Brescia, Cupe heraldice și Spade curbate"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Figuri întregi clasice din Trentino, simboluri numerotate și Ași pictați"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Figuri duble adriatice cu titluri, proverbe pe Ași și simboluri numerotate"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Figuri duble din Bologna, Spade împletite și Ași ornamentați"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Figuri întregi tradiționale din Sardinia, colțuri numerotate și viniete clasice"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Pachet din nord-vestul Italiei cu culori franceze, figuri duble și simboluri clasice"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Cupe"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Monede"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Spade"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Bâte"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Pică"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Treflă"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Caro"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Cupă"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Clopoței"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Frunze"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Ghinde"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "As"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italian"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "cu culori franceze"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "cu culori germane"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Cum se joacă"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Cum se joacă  ·  2 vs 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola se joacă cu un pachet %s de 40 de cărți în patru culori: %s (%s), %s (%s), %s (%s) și %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola se joacă cu un pachet %s de 40 de cărți în patru culori: %s, %s, %s și %s."
+
+msgid "RULE_1V1_2"
+msgstr "Fiecare jucător primește 3 cărți. O carte este întoarsă cu fața în sus sub pachet: culoarea ei este briscola (atuul) întregii partide."
+
+msgid "RULE_1V1_3"
+msgstr "Nu ești obligat să dai la culoare. Cea mai mare briscola ia mâna; dacă nu s-a jucat briscola, câștigă cea mai mare carte din culoarea jucată prima."
+
+msgid "RULE_1V1_4"
+msgstr "Puterea cărților, de la cea mai mare: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Puncte: %s 11, 3 = 10, %s 4, %s 3, %s 2. Restul cărților nu valorează nimic. Pachetul are 120 de puncte în total."
+
+msgid "RULE_1V1_6"
+msgstr "Cine câștigă mâna trage primul și deschide mâna următoare. Briscola întoarsă cu fața în sus este ultima carte trasă."
+
+msgid "RULE_1V1_7"
+msgstr "Când se termină toate cărțile, câștigă cine are cel puțin 61 de puncte. La 60 egal, partida se încheie la egalitate."
+
+msgid "RULE_2V2_1"
+msgstr "Patru jucători în două echipe de câte doi. Partenerul stă în fața ta, iar adversarii la stânga și la dreapta. Rândul merge spre dreapta."
+
+msgid "RULE_2V2_2"
+msgstr "Fiecare jucător ține 3 cărți din pachetul %s de 40 de cărți (%s, %s, %s, %s). O carte este întoarsă sub pachet ca briscola (atu)."
+
+msgid "RULE_2V2_3"
+msgstr "Nu ești obligat să dai la culoare. Cea mai mare briscola ia mâna; fără briscola, câștigă cea mai mare carte din culoarea jucată prima."
+
+msgid "RULE_2V2_4"
+msgstr "Puterea cărților: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Puncte: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Cine câștigă mâna trage primul, apoi ceilalți pe rând, și deschide mâna următoare. Partenerii își adună punctele: câștigă echipa cu cel puțin 61 din 120."
+
+msgid "RULE_2V2_6"
+msgstr "Semnale la masă: la rândul tău, apasă T (sau Vorbește cu partenerul) ca să îi spui ce ai în mână, să ceri puncte („Caricami!”) sau o carte mică („Liscio”). Sunt permise doar declarații adevărate."
+
+msgid "RULE_2V2_7"
+msgstr "Se vorbește cu voce tare: toți aud, inclusiv adversarii, iar adversarii AI vorbesc și ei între ei. Atuurile anunțate rămân vizibile sub nume până sunt jucate."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Evidență"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "PUNCTE CĂRȚI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Atinge pentru evidență"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "de la cea mai mare"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 în total  ·  61 pentru victorie"
+
+msgid "TRACKER_HEADER"
+msgstr "EVIDENȚĂ CĂRȚI"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Atinge pentru a ascunde"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C ascunde"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pct  ·  %d %s încă în joc"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "în joc"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "în mână"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "jucate"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Meniu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Vorbește cu partenerul"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Partenerul tău"
+
+msgid "PLAY_OPPONENT"
+msgstr "Adversar"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MECI"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  jocul %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Mâinile tale"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Mâinile lui %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pct"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pct)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pct · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d carte"
+msgstr[1] "%d cărți"
+msgstr[2] "%d de cărți"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Se amestecă..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Se împart cărțile..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Tu deschizi — alege o carte"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Rândul tău — răspunde la %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Rândul tău — alege o carte"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s se gândește"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Joacă %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Tu iei mâna"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Tu iei mâna  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s ia mâna"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s ia mâna  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Pachetul s-a terminat — ultimele trei cărți!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "are %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Atinge o carte pentru a juca   ·   Ține apăsat pe masă pentru a accelera"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T vorbește"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "oprește"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "pornește"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Clic pe o carte sau apasă 1–3%s   ·   ține Spațiu pentru a accelera   ·   M %s sunetul   ·   N muzică   ·   Q replici %s   ·   C evidență"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pauză"
+
+msgid "PAUSE_RESUME"
+msgstr "Continuă"
+
+msgid "PROMPT_YOU_61"
+msgstr "Ai ajuns la 61 — partida este a ta!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s a ajuns la 61 și câștigă"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Echipa ta a ajuns la 61 — victoria e a voastră!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s și %s au ajuns la 61 și câștigă"
+
+msgid "PROMPT_QUESTION"
+msgstr "Închei partida acum sau joci și ultimele cărți pentru scorul final?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: încheie acum   ·   P: joacă până la capăt"
+
+msgid "PROMPT_END_NOW"
+msgstr "Încheie acum"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Joacă până la capăt"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "SEMNALE LA MASĂ"
+
+msgid "TALK_SUBHEADER"
+msgstr "toți aud"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "atuuri"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Am %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Am Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Am briscole."
+
+msgid "TALK_SAY_NONE"
+msgstr "N-am nicio briscola."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Am un carico în mână."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Încarcă cu puncte!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Joacă mic."
+
+msgid "TALK_MENU_ACE"
+msgstr "Am %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s de %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Am Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Treiarul de %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Am briscole"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "cel puțin un atu"
+
+msgid "TALK_MENU_NONE"
+msgstr "N-am briscole"
+
+msgid "TALK_DESC_NONE"
+msgstr "niciun atu în mână"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Am un carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "un %s sau un Tre fără atu"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Încarcă!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "mâna e a noastră: pune puncte"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Joacă mic"
+
+msgid "TALK_DESC_LOW"
+msgstr "nu irosi puncte pe această mână"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Ai câștigat!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Echipa ta a câștigat!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s câștigă"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s câștigă"
+
+msgid "RES_DRAW"
+msgstr "Egalitate — 60 la 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Ai câștigat meciul!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Echipa ta a câștigat meciul!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s câștigă meciul"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s câștigă meciul"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Tu și %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Încheiată devreme — %d carte nejucată"
+msgstr[1] "Încheiată devreme — %d cărți nejucate"
+msgstr[2] "Încheiată devreme — %d de cărți nejucate"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  jocul %d   ·   Meci:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Cărțile tale cu puncte"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Cărțile cu puncte ale echipei tale"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Cărțile cu puncte ale lui %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pct  ·  %d carte luată"
+msgstr[1] "%d pct  ·  %d cărți luate"
+msgstr[2] "%d pct  ·  %d de cărți luate"
+
+msgid "RES_NO_COUNTING"
+msgstr "Nicio carte cu puncte"
+
+msgid "RES_NEXT_GAME"
+msgstr "Următorul joc"
+
+msgid "RES_NEW_MATCH"
+msgstr "Meci nou"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Joacă din nou"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Joacă mai mult la întâmplare"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Joacă sigur și chibzuit"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Numără fiecare carte jucată"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Îți citește fiecare mișcare"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... adică, joacă!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Vino, stai lângă Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, dragule."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Pe astea le păstrează Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, comoara mea!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Eh, semeni cu mine."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Scuze, dragule... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna încă le are!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Acum mănâncă ceva."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, hai să jucăm!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Împarte cărțile, nepoate!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "La teanc cu ea!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, norocul începătorului."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Cafeaua o dai tu!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Cărți norocoase."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Începem?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Un rafinat joc de probabilități."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Exact cum am calculat."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Cu precizie."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Neașteptat."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Alegere interesantă."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementar."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, desigur."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Probabilitatea îi favorizează pe cei pregătiți."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "O anomalie statistică."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Îți cunosc deja cărțile."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Începem, prietene?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Cât de previzibil."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Bucură-te cât mai ține."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "O mică bucurie rară pentru tine."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Ai uitat care e briscola?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Așa cum am prevăzut."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Imposibil!"

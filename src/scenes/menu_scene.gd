@@ -24,6 +24,7 @@ func enter(main_node: Node, _params: Dictionary = {}) -> void:
 	SteamBridge.set_rich_presence("In Main Menu")
 	LayoutMetrics.layout_changed.connect(_rebuild)
 	AppSettings.deck_changed.connect(_on_deck_changed)
+	AppSettings.language_changed.connect(_on_language_changed)
 	_build()
 
 
@@ -32,11 +33,17 @@ func _on_deck_changed(_id: String) -> void:
 		a.queue_redraw()
 
 
+func _on_language_changed(_loc: String) -> void:
+	_rebuild()
+
+
 func _exit_tree() -> void:
 	if LayoutMetrics.layout_changed.is_connected(_rebuild):
 		LayoutMetrics.layout_changed.disconnect(_rebuild)
 	if AppSettings.deck_changed.is_connected(_on_deck_changed):
 		AppSettings.deck_changed.disconnect(_on_deck_changed)
+	if AppSettings.language_changed.is_connected(_on_language_changed):
+		AppSettings.language_changed.disconnect(_on_language_changed)
 
 
 ## Phone portrait: header and aces fan on top, four full-width difficulty rows,
@@ -161,6 +168,7 @@ func _build() -> void:
 		_aces.append(cs)
 
 	_ui_layer = Control.new()
+	_ui_layer.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_ui_layer.position = Vector2.ZERO
 	_ui_layer.size = Vector2(1280, 800)
 	_ui_layer.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -174,7 +182,6 @@ func _build() -> void:
 	var x0: float = (LayoutMetrics.left + 16.0) if portrait else 640.0 - (bw * 4.0 + gap * 3.0) * 0.5
 	var colors := [Color(0.16, 0.38, 0.20), Color(0.55, 0.38, 0.06), Color(0.45, 0.07, 0.10), Color(0.30, 0.08, 0.36)]
 	var lvls := ["easy", "medium", "hard", "insane"]
-	var labels := ["Easy", "Medium", "Hard", "Insane"]
 	var players: int = AppSettings.players_mode
 
 	for i in range(4):
@@ -185,17 +192,17 @@ func _build() -> void:
 		if players == 4:
 			var cast: Dictionary = PortraitNode.CAST4[lvl]
 			face = cast[2]
-			sub_txt = "vs %s & %s" % [PortraitNode.SHORT[cast[2]], PortraitNode.SHORT[cast[4]]]
-			note_txt = "Partner: %s" % PortraitNode.CHARS[cast[3]]["name"]
+			sub_txt = Locales.t("MENU_VS_PAIR") % [PortraitNode.SHORT[cast[2]], PortraitNode.SHORT[cast[4]]]
+			note_txt = Locales.t("MENU_PARTNER_FMT") % PortraitNode.CHARS[cast[3]]["name"]
 		else:
 			sub_txt = PortraitNode.CHARS[lvl]["name"]
-			note_txt = PortraitNode.CHARS[lvl]["blurb"]
+			note_txt = PortraitNode.blurb(lvl)
 
 		var pt := PortraitNode.new(face)
 		_portraits[lvl] = pt
 
 		var btn := StyledButton.new()
-		btn.label = labels[i]
+		btn.label = BriscolaAI.label(lvl)
 		btn.sub = sub_txt
 		btn.note = note_txt
 		if portrait:
@@ -226,7 +233,7 @@ func _build() -> void:
 		b.position = Vector2(bx, by)
 		b.size = Vector2(w, h)
 		b.font_size = _ML["mode_sz"]
-		b.fit_text = portrait
+		b.fit_text = true
 		b.base_color = col
 		b.clicked.connect(cb)
 		_ui_layer.add_child(b)
@@ -238,7 +245,7 @@ func _build() -> void:
 		b.position = Vector2(bx, by)
 		b.size = Vector2(w, h)
 		b.font_size = _ML["act_sz"]
-		b.fit_text = portrait
+		b.fit_text = true
 		b.base_color = col
 		b.clicked.connect(cb)
 		_ui_layer.add_child(b)
@@ -248,34 +255,34 @@ func _build() -> void:
 	if LayoutMetrics.is_mobile:
 		var mx: float = _ML["row_x0"]
 		var rg: float = _ML["row_gap"]
-		add_mode.call("1 vs 1", mx, _ML["mode_y"], _ML["mw1"], _ML["mode_h"], on_col if players == 2 else off_col, func():
+		add_mode.call(Locales.t("MODE_1V1"), mx, _ML["mode_y"], _ML["mw1"], _ML["mode_h"], on_col if players == 2 else off_col, func():
 			AppSettings.set_players_mode(2); _build()
 		)
-		add_mode.call("2 vs 2  ·  partners", mx + _ML["mw1"] + rg, _ML["mode_y"], _ML["mw2"], _ML["mode_h"], on_col if players == 4 else off_col, func():
+		add_mode.call(Locales.t("MODE_2V2_PARTNERS"), mx + _ML["mw1"] + rg, _ML["mode_y"], _ML["mw2"], _ML["mode_h"], on_col if players == 4 else off_col, func():
 			AppSettings.set_players_mode(4); _build()
 		)
 		add_mode.call(MatchState.label(best_of), mx + _ML["mw1"] + _ML["mw2"] + rg * 2.0, _ML["mode_y"], _ML["mw3"], _ML["mode_h"], Color(0.55, 0.38, 0.06) if best_of > 1 else off_col, func():
 			AppSettings.cycle_match_length(); _build()
 		)
 		var aw: float = _ML["aw"]
-		add_act.call("How to play", mx, _ML["act_y"], aw, _ML["act_h"], slate, open_how_to_play)
-		add_act.call("Card decks", mx + aw + rg, _ML["act_y"], aw, _ML["act_h"], slate, func(): _main.switch_scene("decks"))
-		add_act.call("Options", mx + (aw + rg) * 2.0, _ML["act_y"], aw, _ML["act_h"], slate, func(): _main.open_options())
-		add_act.call("Quit", mx + (aw + rg) * 3.0, _ML["act_y"], aw, _ML["act_h"], Color(0.25, 0.25, 0.25), func(): get_tree().quit())
+		add_act.call(Locales.t("MENU_HOW_TO_PLAY"), mx, _ML["act_y"], aw, _ML["act_h"], slate, open_how_to_play)
+		add_act.call(Locales.t("MENU_CARD_DECKS"), mx + aw + rg, _ML["act_y"], aw, _ML["act_h"], slate, func(): _main.switch_scene("decks"))
+		add_act.call(Locales.t("MENU_OPTIONS"), mx + (aw + rg) * 2.0, _ML["act_y"], aw, _ML["act_h"], slate, func(): _main.open_options())
+		add_act.call(Locales.t("MENU_QUIT"), mx + (aw + rg) * 3.0, _ML["act_y"], aw, _ML["act_h"], Color(0.25, 0.25, 0.25), func(): get_tree().quit())
 	else:
-		add_mode.call("1 vs 1", 317.0, _ML["mode_y"], 220.0, _ML["mode_h"], on_col if players == 2 else off_col, func():
+		add_mode.call(Locales.t("MODE_1V1"), 317.0, _ML["mode_y"], 220.0, _ML["mode_h"], on_col if players == 2 else off_col, func():
 			AppSettings.set_players_mode(2); _build()
 		)
-		add_mode.call("2 vs 2  ·  partners", 543.0, _ML["mode_y"], 220.0, _ML["mode_h"], on_col if players == 4 else off_col, func():
+		add_mode.call(Locales.t("MODE_2V2_PARTNERS"), 543.0, _ML["mode_y"], 220.0, _ML["mode_h"], on_col if players == 4 else off_col, func():
 			AppSettings.set_players_mode(4); _build()
 		)
 		add_mode.call(MatchState.label(best_of), 783.0, _ML["mode_y"], 180.0, _ML["mode_h"], Color(0.55, 0.38, 0.06) if best_of > 1 else off_col, func():
 			AppSettings.cycle_match_length(); _build()
 		)
-		add_act.call("How to play", 640.0 - 415.0, _ML["act_y"], 195.0, _ML["act_h"], slate, open_how_to_play)
-		add_act.call("Card decks", 640.0 - 205.0, _ML["act_y"], 195.0, _ML["act_h"], slate, func(): _main.switch_scene("decks"))
-		add_act.call("Options", 640.0 + 10.0, _ML["act_y"], 195.0, _ML["act_h"], slate, func(): _main.open_options())
-		add_act.call("Quit", 640.0 + 220.0, _ML["act_y"], 195.0, _ML["act_h"], Color(0.25, 0.25, 0.25), func(): get_tree().quit())
+		add_act.call(Locales.t("MENU_HOW_TO_PLAY"), 640.0 - 415.0, _ML["act_y"], 195.0, _ML["act_h"], slate, open_how_to_play)
+		add_act.call(Locales.t("MENU_CARD_DECKS"), 640.0 - 205.0, _ML["act_y"], 195.0, _ML["act_h"], slate, func(): _main.switch_scene("decks"))
+		add_act.call(Locales.t("MENU_OPTIONS"), 640.0 + 10.0, _ML["act_y"], 195.0, _ML["act_h"], slate, func(): _main.open_options())
+		add_act.call(Locales.t("MENU_QUIT"), 640.0 + 220.0, _ML["act_y"], 195.0, _ML["act_h"], Color(0.25, 0.25, 0.25), func(): get_tree().quit())
 
 	if _rules_overlay == null:
 		_rules_overlay = HowToPlayOverlay.new()
@@ -317,18 +324,20 @@ func _process(dt: float) -> void:
 
 
 func _draw_text_elements() -> void:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	DrawUtils.draw_text_centered(_ui_layer, font, _ML["title_sz"], "BRISCOLA", Rect2(40, _ML["title_y"], 1200, 110), GOLD, true)
-	DrawUtils.draw_text_centered(_ui_layer, font, _ML["sub_sz"], "Il classico gioco di carte italiano", Rect2(40, _ML["sub_y"], 1200, 36), CREAM, true)
+	var sub_w: float = LayoutMetrics.width - 32.0 if LayoutMetrics.is_portrait else 1200.0
+	var sub_x: float = LayoutMetrics.left + 16.0 if LayoutMetrics.is_portrait else 40.0
+	DrawUtils.draw_text_fit(_ui_layer, font, _ML["sub_sz"], Locales.t("MENU_SUBTITLE"), Rect2(sub_x, _ML["sub_y"], sub_w, 36), CREAM, true, 16)
 
 	if not LayoutMetrics.is_portrait:
 		for db in _diff_buttons:
 			var b: StyledButton = db["btn"]
 			var stat_str := StatsManager.line(StatsManager.key(db["level"], AppSettings.players_mode))
-			DrawUtils.draw_text_centered(_ui_layer, font, _ML["stats_sz"], stat_str, Rect2(b.position.x, b.position.y + b.size.y + _ML["stats_gap"], b.size.x, 24), DIM)
+			DrawUtils.draw_text_fit(_ui_layer, font, _ML["stats_sz"], stat_str, Rect2(b.position.x, b.position.y + b.size.y + _ML["stats_gap"], b.size.x, 24), DIM, false, 10)
 
-	var hint := "Tap a difficulty to begin" if LayoutMetrics.is_mobile else "Choose a difficulty to begin   ·   Tab 1 vs 1 / 2 vs 2   ·   B match length   ·   D card decks   ·   O options   ·   F11 fullscreen   ·   M sound   ·   N music"
-	DrawUtils.draw_text_centered(_ui_layer, font, _ML["hint_sz"], hint, Rect2(40, _ML["hint_y"], 1200, 26), Color(1, 1, 1, 0.45))
+	var hint := Locales.t("MENU_HINT_MOBILE") if LayoutMetrics.is_mobile else Locales.t("MENU_HINT_DESKTOP")
+	DrawUtils.draw_text_fit(_ui_layer, font, _ML["hint_sz"], hint, Rect2(sub_x, _ML["hint_y"], sub_w, 26), Color(1, 1, 1, 0.45), false, 11)
 
 
 func handle_key(key: Key) -> bool:

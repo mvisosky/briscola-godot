@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Κλείσιμο"
+
+msgid "UI_ON"
+msgstr "Ναι"
+
+msgid "UI_OFF"
+msgstr "Όχι"
+
+msgid "UI_ON_LOWER"
+msgstr "ενεργές"
+
+msgid "UI_OFF_LOWER"
+msgstr "ανενεργές"
+
+msgid "UI_MAIN_MENU"
+msgstr "Κύριο μενού"
+
+msgid "UI_YOU"
+msgstr "Εσύ"
+
+msgid "UI_US"
+msgstr "Εμείς"
+
+msgid "UI_THEM"
+msgstr "Εκείνοι"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Η ομάδα σου"
+
+msgid "UI_OPPONENTS"
+msgstr "Αντίπαλοι"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Δυσκολία: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Εύκολο"
+
+msgid "DIFF_MEDIUM"
+msgstr "Μεσαίο"
+
+msgid "DIFF_HARD"
+msgstr "Δύσκολο"
+
+msgid "DIFF_INSANE"
+msgstr "Ακραίο"
+
+msgid "MATCH_SINGLE"
+msgstr "Μονή παρτίδα"
+
+msgid "MATCH_BEST_OF"
+msgstr "Καλύτερος στις %d"
+
+msgid "MODE_1V1"
+msgstr "1 εναντίον 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 εναντίον 2  ·  ζευγάρια"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 εναντίον 2"
+
+msgid "STATS_LINE"
+msgstr "Νίκες %d  ·  Ήττες %d  ·  Ισοπαλίες %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Το κλασικό ιταλικό παιχνίδι τράπουλας"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Συμπαίκτης: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Κανόνες"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Τράπουλες"
+
+msgid "MENU_OPTIONS"
+msgstr "Επιλογές"
+
+msgid "MENU_QUIT"
+msgstr "Έξοδος"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Πάτησε μια δυσκολία για να ξεκινήσεις"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Διάλεξε δυσκολία   ·   Tab 1v1 / 2v2   ·   B διάρκεια   ·   D τράπουλες   ·   O επιλογές   ·   F11 πλήρης οθόνη   ·   M ήχος   ·   N μουσική"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Επιλογές"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Ένταση μουσικής"
+
+msgid "OPT_SFX_VOL"
+msgstr "Ηχητικά εφέ"
+
+msgid "OPT_LANGUAGE"
+msgstr "Γλώσσα"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Επιλογή γλώσσας"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Αυτόματη (Σύστημα)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Αυτόματη (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Ο ήχος είναι σε σίγαση"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Ο ήχος είναι σε σίγαση (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Η μουσική είναι κλειστή"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Η μουσική είναι κλειστή (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Μέγεθος παραθύρου"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Πλήρης οθόνη"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Η ενσωματωμένη προεπισκόπηση του editor κλειδώνει την αλλαγή μεγέθους και την πλήρη οθόνη"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Καταγραφέας φύλλων"
+
+msgid "OPT_QUIPS"
+msgstr "Ατάκες αντιπάλων"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Εμφάνιση αξίας φύλλου"
+
+msgid "OPT_CARD_DECK"
+msgstr "Τράπουλα"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Όλες οι τράπουλες"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Πάτησε έξω για κλείσιμο"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Πάνω / Κάτω επιλογή   ·   Αριστερά / Δεξιά αλλαγή   ·   Esc κλείσιμο"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Στιλ Τράπουλας"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Όλες"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Όλα τα στιλ τράπουλας"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Αυθεντική τράπουλα του παιχνιδιού"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Τράπουλες ιταλικού τύπου"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Τράπουλες ισπανικού τύπου"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Τράπουλες γαλλικού τύπου"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Τράπουλες γερμανικού τύπου"
+
+msgid "DECK_SELECTED"
+msgstr "Επιλεγμένη"
+
+msgid "DECK_USE"
+msgstr "Χρήση"
+
+msgid "DECK_VIEW_40"
+msgstr "Δες τα 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ΕΝΕΡΓΗ"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Ενεργή"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Επιστροφή στο μενού"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Σύρε τη μπάρα, κύλισε τη ροδέλα ή Πάνω/Κάτω για %d στιλ"
+msgstr[1] "Σύρε τη μπάρα, κύλισε τη ροδέλα ή Πάνω/Κάτω για όλα τα %d στιλ"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Όλα τα 40 φύλλα  ·  Αριστερά / Δεξιά αλλαγή τράπουλας  ·  Κλικ στο φόντο ή Esc κλείσιμο"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Τράπουλα του σπιτιού: πλαισιωμένη περγαμηνή, Άσοι με δάφνες και ολόσωμες αναγεννησιακές φιγούρες"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Κλασικά ναπολιτάνικα Ντενάρι με αετό, ξυλογραφικά σύμβολα και ολόσωμες φιγούρες"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Παραδοσιακές διπλές φιγούρες, Ντενάρι με εστεμμένο αετό και δεμένα σύμβολα"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Βενετσιάνικες διπλές φιγούρες, Άσοι με κορδέλες και κυρτά σπαθιά"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Αυθεντικές διπλές φιγούρες του Μπέργκαμο, Άσος Vincerai και σταυρωτά μπαστούνια"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Παραδοσιακές ολόσωμες φιγούρες της Μπρέσια, εραλδικές Κούπες και κυρτά Σπαθιά"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Κλασικές ολόσωμες φιγούρες του Τρεντίνο, αριθμημένα φύλλα και ζωγραφιστοί Άσοι"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Αδριατικές διπλές φιγούρες με τίτλους, παροιμίες στους Άσους και αριθμημένα φύλλα"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Διπλές φιγούρες της Μπολόνια, πλεγμένα Σπαθιά και περίτεχνοι Άσοι"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Παραδοσιακές ολόσωμες φιγούρες της Σαρδηνίας, αριθμημένες γωνίες και κλασικές βινιέτες"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Βορειοδυτική ιταλική τράπουλα γαλλικού τύπου με διπλές φιγούρες και κλασικά σύμβολα"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Κούπες"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Νομίσματα"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Σπαθιά"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Μπαστούνια"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Μπαστούνια"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Σπαθιά"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Καρό"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Κούπες"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Καμπάνες"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Φύλλα"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Βελανίδια"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Άσος"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "ιταλική"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "γαλλικού τύπου"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "γερμανικού τύπου"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Πώς παίζεται"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Πώς παίζεται  ·  2 εναντίον 2"
+
+msgid "RULE_1V1_1"
+msgstr "Η Μπρίσκολα παίζεται με %s τράπουλα 40 φύλλων σε τέσσερις φυλές: %s (%s), %s (%s), %s (%s) και %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Η Μπρίσκολα παίζεται με %s τράπουλα 40 φύλλων σε τέσσερις φυλές: %s, %s, %s και %s."
+
+msgid "RULE_1V1_2"
+msgstr "Κάθε παίκτης κρατά 3 φύλλα. Ένα φύλλο ανοίγει κάτω από τη στοίβα· η φυλή του είναι το ατού (briscola) για όλη την παρτίδα."
+
+msgid "RULE_1V1_3"
+msgstr "Δεν υποχρεούσαι να ακολουθήσεις τη φυλή. Το μεγαλύτερο ατού κερδίζει τη μπάζα· αν δεν παιχτεί ατού, κερδίζει το μεγαλύτερο φύλλο της φυλής που άνοιξε."
+
+msgid "RULE_1V1_4"
+msgstr "Δύναμη φύλλων, από το ισχυρότερο: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Πόντοι: %s 11, 3 = 10, %s 4, %s 3, %s 2. Όλα τα άλλα φύλλα δεν δίνουν πόντους. Η τράπουλα έχει συνολικά 120 πόντους."
+
+msgid "RULE_1V1_6"
+msgstr "Όποιος κερδίζει τη μπάζα τραβάει πρώτος και ανοίγει την επόμενη. Το ανοιχτό ατού τραβιέται τελευταίο."
+
+msgid "RULE_1V1_7"
+msgstr "Όταν παιχτούν όλα τα φύλλα, κερδίζει όποιος έχει 61 πόντους ή περισσότερους. Το 60–60 είναι ισοπαλία."
+
+msgid "RULE_2V2_1"
+msgstr "Τέσσερις παίκτες σε δύο ζευγάρια. Ο συμπαίκτης σου κάθεται απέναντί σου· οι αντίπαλοι αριστερά και δεξιά. Η σειρά γυρίζει προς τα δεξιά."
+
+msgid "RULE_2V2_2"
+msgstr "Κάθε παίκτης κρατά 3 φύλλα από την %s τράπουλα των 40 φύλλων (%s, %s, %s, %s). Ένα φύλλο ανοίγει κάτω από τη στοίβα ως ατού (briscola)."
+
+msgid "RULE_2V2_3"
+msgstr "Δεν υποχρεούσαι να ακολουθήσεις τη φυλή. Το μεγαλύτερο ατού κερδίζει τη μπάζα· χωρίς ατού, κερδίζει το μεγαλύτερο φύλλο της φυλής που άνοιξε."
+
+msgid "RULE_2V2_4"
+msgstr "Δύναμη από το ισχυρότερο: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Πόντοι: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Όποιος πάρει τη μπάζα τραβάει πρώτος, μετά οι υπόλοιποι με τη σειρά, και ανοίγει την επόμενη. Οι συμπαίκτες αθροίζουν τις μπάζες τους· κερδίζει η ομάδα με 61+ από τους 120 πόντους."
+
+msgid "RULE_2V2_6"
+msgstr "Σινιάλα στο τραπέζι: στη σειρά σου, πάτησε T (ή Μίλα στον συμπαίκτη) για να δείξεις τι κρατάς ή να ζητήσεις πόντους (\"Caricami!\") ή μικρό φύλλο (\"Liscio\"). Προσφέρονται μόνο αληθείς δηλώσεις."
+
+msgid "RULE_2V2_7"
+msgstr "Η κουβέντα είναι ανοιχτή: όλοι ακούν, και οι αντίπαλοι, ενώ και οι παίκτες του υπολογιστή μιλούν μεταξύ τους. Τα δηλωμένα ατού μένουν ορατά κάτω από το όνομα μέχρι να παιχτούν."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Καταγραφέας"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "ΠΟΝΤΟΙ ΦΥΛΛΩΝ"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Πάτησε για καταγραφέα"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "πρώτα τα ισχυρότερα"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 σύνολο  ·  61 για νίκη"
+
+msgid "TRACKER_HEADER"
+msgstr "ΚΑΤΑΓΡΑΦΕΑΣ"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Πάτησε για απόκρυψη"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C απόκρυψη"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d π.  ·  %d %s ακόμη έξω"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "ακόμη έξω"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "στο χέρι σου"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "παίχτηκαν"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Μενού"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Μίλα στον συμπαίκτη"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Συμπαίκτης"
+
+msgid "PLAY_OPPONENT"
+msgstr "Αντίπαλος"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "ΑΓΩΝΑΣ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  παρτίδα %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Οι μπάζες σου"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Μπάζες: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d π."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d π.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d π. · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d φύλλο"
+msgstr[1] "%d φύλλα"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Ανακάτεμα..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Μοίρασμα..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Ανοίγεις εσύ — διάλεξε φύλλο"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Σειρά σου — απάντησε στον/στην %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Σειρά σου — διάλεξε φύλλο"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s σκέφτεται"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Παίξε %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Παίρνεις τη μπάζα"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Παίρνεις τη μπάζα  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s παίρνει τη μπάζα"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s παίρνει τη μπάζα  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Η στοίβα άδειασε — τρία τελευταία φύλλα!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "κρατά %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Πάτησε φύλλο για να παίξεις   ·   Κράτα το τραπέζι για επιτάχυνση"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T ομιλία"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "σίγαση"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "ενεργοποίηση"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Κλικ σε φύλλο ή 1–3%s   ·   κράτα Space για επιτάχυνση   ·   M %s ήχου   ·   N μουσική   ·   Q ατάκες %s   ·   C καταγραφέας"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Παύση"
+
+msgid "PAUSE_RESUME"
+msgstr "Συνέχεια"
+
+msgid "PROMPT_YOU_61"
+msgstr "Έφτασες τους 61 — η παρτίδα είναι δική σου!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s έφτασε τους 61 και κερδίζει"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Η ομάδα σου έφτασε τους 61 — νίκη!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s έφτασαν τους 61 και κερδίζουν"
+
+msgid "PROMPT_QUESTION"
+msgstr "Να λήξει τώρα η παρτίδα ή να παιχτούν τα τελευταία φύλλα για το τελικό σκορ;"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: λήξη τώρα   ·   P: συνέχισε ως το τέλος"
+
+msgid "PROMPT_END_NOW"
+msgstr "Λήξη τώρα"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Παίξε ως το τέλος"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "ΚΟΥΒΕΝΤΑ ΣΤΟ ΤΡΑΠΕΖΙ"
+
+msgid "TALK_SUBHEADER"
+msgstr "ακούν όλοι"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "ατού"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Έχω το %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Έχω το Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Έχω ατού (briscole)."
+
+msgid "TALK_SAY_NONE"
+msgstr "Δεν έχω ατού."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Κρατάω carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Φόρτωσε πόντους!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Παίξε μικρό."
+
+msgid "TALK_MENU_ACE"
+msgstr "Έχω το %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "τον %s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Έχω το Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "το Τρία (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Έχω ατού (briscole)"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "τουλάχιστον ένα ατού"
+
+msgid "TALK_MENU_NONE"
+msgstr "Δεν έχω ατού"
+
+msgid "TALK_DESC_NONE"
+msgstr "κανένα ατού στο χέρι"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Κρατάω carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "απλό %s ή Τρία (όχι ατού)"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Φόρτωσε!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "η μπάζα είναι δική μας: βάλε πόντους"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Παίξε μικρό"
+
+msgid "TALK_DESC_LOW"
+msgstr "μην ξοδέψεις πόντους εδώ"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Κέρδισες!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Η ομάδα σου κέρδισε!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s κερδίζει"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s κερδίζουν"
+
+msgid "RES_DRAW"
+msgstr "Ισοπαλία — 60 ο καθένας"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Κέρδισες τον αγώνα!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Η ομάδα σου κέρδισε τον αγώνα!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s κερδίζει τον αγώνα"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s κερδίζουν τον αγώνα"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Εσύ & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Έληξε νωρίς — έμεινε %d φύλλο"
+msgstr[1] "Έληξε νωρίς — έμειναν %d φύλλα"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  παρτίδα %d   ·   Αγώνας:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Τα φύλλα σου με πόντους"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Φύλλα ομάδας με πόντους"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Φύλλα με πόντους: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d π.  ·  %d φύλλο"
+msgstr[1] "%d π.  ·  %d φύλλα"
+
+msgid "RES_NO_COUNTING"
+msgstr "Κανένα φύλλο με πόντους"
+
+msgid "RES_NEXT_GAME"
+msgstr "Επόμενη παρτίδα"
+
+msgid "RES_NEW_MATCH"
+msgstr "Νέος αγώνας"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Παίξε ξανά"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Παίζει σχεδόν στην τύχη"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Παίζει μυαλωμένα και σταθερά"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Μετράει κάθε φύλλο που παίζεται"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Διαβάζει κάθε σου κίνηση"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... ε, δηλαδή, παίξε!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Έλα, κάτσε με τη Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ω! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Αυτά τα κρατάει η Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Μπράβο, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Αχ, σε μένα έμοιασες."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Συγγνώμη, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Η Nonna το 'χει ακόμα!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Τώρα φάε κάτι."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, πάμε να παίξουμε!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Μοίρασε, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Μέσα στη στοίβα μου!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Ε, τύχη του πρωτάρη."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Χα! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Ο εσπρέσο κερασμένος από σένα!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Μπα! Τυχερά φύλλα."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Να ξεκινήσουμε;"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Ένα εκλεκτό παιχνίδι πιθανοτήτων."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Όπως υπολόγισα."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Ακριβώς."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Χμ. Απρόσμενο."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Ενδιαφέρουσα επιλογή."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Στοιχειώδες."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, ασφαλώς."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Οι πιθανότητες ευνοούν τους προετοιμασμένους."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Μια στατιστική ανωμαλία."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ξέρω ήδη τα φύλλα σου."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Ξεκινάμε, φίλε μου;"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Πόσο προβλέψιμο."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Απόλαυσέ το όσο διαρκεί."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Ένα σπάνιο δώρο για σένα."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Ξέχασες τη briscola;"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Όπως προβλέφθηκε."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Αδύνατον!"

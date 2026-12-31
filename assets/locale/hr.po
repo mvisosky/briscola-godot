@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hr\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Zatvori"
+
+msgid "UI_ON"
+msgstr "Uklj."
+
+msgid "UI_OFF"
+msgstr "Isklj."
+
+msgid "UI_ON_LOWER"
+msgstr "uklj."
+
+msgid "UI_OFF_LOWER"
+msgstr "isklj."
+
+msgid "UI_MAIN_MENU"
+msgstr "Glavni izbornik"
+
+msgid "UI_YOU"
+msgstr "Ti"
+
+msgid "UI_US"
+msgstr "Mi"
+
+msgid "UI_THEM"
+msgstr "Oni"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Tvoj par"
+
+msgid "UI_OPPONENTS"
+msgstr "Protivnici"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Težina: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Lako"
+
+msgid "DIFF_MEDIUM"
+msgstr "Srednje"
+
+msgid "DIFF_HARD"
+msgstr "Teško"
+
+msgid "DIFF_INSANE"
+msgstr "Ludo"
+
+msgid "MATCH_SINGLE"
+msgstr "Jedna partija"
+
+msgid "MATCH_BEST_OF"
+msgstr "Najbolji od %d"
+
+msgid "MODE_1V1"
+msgstr "1 na 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 na 2  ·  u paru"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 na 2"
+
+msgid "STATS_LINE"
+msgstr "Pobjede %d  ·  Porazi %d  ·  Neriješeno %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klasična talijanska kartaška igra"
+
+msgid "MENU_VS_PAIR"
+msgstr "protiv %s i %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Kako igrati"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Špilovi"
+
+msgid "MENU_OPTIONS"
+msgstr "Postavke"
+
+msgid "MENU_QUIT"
+msgstr "Izlaz"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Dodirni težinu za početak"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Odaberi težinu   ·   Tab 1v1 / 2v2   ·   B duljina meča   ·   D špilovi   ·   O postavke   ·   F11 cijeli zaslon   ·   M zvuk   ·   N glazba"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Postavke"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Glasnoća glazbe"
+
+msgid "OPT_SFX_VOL"
+msgstr "Zvučni efekti"
+
+msgid "OPT_LANGUAGE"
+msgstr "Jezik"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Odaberi jezik"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automatski (Sustav)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Zvuk je isključen"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Zvuk je isključen (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Glazba je isključena"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Glazba je isključena (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Veličina prozora"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Cijeli zaslon"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Ugrađeni pregled u editoru zaključava promjenu veličine i cijeli zaslon"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Brojač karata"
+
+msgid "OPT_QUIPS"
+msgstr "Komentari protivnika"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Prikaži naziv i bodove karte"
+
+msgid "OPT_CARD_DECK"
+msgstr "Špil karata"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Svi špilovi"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Dodirni izvan za zatvaranje"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Gore / Dolje odaberi   ·   Lijevo / Desno promijeni   ·   Esc zatvara"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Stilovi špilova"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Svi"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Svi stilovi špilova"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Originalni kućni špil"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Špilovi talijanskih boja"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Špilovi španjolskih boja"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Špilovi francuskih boja"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Špilovi njemačkih boja"
+
+msgid "DECK_SELECTED"
+msgstr "Odabran"
+
+msgid "DECK_USE"
+msgstr "Koristi"
+
+msgid "DECK_VIEW_40"
+msgstr "Vidi 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTIVAN"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktivan"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Natrag u izbornik"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Povuci traku, kotačić ili Gore/Dolje za pregled %d stila"
+msgstr[1] "Povuci traku, kotačić ili Gore/Dolje za pregled %d stila"
+msgstr[2] "Povuci traku, kotačić ili Gore/Dolje za pregled svih %d stilova"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Svih 40 karata  ·  Lijevo / Desno mijenja špil  ·  Klik na pozadinu ili Esc zatvara"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Kućni špil: uokvireni pergament, asevi s lovorom i cjelovite renesansne figure"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klasični napuljski dinari s orlom, drvorezni znakovi i cjelovite figure"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Tradicionalne dvoglave figure, dinari s okrunjenim orlom i ukrašeni znakovi"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venecijanske dvoglave figure, asevi s vrpcama i zakrivljene špade"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autentične bergamske dvoglave figure, as Vincerai i prekriženi baštoni"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Tradicionalne cjelovite figure iz Brescie, heraldičke kupe i zakrivljene špade"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasične cjelovite figure iz Trentina, numerirani znakovi i oslikani asevi"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Jadranske dvoglave figure s natpisima, poslovice na asevima i numerirani znakovi"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Bolonjske dvoglave figure, isprepletene špade i bogato ukrašeni asevi"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Tradicionalne cjelovite sardinijske figure, numerirani kutovi i klasične vinjete"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Sjeverozapadni talijanski špil francuskih boja s dvoglavim figurama i klasičnim znakovima"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Kupe"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Dinari"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Špade"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Baštoni"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Pik"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Tref"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Karo"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Herc"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Bundeve"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Zelje"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Žir"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "As"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "talijanski"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "francuskih boja"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "njemačkih boja"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Kako igrati"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Kako igrati  ·  2 na 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briškula koristi %s špil od 40 karata u četiri boje: %s (%s), %s (%s), %s (%s) i %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briškula koristi %s špil od 40 karata u četiri boje: %s, %s, %s i %s."
+
+msgid "RULE_1V1_2"
+msgstr "Svaki igrač drži 3 karte. Jedna karta se okreće licem prema gore ispod špila: njezina boja je briškula (adut) za cijelu partiju."
+
+msgid "RULE_1V1_3"
+msgstr "Ne moraš pratiti boju. Najjača briškula nosi ruku; ako nema briškule, nosi najjača karta boje kojom je otvorena ruka."
+
+msgid "RULE_1V1_4"
+msgstr "Snaga karata, od najjače: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Bodovi: %s 11, 3 = 10, %s 4, %s 3, %s 2. Ostale karte ne nose bodove. Špil ukupno ima 120 bodova."
+
+msgid "RULE_1V1_6"
+msgstr "Tko odnese ruku, prvi vuče kartu i otvara sljedeću ruku. Okrenuta briškula vuče se zadnja."
+
+msgid "RULE_1V1_7"
+msgstr "Kad se odigraju sve karte, pobjeđuje tko ima 61 ili više bodova. 60 : 60 je neriješeno."
+
+msgid "RULE_2V2_1"
+msgstr "Četiri igrača u dva para. Tvoj partner sjedi nasuprot tebi, a protivnici lijevo i desno. Red ide udesno."
+
+msgid "RULE_2V2_2"
+msgstr "Svaki igrač drži 3 karte iz špila (%s, 40 karata: %s, %s, %s, %s). Jedna karta se okreće ispod špila kao briškula (adut)."
+
+msgid "RULE_2V2_3"
+msgstr "Ne moraš pratiti boju. Najjača briškula nosi ruku; ako nema briškule, nosi najjača karta boje kojom je otvorena ruka."
+
+msgid "RULE_2V2_4"
+msgstr "Snaga karata: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Bodovi: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Tko odnese ruku vuče prvi, zatim ostali po redu, pa otvara iduću ruku. Parovi zbrajaju bodove: pobjeđuje par s najmanje 61 od 120 bodova."
+
+msgid "RULE_2V2_6"
+msgstr "Pričanje za stolom: na svom potezu pritisni T (ili Reci partneru) za najavu karata, traženje kariga (\"Caricami!\") ili liša (\"Liscio\"). Ponuđene su samo istinite izjave."
+
+msgid "RULE_2V2_7"
+msgstr "Priča se naglas: svi čuju, uključujući protivnike, a i računalni igrači razgovaraju s partnerima. Najavljene briškule ostaju vidljive ispod imena dok se ne odigraju."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Brojač karata"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "BODOVI KARATA"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Dodirni za brojač"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "od najjače"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Ukupno 120  ·  61 za pobjedu"
+
+msgid "TRACKER_HEADER"
+msgstr "BROJAČ KARATA"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Dodirni za skrivanje"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C skriva"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d bod  ·  %d %s još u igri"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "u igri"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "u ruci"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "odigrane"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Izbornik"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Reci partneru"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Tvoj partner"
+
+msgid "PLAY_OPPONENT"
+msgstr "Protivnik"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRIŠKULA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briškula"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MEČ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  partija %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Tvoje ruke"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Ruke: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d bod"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d bod)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d bod · Briškula"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d karta"
+msgstr[1] "%d karte"
+msgstr[2] "%d karata"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Miješanje..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Dijeljenje..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Ti otvaraš — odaberi kartu"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Tvoj red — odgovori na %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Tvoj red — odaberi kartu"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s razmišlja"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Odigraj %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briškula: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briškula: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Nosiš ruku"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Nosiš ruku  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s nosi ruku"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s nosi ruku  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Špil je prazan — zadnje tri karte!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "ima %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Dodirni kartu za igru   ·   Drži stol za ubrzanje"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T pričanje"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "utišava"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "uključuje"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klikni kartu ili pritisni 1–3%s   ·   drži Razmak za ubrzanje   ·   M %s zvuk   ·   N glazba   ·   Q komentari %s   ·   C brojač"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pauza"
+
+msgid "PAUSE_RESUME"
+msgstr "Nastavi"
+
+msgid "PROMPT_YOU_61"
+msgstr "Imaš 61 bod — partija je tvoja!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s ima 61 bod i pobjeđuje"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Tvoj par ima 61 bod — pobjeda je vaša!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s i %s imaju 61 bod i pobjeđuju"
+
+msgid "PROMPT_QUESTION"
+msgstr "Završiti partiju sada ili odigrati preostale karte za konačan rezultat?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: završi sada   ·   P: igraj do kraja"
+
+msgid "PROMPT_END_NOW"
+msgstr "Završi sada"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Igraj do kraja"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "PRIČANJE ZA STOLOM"
+
+msgid "TALK_SUBHEADER"
+msgstr "svi čuju"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "brišk."
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briškula)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Imam %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Imam Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Imam briškule."
+
+msgid "TALK_SAY_NONE"
+msgstr "Nemam briškula."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Držim karig."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Baci karig!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Igraj lišo."
+
+msgid "TALK_MENU_ACE"
+msgstr "Imam %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Imam Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Trica (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Imam briškule"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "barem jednu briškulu"
+
+msgid "TALK_MENU_NONE"
+msgstr "Nemam briškula"
+
+msgid "TALK_DESC_NONE"
+msgstr "nijednu briškulu u ruci"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Držim karig"
+
+msgid "TALK_DESC_CARICO"
+msgstr "%s ili trica izvan aduta"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Baci karig!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "ruka je naša: ubaci bodove"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Igraj lišo"
+
+msgid "TALK_DESC_LOW"
+msgstr "ne troši bodove na ovu ruku"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Pobjeđuješ!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Tvoj par pobjeđuje!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s pobjeđuje"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s pobjeđuju"
+
+msgid "RES_DRAW"
+msgstr "Neriješeno — 60 : 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Osvajaš meč!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Tvoj par osvaja meč!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s osvaja meč"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s osvajaju meč"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Ti i %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Završeno ranije — ostala %d neigrana karta"
+msgstr[1] "Završeno ranije — ostale %d neigrane karte"
+msgstr[2] "Završeno ranije — ostalo %d neigranih karata"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  partija %d   ·   Meč:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Tvoje bodovne karte"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Bodovne karte tvog para"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Bodovne karte: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d bod  ·  %d uzeta karta"
+msgstr[1] "%d bod  ·  %d uzete karte"
+msgstr[2] "%d bod  ·  %d uzetih karata"
+
+msgid "RES_NO_COUNTING"
+msgstr "Nema bodovnih karata"
+
+msgid "RES_NEXT_GAME"
+msgstr "Sljedeća partija"
+
+msgid "RES_NEW_MATCH"
+msgstr "Novi meč"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Igraj ponovno"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Igra uglavnom nasumice"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Igra razumno i čvrsto"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Pamti svaku odigranu kartu"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Čita svaki tvoj potez"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... mislim, igraj!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Dođi, sjedni s Nonnom."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, dušo."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Ovo čuva Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, zlato moje!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Eh, na mene si."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briškula, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Oprosti, mili... briškula!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna još uvijek zna!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Sad pojedi nešto."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, idemo igrati!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dijeli, nećače!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Ide na moju hrpu!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, početnička sreća."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briškula!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briškula!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Ti plaćaš kavu!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Ma! Sretne karte."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Hoćemo li početi?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Fina igra vjerojatnosti."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Prema proračunu."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Upravo tako."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Neočekivano."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Zanimljiv izbor."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briškula. Elementarno."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briškula, naravno."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Vjerojatnost je na strani spremnih."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Statistička anomalija."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Već znam što držiš."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Krećemo li, prijatelju?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Kako predvidljivo."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Uživaj dok traje."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Rijetka poslastica za tebe."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briškula, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Zaboravio si na briškulu?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Kako sam i predvidio."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Nemoguće!"

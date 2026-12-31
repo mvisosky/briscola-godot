@@ -24,8 +24,9 @@ param(
   # Default: a "diff" folder next to -After.
   [string]$DiffDir,
   # File names (regular expression) of the screens that are identical from run to run:
-  # Card Decks, and Options opened from the menu. Options opened during a game is not one of them.
-  [string]$Static = '^(desktop|tablet|phone)_(decks|options)\.png$',
+  # Card Decks, Options opened from the menu, and the Language Picker sub-modal.
+  # Options opened during a game is not one of them.
+  [string]$Static = '^(desktop|tablet|phone)_(decks|options|options_lang)\.png$',
   # Largest per-channel difference (0-255) that still counts as "same pixel".
   [ValidateRange(0, 255)][int]$Tolerance = 0
 )

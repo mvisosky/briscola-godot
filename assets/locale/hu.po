@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Bezárás"
+
+msgid "UI_ON"
+msgstr "Be"
+
+msgid "UI_OFF"
+msgstr "Ki"
+
+msgid "UI_ON_LOWER"
+msgstr "be"
+
+msgid "UI_OFF_LOWER"
+msgstr "ki"
+
+msgid "UI_MAIN_MENU"
+msgstr "Főmenü"
+
+msgid "UI_YOU"
+msgstr "Te"
+
+msgid "UI_US"
+msgstr "Mi"
+
+msgid "UI_THEM"
+msgstr "Ők"
+
+msgid "UI_YOUR_TEAM"
+msgstr "A csapatod"
+
+msgid "UI_OPPONENTS"
+msgstr "Ellenfelek"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Nehézség: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Könnyű"
+
+msgid "DIFF_MEDIUM"
+msgstr "Közepes"
+
+msgid "DIFF_HARD"
+msgstr "Nehéz"
+
+msgid "DIFF_INSANE"
+msgstr "Őrült"
+
+msgid "MATCH_SINGLE"
+msgstr "Egy parti"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d partiból"
+
+msgid "MODE_1V1"
+msgstr "1 az 1 ellen"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 a 2 ellen  ·  párban"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 a 2 ellen"
+
+msgid "STATS_LINE"
+msgstr "Nyert %d  ·  Vesztett %d  ·  Döntetlen %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "A klasszikus olasz kártyajáték"
+
+msgid "MENU_VS_PAIR"
+msgstr "%s és %s ellen"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Szabályok"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kártyapaklik"
+
+msgid "MENU_OPTIONS"
+msgstr "Beállítások"
+
+msgid "MENU_QUIT"
+msgstr "Kilépés"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Koppints egy nehézségre a kezdéshez"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Válassz nehézséget   ·   Tab 1v1 / 2v2   ·   B meccs hossza   ·   D paklik   ·   O beállítások   ·   F11 teljes képernyő   ·   M hang   ·   N zene"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Beállítások"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Zene hangereje"
+
+msgid "OPT_SFX_VOL"
+msgstr "Hangeffektek"
+
+msgid "OPT_LANGUAGE"
+msgstr "Nyelv"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Nyelv választása"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automatikus (Rendszer)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "A hang némítva van"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "A hang némítva van (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "A zene ki van kapcsolva"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "A zene ki van kapcsolva (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Ablakméret"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Teljes képernyő"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "A szerkesztő beágyazott előnézete zárolja az átméretezést és a teljes képernyőt — kapcsold ki az 'Embed Game on Next Play' opciót"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Lapszámláló"
+
+msgid "OPT_QUIPS"
+msgstr "Ellenfelek beszólásai"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Lapérték-buborék mutatása"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kártyapakli"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Összes pakli"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Koppints kívülre a bezáráshoz"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Fel / Le választás   ·   Balra / Jobbra módosítás   ·   Esc bezárás"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kártyapakli-stílusok"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Összes"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Összes paklistílus"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Eredeti saját pakli"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Olasz színű paklik"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Spanyol színű paklik"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Francia színű paklik"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Német színű paklik"
+
+msgid "DECK_SELECTED"
+msgstr "Kiválasztva"
+
+msgid "DECK_USE"
+msgstr "Használat"
+
+msgid "DECK_VIEW_40"
+msgstr "Mind a 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTÍV"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktív"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Vissza a menübe"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Görgetősávval, egérgörgővel vagy Fel/Le gombokkal böngéssz %d stílust"
+msgstr[1] "Görgetősávval, egérgörgővel vagy Fel/Le gombokkal böngéssz mind a %d stílus között"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Mind a 40 lap  ·  Balra / Jobbra pakliváltás  ·  Háttérre kattintás vagy Esc bezárja"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Saját pakli: keretezett pergamen, babérkoszorús Ászok és egész alakos reneszánsz figurák"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klasszikus nápolyi sasos Denari, fametszetű jelek és egész alakos figurák"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Hagyományos kétfejű figurák, koronás sasos Denari és szalagos jelek"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Velencei kétfejű figurák, szalagos Ászok és ívelt kardok"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Eredeti bergamói kétfejű figurák, Vincerai Ász és keresztezett botok"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Hagyományos bresciai egész alakos figurák, címeres Kelyhek és ívelt Kardok"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasszikus trentinói egész alakos figurák, számozott lapok és festett Ászok"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adriai kétfejű feliratos figurák, közmondásos Ászok és számozott jelek"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Kétfejű bolognai figurák, fonott Kardok és díszes Ászok"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Hagyományos szárd egész alakos figurák, számozott sarkok és klasszikus jelenetek"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Északnyugat-olasz, francia színű pakli kétfejű figurákkal és hagyományos jelekkel"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Kelyhek"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Érmék"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Kardok"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Botok"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Pikk"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Treff"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Káró"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Kőr"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Csengők"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Levelek"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Makkok"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Ász"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "olasz"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "francia"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "német"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Játékszabályok"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Játékszabályok  ·  2 a 2 ellen"
+
+msgid "RULE_1V1_1"
+msgstr "A Briscola 40 lapos %s paklival folyik, négy színben: %s (%s), %s (%s), %s (%s) és %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "A Briscola 40 lapos %s paklival folyik, négy színben: %s, %s, %s és %s."
+
+msgid "RULE_1V1_2"
+msgstr "Minden játékosnál 3 lap van. Egy lap képpel felfelé a talon alá kerül — ennek színe a briscola (adu) az egész partiban."
+
+msgid "RULE_1V1_3"
+msgstr "Nincs színre szín kényszer. A legmagasabb briscola viszi az ütést; ha nem került bele briscola, a hívott szín legmagasabb lapja nyer."
+
+msgid "RULE_1V1_4"
+msgstr "Lapok erősorrendje a legerősebbtől: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Pontértékek: %s 11, 3 = 10, %s 4, %s 3, %s 2. A többi lap 0 pontot ér. A pakliban összesen 120 pont van."
+
+msgid "RULE_1V1_6"
+msgstr "Az ütés nyertese húz elsőként, és ő hívja a következő kört. A felfedett briscolát húzzák fel utoljára."
+
+msgid "RULE_1V1_7"
+msgstr "Ha minden lap elfogyott, a legalább 61 pontot szerző játékos nyer. 60–60 esetén döntetlen."
+
+msgid "RULE_2V2_1"
+msgstr "Négy játékos két párosban. A partnered veled szemben ül, az ellenfelek balra és jobbra. A játék jobbra halad."
+
+msgid "RULE_2V2_2"
+msgstr "Mindenki 3 lapot tart a 40 lapos %s pakliból (%s, %s, %s, %s). Egy lap felfedve a talon alá kerül: ez a briscola (adu)."
+
+msgid "RULE_2V2_3"
+msgstr "Nincs színre szín kényszer. A legmagasabb briscola viszi az ütést; briscola nélkül a hívott szín legmagasabb lapja nyer."
+
+msgid "RULE_2V2_4"
+msgstr "Erősorrend a legerősebbtől: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Pontok: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Az ütés nyertese húz először, majd sorban a többiek, és ő hív tovább. A párok közösen gyűjtik az ütéseket: 61 ponttól győzelem a 120-ból."
+
+msgid "RULE_2V2_6"
+msgstr "Asztali beszéd: a körödben nyomd meg a T gombot (vagy Szólj a partnernek), hogy jelezz a lapjaidról, kérj pontot (\"Caricami!\") vagy alacsony lapot (\"Liscio\"). Csak igaz állítások adhatók."
+
+msgid "RULE_2V2_7"
+msgstr "A beszéd nyílt: mindenki hallja, az ellenfelek is, és a gép is beszél a partneréhez. A bemondott aduk a név alatt láthatók kijátszásig."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Lapszámláló"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "LAPOK PONTJAI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Koppints a számlálóhoz"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "legerősebbtől"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 összesen  ·  61 a győzelem"
+
+msgid "TRACKER_HEADER"
+msgstr "LAPSZÁMLÁLÓ"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Koppints elrejtéshez"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C elrejti"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pt  ·  %d %s még kint"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "még kint"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "kezedben"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "kijátszva"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menü"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Szólj a partnernek"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "A partnered"
+
+msgid "PLAY_OPPONENT"
+msgstr "Ellenfél"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MECCS"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  %d. parti"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Ütéseid"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%s ütései"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pt"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pt)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pt · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d lap"
+msgstr[1] "%d lap"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Keverés..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Osztás..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Te hívsz — válassz egy lapot"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Te jössz — válaszolj %s lapjára"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Te jössz — válassz egy lapot"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s gondolkodik"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Kijátszás: %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Tiéd az ütés"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Tiéd az ütés  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s viszi az ütést"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s viszi az ütést  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Üres a talon — az utolsó három lap!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "nála: %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Koppints egy lapra a kijátszáshoz   ·   Tartsd nyomva az asztalt a gyorsításhoz"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T beszéd"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "némítja:"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "bekapcsolja:"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Kattints egy lapra vagy nyomd az 1–3-at%s   ·   Szóköz tartva gyorsít   ·   M %s hang   ·   N zene   ·   Q beszólások %s   ·   C számláló"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Szünet"
+
+msgid "PAUSE_RESUME"
+msgstr "Folytatás"
+
+msgid "PROMPT_YOU_61"
+msgstr "Elérted a 61-et — tiéd a parti!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s elérte a 61-et és nyert"
+
+msgid "PROMPT_TEAM_61"
+msgstr "A csapatod elérte a 61-et — tiétek a parti!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s és %s elérték a 61-et és nyertek"
+
+msgid "PROMPT_QUESTION"
+msgstr "Befejezzük most a partit, vagy kijátsszuk a maradék lapokat a végső pontszámért?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: befejezés most   ·   P: játsszuk végig"
+
+msgid "PROMPT_END_NOW"
+msgstr "Befejezés most"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Játsszuk végig"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "ASZTALI BESZÉD"
+
+msgid "TALK_SUBHEADER"
+msgstr "mindenki hallja"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "adu"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Nálam van az %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Nálam van a Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Van nálam briscola."
+
+msgid "TALK_SAY_NONE"
+msgstr "Nincs nálam briscola."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Van nálam egy carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Rakj bele pontot!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Játssz kicsit."
+
+msgid "TALK_MENU_ACE"
+msgstr "Nálam az %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Nálam a Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Hármas (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Van nálam briscola"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "legalább egy adu"
+
+msgid "TALK_MENU_NONE"
+msgstr "Nincs briscolám"
+
+msgid "TALK_DESC_NONE"
+msgstr "egyetlen adu sincs nálam"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Van egy caricom"
+
+msgid "TALK_DESC_CARICO"
+msgstr "nem adu %s vagy Hármas"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Rakj bele pontot!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "miénk az ütés: adj hozzá pontot"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Játssz kicsit"
+
+msgid "TALK_DESC_LOW"
+msgstr "ne pazarolj pontot erre az ütésre"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Nyertél!"
+
+msgid "RES_TEAM_WINS"
+msgstr "A csapatod nyert!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s nyert"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s nyertek"
+
+msgid "RES_DRAW"
+msgstr "Döntetlen — 60–60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Megnyerted a meccset!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "A csapatod megnyerte a meccset!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s megnyerte a meccset"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s megnyerték a meccset"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Te és %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Korán véget ért — %d lap maradt kijátszatlanul"
+msgstr[1] "Korán véget ért — %d lap maradt kijátszatlanul"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  %d. parti   ·   Meccs:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Pontot érő lapjaid"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Csapatod pontot érő lapjai"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%s pontot érő lapjai"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pt  ·  %d elvitt lap"
+msgstr[1] "%d pt  ·  %d elvitt lap"
+
+msgid "RES_NO_COUNTING"
+msgstr "Nincs pontot érő lap"
+
+msgid "RES_NEXT_GAME"
+msgstr "Következő parti"
+
+msgid "RES_NEW_MATCH"
+msgstr "Új meccs"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Újrajátszás"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Többnyire találomra játszik"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Ésszerű, megbízható lapokat játszik"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Minden kijátszott lapot számol"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Minden lépésedet kiolvassa"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... vagyis játssz!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Gyere, ülj le Nonna mellé."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ó! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Ezeket Nonna elteszi."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Á, tiszta olyan vagy, mint én."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Bocsánat, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna még mindig toppon van!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Most pedig egyél valamit."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, játsszunk!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Oszd ki őket, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Megy is a kupacba!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, kezdők szerencséje."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Te fizeted az eszpresszót!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Szerencsés lapok."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Kezdhetjük?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "A valószínűség finom játéka."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Ahogy kiszámoltam."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Pontos."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Váratlan."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Érdekes választás."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elemi."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, természetesen."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "A valószínűség a felkészülteknek kedvez."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Statisztikai anomália."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Már ismerem a lapjaidat."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Kezdjük, barátom?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Mily kiszámítható."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Élvezd, amíg tart."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Ritka öröm neked."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Elfelejtetted a briscolát?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Ahogy előre láttam."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Lehetetlen!"

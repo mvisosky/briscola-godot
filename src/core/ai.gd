@@ -20,6 +20,10 @@ const LABELS: Dictionary = {
 	"hard": "Hard",
 	"insane": "Insane",
 }
+
+
+static func label(level: String) -> String:
+	return Locales.t("DIFF_" + level.to_upper())
 ## Fixed number of random opponent/deck deals simulated per move on Hard.
 const HARD_SAMPLES: int = 120
 

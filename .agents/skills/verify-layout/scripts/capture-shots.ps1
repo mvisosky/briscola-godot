@@ -13,14 +13,15 @@
     phone-16x9   portrait layout, 540x960  (shortest canvas: content is most cramped)
     phone-21x9   portrait layout, 480x1120 (tallest canvas: content is most stretched)
 
-  The window size, the deck and the tooltip option are pinned, so two captures differ only
-  because of the code (plus the random deals and animations in the gameplay screens).
+  The window size, the deck, the language and the tooltip option are pinned, so two captures
+  differ only because of the code (plus the random deals and animations in the gameplay screens).
   The player's saved options are not modified.
 
 .EXAMPLE
   ./capture-shots.ps1 -OutDir C:\Temp\briscola-shots\before
   ./capture-shots.ps1 -OutDir C:\Temp\briscola-shots\after -AllPhoneShapes
   ./capture-shots.ps1 -OutDir C:\Temp\briscola-shots\after -Config phone -Tooltip On
+  ./capture-shots.ps1 -OutDir C:\Temp\briscola-shots\ar -Lang ar
 #>
 param(
   [Parameter(Mandatory)][string]$OutDir,
@@ -33,6 +34,8 @@ param(
   [ValidateSet("Off", "On", "Saved")][string]$Tooltip = "Off",
   # Deck style id (see DeckStyles.get_all_styles()), or "saved" for the player's current deck.
   [string]$Deck = "classico",
+  # UI locale code (see Locales.ALL in src/core/locales.gd), or "saved" for the player's current language.
+  [string]$Lang = "en",
   # Another checkout of the project to capture from (e.g. a git worktree of the commit before
   # your change). Default: the project this script belongs to.
   [string]$ProjectPath,
@@ -109,6 +112,7 @@ foreach ($name in $Config) {
   if ($Tooltip -eq "On") { $psi.ArgumentList.Add("--verify-card-tooltip") }
   elseif ($Tooltip -eq "Off") { $psi.ArgumentList.Add("--verify-no-card-tooltip") }
   if ($Deck -and $Deck -ne "saved") { $psi.ArgumentList.Add("--verify-deck=$Deck") }
+  if ($Lang -and $Lang -ne "saved") { $psi.ArgumentList.Add("--verify-lang=$Lang") }
   $psi.RedirectStandardOutput = $true
   $psi.RedirectStandardError = $true
   $psi.UseShellExecute = $false
@@ -160,6 +164,6 @@ foreach ($name in $Config) {
 
 $summary | Format-Table -AutoSize | Out-String | Write-Host
 Write-Host "Saved under: $OutDir"
-Write-Host "Options: deck=$Deck, tooltips=$Tooltip"
+Write-Host "Options: deck=$Deck, lang=$Lang, tooltips=$Tooltip"
 if ($failed) { exit 1 }
 exit 0

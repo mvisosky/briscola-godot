@@ -21,8 +21,9 @@ func step(sdt: float) -> void:
 
 
 func _draw() -> void:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var sz: int = int(roundf(30.0 + 8.0 * LayoutMetrics.phone_factor))
+	var max_w: float = LayoutMetrics.width - 36.0
 	for t_item in _toasts:
 		var t_val: float = float(t_item["t"])
 		var a: float = 1.0
@@ -33,8 +34,5 @@ func _draw() -> void:
 		var c: Color = t_item["color"]
 		var col := Color(c.r, c.g, c.b, a)
 		var pos: Vector2 = t_item["pos"]
-		var draw_sz: int = sz
-		if LayoutMetrics.is_portrait:
-			# Narrow screen: shrink long messages instead of letting them run off both edges.
-			draw_sz = DrawUtils.fit_font_size(font, String(t_item["text"]), sz, LayoutMetrics.width - 36.0, 22)
+		var draw_sz: int = DrawUtils.fit_font_size(font, String(t_item["text"]), sz, max_w, 20)
 		DrawUtils.draw_text_centered(self, font, draw_sz, String(t_item["text"]), Rect2(pos.x - 500, pos.y - t_val * 18.0, 1000, 48), col, true)

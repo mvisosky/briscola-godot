@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ca\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Tancar"
+
+msgid "UI_ON"
+msgstr "Sí"
+
+msgid "UI_OFF"
+msgstr "No"
+
+msgid "UI_ON_LOWER"
+msgstr "actius"
+
+msgid "UI_OFF_LOWER"
+msgstr "inactius"
+
+msgid "UI_MAIN_MENU"
+msgstr "Menú principal"
+
+msgid "UI_YOU"
+msgstr "Tu"
+
+msgid "UI_US"
+msgstr "Nosaltres"
+
+msgid "UI_THEM"
+msgstr "Ells"
+
+msgid "UI_YOUR_TEAM"
+msgstr "El teu equip"
+
+msgid "UI_OPPONENTS"
+msgstr "Rivals"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Dificultat %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Fàcil"
+
+msgid "DIFF_MEDIUM"
+msgstr "Mitjana"
+
+msgid "DIFF_HARD"
+msgstr "Difícil"
+
+msgid "DIFF_INSANE"
+msgstr "Extrema"
+
+msgid "MATCH_SINGLE"
+msgstr "Partida única"
+
+msgid "MATCH_BEST_OF"
+msgstr "Al millor de %d"
+
+msgid "MODE_1V1"
+msgstr "1 contra 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 contra 2  ·  per parelles"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 contra 2"
+
+msgid "STATS_LINE"
+msgstr "Guanyades %d  ·  Perdudes %d  ·  Empats %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "El clàssic joc de cartes italià"
+
+msgid "MENU_VS_PAIR"
+msgstr "contra %s i %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Parella: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Com jugar"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Baralles"
+
+msgid "MENU_OPTIONS"
+msgstr "Opcions"
+
+msgid "MENU_QUIT"
+msgstr "Sortir"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Toca una dificultat per començar"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Tria dificultat   ·   Tab 1v1 / 2v2   ·   B durada   ·   D baralles   ·   O opcions   ·   F11 pantalla completa   ·   M so   ·   N música"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Opcions"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Volum música"
+
+msgid "OPT_SFX_VOL"
+msgstr "Efectes de so"
+
+msgid "OPT_LANGUAGE"
+msgstr "Idioma"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Triar idioma"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automàtic (Sistema)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "So silenciat"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "So silenciat (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Música desactivada"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Música desactivada (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Mida de finestra"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Pantalla completa"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "La vista integrada de l'editor bloqueja la mida i la pantalla completa — desmarca 'Embed Game on Next Play' o executa a part"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Comptador de cartes"
+
+msgid "OPT_QUIPS"
+msgstr "Comentaris rivals"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Mostrar valor de la carta"
+
+msgid "OPT_CARD_DECK"
+msgstr "Baralla"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Totes les baralles"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Toca fora per tancar"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Amunt / Avall triar   ·   Esquerra / Dreta canviar   ·   Esc tanca"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Estils de baralla"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Totes"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Tots els estils de baralla"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Baralla original de la casa"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Baralles de pals italians"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Baralles de pals espanyols"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Baralles de pals francesos"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Baralles de pals alemanys"
+
+msgid "DECK_SELECTED"
+msgstr "Seleccionada"
+
+msgid "DECK_USE"
+msgstr "Usar baralla"
+
+msgid "DECK_VIEW_40"
+msgstr "Veure 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ACTIVA"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Activa"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Tornar al menú"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Arrossega la barra, usa la roda o Amunt/Avall per veure %d estil"
+msgstr[1] "Arrossega la barra, usa la roda o Amunt/Avall per veure els %d estils"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Les 40 cartes  ·  Esquerra / Dreta canviar baralla  ·  Clic al fons o Esc tanca"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Baralla de la casa: pergamí emmarcat, Asos amb llorer i figures renaixentistes de cos sencer"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Clàssics Denari napolitans amb àguila, pals gravats i figures de cos sencer"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Figures dobles tradicionals, Denari amb àguila coronada i pals amb bandes"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Figures dobles venecianes, Asos amb cintes i espases corbes"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autèntiques figures dobles de Bèrgam, As Vincerai i bastos creuats"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Figures senceres tradicionals de Brèscia, Copes heràldiques i Espases corbes"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Figures senceres clàssiques del Trentino, pals numerats i Asos pintats"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Figures dobles adriàtiques amb títols, proverbis als Asos i pals numerats"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Figures dobles bolonyeses, Espases entrellaçades i Asos ornamentats"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Figures senceres sardes tradicionals, cantonades numerades i vinyetes clàssiques"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Baralla del nord-oest d'Itàlia de pals francesos amb figures dobles i pals clàssics"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Copes"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Oros"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Espases"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Bastos"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Piques"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Trèvols"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Diamants"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Cors"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Picalls"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Fulles"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Glans"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "As"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italiana"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "de pals francesos"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "de pals alemanys"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Com jugar"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Com jugar  ·  2 contra 2"
+
+msgid "RULE_1V1_1"
+msgstr "La Briscola usa una baralla %s de 40 cartes en quatre pals: %s (%s), %s (%s), %s (%s) i %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "La Briscola usa una baralla %s de 40 cartes en quatre pals: %s, %s, %s i %s."
+
+msgid "RULE_1V1_2"
+msgstr "Cada jugador té 3 cartes. Una carta es gira cara amunt sota la pila: el seu pal és la briscola (triomf) tota la partida."
+
+msgid "RULE_1V1_3"
+msgstr "No cal assistir al pal. La briscola més alta guanya la basa; si no hi ha briscola, guanya la carta més alta del pal de sortida."
+
+msgid "RULE_1V1_4"
+msgstr "Força de les cartes, de més alta a més baixa: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Punts: %s 11, 3 = 10, %s 4, %s 3, %s 2. Les altres cartes no puntuen. La baralla suma 120 punts en total."
+
+msgid "RULE_1V1_6"
+msgstr "Qui guanya la basa roba primer i surt a la següent. La briscola girada és l'última carta que es roba."
+
+msgid "RULE_1V1_7"
+msgstr "Quan s'acaben les cartes, guanya qui sumi 61 punts o més. 60 cadascú és empat."
+
+msgid "RULE_2V2_1"
+msgstr "Quatre jugadors en dues parelles. La teva parella seu davant teu i els rivals a l'esquerra i a la dreta. El torn gira cap a la dreta."
+
+msgid "RULE_2V2_2"
+msgstr "Cada jugador té 3 cartes de la baralla %s de 40 cartes (%s, %s, %s, %s). Una carta cara amunt sota la pila marca la briscola (triomf)."
+
+msgid "RULE_2V2_3"
+msgstr "No cal assistir al pal. La briscola més alta guanya la basa; sense briscola, guanya la carta més alta del pal de sortida."
+
+msgid "RULE_2V2_4"
+msgstr "Força: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Punts: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Qui guanya la basa roba primer, després la resta per torn, i surt a la següent. Les parelles sumen els punts: guanya l'equip amb 61 o més de 120."
+
+msgid "RULE_2V2_6"
+msgstr "Parlar a taula: al teu torn prem T (o Parlar a la parella) per avisar de la teva mà, demanar punts (\"Caricami!\") o carta baixa (\"Liscio\"). Només s'ofereixen avisos certs."
+
+msgid "RULE_2V2_7"
+msgstr "Es parla en veu alta: tothom ho sent, rivals inclosos, i la IA també parla amb la seva parella. Les briscoles anunciades resten visibles sota el nom fins jugar-se."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Comptador"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "PUNTS CARTES"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Toca per comptador"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "més forta primer"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 en total  ·  61 per guanyar"
+
+msgid "TRACKER_HEADER"
+msgstr "COMPTADOR DE CARTES"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Toca per amagar"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C amaga"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pts  ·  %d %s per sortir"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "per sortir"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "a la mà"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "jugades"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menú"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Parlar a parella"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "La teva parella"
+
+msgid "PLAY_OPPONENT"
+msgstr "Rival"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "SÈRIE"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  partida %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Les teves bases"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Bases de %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pts"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pts)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pts · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d carta"
+msgstr[1] "%d cartes"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Barrejant..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Repartint..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Et toca sortir — tria una carta"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "El teu torn — respon a %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "El teu torn — tria una carta"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s està pensant"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Jugar %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "T'emportes la basa"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "T'emportes la basa  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s s'emporta la basa"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s s'emporta la basa  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Pila buida — últimes tres cartes!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "té %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Toca una carta per jugar   ·   Mantén premuda la taula per accelerar"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T parlar"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "silencia"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "activa"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Clica o prem 1–3%s   ·   mantén Espai per accelerar   ·   M %s so   ·   N música   ·   Q comentaris %s   ·   C comptador"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "En pausa"
+
+msgid "PAUSE_RESUME"
+msgstr "Reprendre"
+
+msgid "PROMPT_YOU_61"
+msgstr "Has arribat a 61 — la partida és teva!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s arriba a 61 i guanya"
+
+msgid "PROMPT_TEAM_61"
+msgstr "El teu equip arriba a 61 — la partida és vostra!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s i %s arriben a 61 i guanyen"
+
+msgid "PROMPT_QUESTION"
+msgstr "Acabar ara o jugar les cartes restants pel marcador final?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Retorn: acabar ara   ·   P: jugar fins al final"
+
+msgid "PROMPT_END_NOW"
+msgstr "Acabar ara"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Seguir jugant"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "PARLAR A TAULA"
+
+msgid "TALK_SUBHEADER"
+msgstr "tothom ho sent"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "triomfs"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Tinc l'%s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Tinc el Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Tinc briscoles."
+
+msgid "TALK_SAY_NONE"
+msgstr "Sense briscoles."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Tinc un carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Carrega punts!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Juga baix."
+
+msgid "TALK_MENU_ACE"
+msgstr "Tinc l'%s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "l'%s de %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Tinc el Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "el Tres de %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Tinc briscoles"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "almenys un triomf"
+
+msgid "TALK_MENU_NONE"
+msgstr "Sense briscoles"
+
+msgid "TALK_DESC_NONE"
+msgstr "cap triomf a la mà"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Tinc un carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "un %s o Tre sense triomf"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Carrega!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "la basa és nostra: suma punts"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Juga baix"
+
+msgid "TALK_DESC_LOW"
+msgstr "no malgastis punts en aquesta basa"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Has guanyat!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Guanya el teu equip!"
+
+msgid "RES_OPP_WINS"
+msgstr "Guanya %s"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "Guanyen %s"
+
+msgid "RES_DRAW"
+msgstr "Empat — 60 cadascú"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Has guanyat la sèrie!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "El teu equip guanya la sèrie!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s guanya la sèrie"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s guanyen la sèrie"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Tu i %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Acabada abans — %d carta sense jugar"
+msgstr[1] "Acabada abans — %d cartes sense jugar"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  partida %d   ·   Sèrie:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Les teves cartes amb punts"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Cartes amb punts de l'equip"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Cartes amb punts de %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pts  ·  %d carta guanyada"
+msgstr[1] "%d pts  ·  %d cartes guanyades"
+
+msgid "RES_NO_COUNTING"
+msgstr "Cap carta amb punts"
+
+msgid "RES_NEXT_GAME"
+msgstr "Següent partida"
+
+msgid "RES_NEW_MATCH"
+msgstr "Nova sèrie"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Tornar a jugar"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Juga gairebé a l'atzar"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Juga cartes sòlides i sensates"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Compta cada carta jugada"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Llegeix cada jugada teva"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... vull dir, juga!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Vine, seu amb la Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Aquestes se les queda la Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, has sortit a mi."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Perdona, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "La Nonna encara no perd el toc!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Ara menja alguna cosa."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, a jugar!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Reparteix, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Cap al meu munt!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Bah, sort de principiant."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "L'espresso el pagues tu!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Quina sort de cartes."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Comencem?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Un fi exercici de probabilitat."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Tal com havia calculat."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Exactament."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Mmm. Inesperat."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Elecció interessant."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elemental."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, per descomptat."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "La probabilitat premia qui es prepara."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Una anomalia estadística."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ja conec la teva mà."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Comencem, amic meu?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Que previsible."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Gaudeix-ne mentre duri."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Un rar obsequi per a tu."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "T'has oblidat de la briscola?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Com estava previst."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Impossible!"

@@ -1,0 +1,801 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Kapat"
+
+msgid "UI_ON"
+msgstr "Açık"
+
+msgid "UI_OFF"
+msgstr "Kapalı"
+
+msgid "UI_ON_LOWER"
+msgstr "açık"
+
+msgid "UI_OFF_LOWER"
+msgstr "kapalı"
+
+msgid "UI_MAIN_MENU"
+msgstr "Ana menü"
+
+msgid "UI_YOU"
+msgstr "Sen"
+
+msgid "UI_US"
+msgstr "Biz"
+
+msgid "UI_THEM"
+msgstr "Onlar"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Takımın"
+
+msgid "UI_OPPONENTS"
+msgstr "Rakipler"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "%s zorluk"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Kolay"
+
+msgid "DIFF_MEDIUM"
+msgstr "Orta"
+
+msgid "DIFF_HARD"
+msgstr "Zor"
+
+msgid "DIFF_INSANE"
+msgstr "Çılgın"
+
+msgid "MATCH_SINGLE"
+msgstr "Tek oyun"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d oyunluk seri"
+
+msgid "MODE_1V1"
+msgstr "1'e 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2'ye 2  ·  eşli"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2'ye 2"
+
+msgid "STATS_LINE"
+msgstr "Galibiyet %d  ·  Mağlubiyet %d  ·  Berabere %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klasik İtalyan iskambil oyunu"
+
+msgid "MENU_VS_PAIR"
+msgstr "%s ve %s karşısında"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Eşin: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Nasıl oynanır"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Desteler"
+
+msgid "MENU_OPTIONS"
+msgstr "Ayarlar"
+
+msgid "MENU_QUIT"
+msgstr "Çıkış"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Başlamak için bir zorluk seç"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Başlamak için zorluk seç   ·   Tab 1v1 / 2v2   ·   B maç uzunluğu   ·   D desteler   ·   O ayarlar   ·   F11 tam ekran   ·   M ses   ·   N müzik"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Ayarlar"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Müzik sesi"
+
+msgid "OPT_SFX_VOL"
+msgstr "Ses efektleri"
+
+msgid "OPT_LANGUAGE"
+msgstr "Dil"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Dil Seç"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Otomatik (Sistem)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Otomatik (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Ses kapalı"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Ses kapalı (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Müzik kapalı"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Müzik kapalı (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Pencere boyutu"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Tam ekran"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Editör içi önizleme boyutlandırmayı ve tam ekranı kilitler"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Kart takipçisi"
+
+msgid "OPT_QUIPS"
+msgstr "Rakip lafları"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Kart değeri ipucunu göster"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kart destesi"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Tüm Deste Stilleri"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Kapatmak için dışarı dokun"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Yukarı / Aşağı seç   ·   Sol / Sağ değiştir   ·   Esc kapatır"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kart Deste Stilleri"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Tümü"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Tüm deste stilleri"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Oyunun özgün destesi"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "İtalyan serili desteler"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "İspanyol serili desteler"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Fransız serili desteler"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Alman serili desteler"
+
+msgid "DECK_SELECTED"
+msgstr "Seçili"
+
+msgid "DECK_USE"
+msgstr "Kullan"
+
+msgid "DECK_VIEW_40"
+msgstr "40'ını gör"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTİF"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktif"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Ana menüye dön"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Tüm %d stili görmek için çubuğu sürükle, tekerleği kaydır veya Yukarı/Aşağı kullan"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Tüm 40 kart  ·  Sol / Sağ deste değiştir  ·  Arka plana tıkla veya Esc ile kapat"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Özgün deste: çerçeveli parşömen, defne çelenkli Aslar ve tam boy Rönesans figürleri"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Kartallı klasik Napoli Denari serisi, ahşap baskı semboller ve tam boy figürler"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Geleneksel çift başlı figürler, taçlı kartal Denari ve kuşaklı semboller"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venedik çift başlı figürleri, kurdeleli Aslar ve kavisli kılıçlar"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Özgün Bergamo çift başlı figürleri, Vincerai Ası ve çapraz sopalar"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Geleneksel Brescia tam boy figürleri, armalı Kupalar ve kavisli Kılıçlar"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasik Trentino tam boy figürleri, numaralı kartlar ve boyalı Aslar"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Başlıklı Adriyatik çift başlı figürleri, atasözlü Aslar ve numaralı kartlar"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Bologna çift başlı figürleri, örgülü Kılıçlar ve süslü Aslar"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Geleneksel Sardinya tam boy figürleri, numaralı köşeler ve klasik vinyetler"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Çift başlı figürler ve klasik sembollerle Kuzeybatı İtalya Fransız serili destesi"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Kupalar"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Altınlar"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Kılıçlar"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Sopalar"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Maça"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Sinek"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Karo"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Kupa"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Çanlar"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Yapraklar"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Palamutlar"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "As"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "İtalyan"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "Fransız serili"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "Alman serili"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Nasıl oynanır"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Nasıl oynanır  ·  2'ye 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola dört seriden oluşan 40 kartlık %s desteyle oynanır: %s (%s), %s (%s), %s (%s) ve %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola dört seriden oluşan 40 kartlık %s desteyle oynanır: %s, %s, %s ve %s."
+
+msgid "RULE_1V1_2"
+msgstr "Her oyuncunun elinde 3 kart bulunur. Destenin altına bir kart açık konur; bu kartın serisi tüm oyun boyunca kozdur (briscola)."
+
+msgid "RULE_1V1_3"
+msgstr "Aynı seriyi atma zorunluluğu yoktur. En yüksek koz eli alır; koz atılmamışsa ilk atılan serinin en büyük kartı kazanır."
+
+msgid "RULE_1V1_4"
+msgstr "Kart gücü, en yüksekten: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Puanlar: %s 11, 3 = 10, %s 4, %s 3, %s 2. Diğer kartlar puan vermez. Destede toplam 120 puan vardır."
+
+msgid "RULE_1V1_6"
+msgstr "Eli kazanan önce kart çeker ve sonraki eli açar. Açık duran koz kartı en son çekilir."
+
+msgid "RULE_1V1_7"
+msgstr "Tüm kartlar oynandığında 61 veya daha fazla puan toplayan kazanır. 60–60 beraberliktir."
+
+msgid "RULE_2V2_1"
+msgstr "İkişer kişilik iki takımda dört oyuncu. Eşin karşında, rakipler solunda ve sağında oturur. Sıra sağa doğru döner."
+
+msgid "RULE_2V2_2"
+msgstr "Her oyuncu 40 kartlık %s desteden (%s, %s, %s, %s) 3 kart tutar. Destenin altına koz (briscola) olarak bir kart açık konur."
+
+msgid "RULE_2V2_3"
+msgstr "Aynı seriyi atma zorunluluğu yoktur. En yüksek koz eli alır; koz yoksa ilk atılan serinin en büyük kartı kazanır."
+
+msgid "RULE_2V2_4"
+msgstr "Güç sırası: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Puanlar: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Eli kazanan önce çeker, sonra diğerleri sırayla çeker ve sonraki eli kazanan açar. Eşler puanlarını birleştirir: 120 puandan 61+ toplayan takım kazanır."
+
+msgid "RULE_2V2_6"
+msgstr "Masa sohbeti: sıran geldiğinde T'ye bas (veya Eşinle konuş) ve elin hakkında bilgi ver, puan yüklemesini iste (\"Caricami!\") ya da düşük kart iste (\"Liscio\"). Yalnızca doğru bildirimler sunulur."
+
+msgid "RULE_2V2_7"
+msgstr "Konuşmalar açıktır: rakipler dahil herkes duyar ve bilgisayar oyuncuları da eşleriyle konuşur. Bildirilen kozlar oynanana kadar oyuncunun adının altında görünür."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Kart takipçisi"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KART PUANLARI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Takipçi için dokun"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "önce en güçlüler"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Toplam 120  ·  61 kazandırır"
+
+msgid "TRACKER_HEADER"
+msgstr "KART TAKİPÇİSİ"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Gizlemek için dokun"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C gizler"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d puan  ·  %d %s hâlâ dışarıda"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "dışarıda"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "elinde"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "oynandı"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menü"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Eşinle konuş"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Eşin"
+
+msgid "PLAY_OPPONENT"
+msgstr "Rakip"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MAÇ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  oyun %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Aldığın eller"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%s elleri"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d puan"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d puan)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d puan · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kart"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Karıştırılıyor..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Dağıtılıyor..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "İlk sıra sende — bir kart seç"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Sıra sende — %s kartına karşılık ver"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Sıra sende — bir kart seç"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s düşünüyor"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "%s%s%s oyna"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Eli aldın"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Eli aldın  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s eli aldı"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s eli aldı  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Deste bitti — son üç kart!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "%s di %s tutuyor"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Oynamak için karta dokun   ·   Hızlandırmak için masaya basılı tut"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T konuş"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "kapat"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "aç"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Karta tıkla veya 1–3'e bas%s   ·   hızlandırmak için Boşluk tut   ·   M sesi %s   ·   N müzik   ·   Q laflar %s   ·   C takipçi"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Duraklatıldı"
+
+msgid "PAUSE_RESUME"
+msgstr "Devam et"
+
+msgid "PROMPT_YOU_61"
+msgstr "61 puana ulaştın — oyun senin!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s 61 puana ulaştı ve kazandı"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Takımın 61 puana ulaştı — oyun sizin!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s ve %s 61 puana ulaştı ve kazandı"
+
+msgid "PROMPT_QUESTION"
+msgstr "Oyunu şimdi bitirelim mi, yoksa son skor için kalan kartları da oynayalım mı?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: şimdi bitir   ·   P: sonuna kadar oyna"
+
+msgid "PROMPT_END_NOW"
+msgstr "Şimdi bitir"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Sonuna kadar oyna"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "MASA SOHBETİ"
+
+msgid "TALK_SUBHEADER"
+msgstr "herkes duyar"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "koz"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Elimde %s di %s var!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Elimde Tre di %s var!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Kozlarım (briscole) var."
+
+msgid "TALK_SAY_NONE"
+msgstr "Hiç kozum yok."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Elimde bir carico var."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Puan yükle!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Küçük at."
+
+msgid "TALK_MENU_ACE"
+msgstr "Elimde %s di %s var"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Elimde Tre di %s var"
+
+msgid "TALK_DESC_THREE"
+msgstr "%s Üçlüsü"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Kozlarım var"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "en az bir koz"
+
+msgid "TALK_MENU_NONE"
+msgstr "Hiç kozum yok"
+
+msgid "TALK_DESC_NONE"
+msgstr "elde hiç koz yok"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Elimde carico var"
+
+msgid "TALK_DESC_CARICO"
+msgstr "koz dışı %s veya Üçlü"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Puan yükle!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "el bizim: puan ekle"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Küçük oyna"
+
+msgid "TALK_DESC_LOW"
+msgstr "bu elde puan harcama"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Kazandın!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Takımın kazandı!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s kazandı"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s kazandı"
+
+msgid "RES_DRAW"
+msgstr "Berabere — 60'ar puan"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Maçı kazandın!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Takımın maçı kazandı!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s maçı kazandı"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s maçı kazandı"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Sen ve %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Erken bitti — %d kart oynanmadı"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  oyun %d   ·   Maç:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Puanlı kartların"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Takımının puanlı kartları"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%s puanlı kartları"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d puan  ·  %d kart alındı"
+
+msgid "RES_NO_COUNTING"
+msgstr "Puanlı kart yok"
+
+msgid "RES_NEXT_GAME"
+msgstr "Sonraki oyun"
+
+msgid "RES_NEW_MATCH"
+msgstr "Yeni maç"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Tekrar oyna"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Çoğunlukla rastgele oynar"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Mantıklı, sağlam kartlar oynar"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Oynanan her kartı sayar"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Her hamleni okur"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... yani, oyna!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Gel, Nonna'nın yanına otur."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Bunları Nonna alır."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, bana çekmişsin."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Kusura bakma, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna hâlâ formunda!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Şimdi bir şeyler ye."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, oynayalım!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dağıt bakalım, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Doğru benim yığına!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, acemi şansı."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Espresso senden!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Pöh! Şanslı kartlar."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Başlayalım mı?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Zarif bir olasılık oyunu."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Hesaplandığı gibi."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Tam isabet."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Beklenmedik."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "İlginç bir tercih."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Temel düzey."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, elbette."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Olasılık, hazırlıklı olanın yanındadır."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "İstatistiksel bir sapma."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Elindekileri şimdiden biliyorum."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Başlayalım mı, dostum?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Ne kadar da öngörülebilir."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Tadını çıkar, fazla sürmez."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Sana nadir bir ikram."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Briscola'yı mı unuttun?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Öngörüldüğü gibi."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "İmkânsız!"

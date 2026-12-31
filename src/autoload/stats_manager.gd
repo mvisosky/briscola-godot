@@ -54,4 +54,4 @@ func record(p_key: String, outcome: String) -> void:
 
 func line(p_key: String) -> String:
 	var r: Dictionary = data.get(p_key, { "w": 0, "l": 0, "d": 0 })
-	return "Won %d  ·  Lost %d  ·  Drawn %d" % [r["w"], r["l"], r["d"]]
+	return Locales.t("STATS_LINE") % [r["w"], r["l"], r["d"]]

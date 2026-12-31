@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Sluiten"
+
+msgid "UI_ON"
+msgstr "Aan"
+
+msgid "UI_OFF"
+msgstr "Uit"
+
+msgid "UI_ON_LOWER"
+msgstr "aan"
+
+msgid "UI_OFF_LOWER"
+msgstr "uit"
+
+msgid "UI_MAIN_MENU"
+msgstr "Hoofdmenu"
+
+msgid "UI_YOU"
+msgstr "Jij"
+
+msgid "UI_US"
+msgstr "Wij"
+
+msgid "UI_THEM"
+msgstr "Zij"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Jouw team"
+
+msgid "UI_OPPONENTS"
+msgstr "Tegenstanders"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Niveau %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Makkelijk"
+
+msgid "DIFF_MEDIUM"
+msgstr "Normaal"
+
+msgid "DIFF_HARD"
+msgstr "Moeilijk"
+
+msgid "DIFF_INSANE"
+msgstr "Extreem"
+
+msgid "MATCH_SINGLE"
+msgstr "Los spel"
+
+msgid "MATCH_BEST_OF"
+msgstr "Best of %d"
+
+msgid "MODE_1V1"
+msgstr "1 tegen 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 tegen 2  ·  partners"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 tegen 2"
+
+msgid "STATS_LINE"
+msgstr "Gewonnen %d  ·  Verloren %d  ·  Gelijk %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Het klassieke Italiaanse kaartspel"
+
+msgid "MENU_VS_PAIR"
+msgstr "tegen %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Spelregels"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kaartspellen"
+
+msgid "MENU_OPTIONS"
+msgstr "Opties"
+
+msgid "MENU_QUIT"
+msgstr "Afsluiten"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Tik op een niveau om te beginnen"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Kies een niveau   ·   Tab 1v1 / 2v2   ·   B lengte   ·   D kaarten   ·   O opties   ·   F11 volledig scherm   ·   M geluid   ·   N muziek"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Opties"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Muziekvolume"
+
+msgid "OPT_SFX_VOL"
+msgstr "Geluidseffecten"
+
+msgid "OPT_LANGUAGE"
+msgstr "Taal"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Taal kiezen"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (Systeem)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Geluid is gedempt"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Geluid is gedempt (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Muziek staat uit"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Muziek staat uit (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Venstergrootte"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Volledig scherm"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "De ingesloten editorweergave blokkeert venster/volledig scherm — schakel 'Embed Game on Next Play' uit of start los"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Kaartenteller"
+
+msgid "OPT_QUIPS"
+msgstr "Opmerkingen"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Toon kaartwaarde-tip"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kaartspel"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Alle kaartstijlen"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Tik buiten om te sluiten"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Omhoog / Omlaag kiezen   ·   Links / Rechts wijzigen   ·   Esc sluit"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kaartspelstijlen"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Alle"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Alle kaartspelstijlen"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Origineel huisdeck"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Italiaanse kaartspellen"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Spaanse kaartspellen"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Franse kaartspellen"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Duitse kaartspellen"
+
+msgid "DECK_SELECTED"
+msgstr "Gekozen"
+
+msgid "DECK_USE"
+msgstr "Gebruik"
+
+msgid "DECK_VIEW_40"
+msgstr "Bekijk 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ACTIEF"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Actief"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Terug naar menu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Sleep de balk, scroll of gebruik Omhoog/Omlaag voor %d stijl"
+msgstr[1] "Sleep de balk, scroll of gebruik Omhoog/Omlaag voor alle %d stijlen"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Alle 40 kaarten  ·  Links / Rechts wissel spel  ·  Klik achtergrond of Esc sluit"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Huisdeck: omlijst perkament, laurier-Azen & staande renaissancefiguren"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klassieke Napolitaanse adelaar-Denari, houtsnede-symbolen & staande figuren"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Traditionele dubbele figuren, gekroonde adelaar-Denari & gebandeerde symbolen"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venetiaanse dubbele figuren, lint-Azen & gebogen zwaarden"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Authentieke Bergamaskische dubbele figuren, Vincerai-Aas & gekruiste staven"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Traditionele staande figuren uit Brescia, heraldische Bekers & gebogen Zwaarden"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klassieke staande figuren uit Trentino, genummerde kaarten & beschilderde Azen"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adriatische dubbele figuren met titels, spreuken op Azen & genummerde kaarten"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Bolognese dubbele figuren, gevlochten Zwaarden & versierde Azen"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Traditionele Sardijnse staande figuren, genummerde hoeken & klassieke vignetten"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Noordwest-Italiaans kaartspel met Franse kleuren, dubbele figuren en klassieke symbolen"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Bekers"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Munten"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Zwaarden"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Staven"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Schoppen"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Klaveren"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Ruiten"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Harten"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Bellen"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Bladeren"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Eikels"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Aas"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "Italiaans"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "Frans gekleurd"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "Duits gekleurd"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Spelregels"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Spelregels  ·  2 tegen 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola speel je met een %s spel van 40 kaarten in vier kleuren: %s (%s), %s (%s), %s (%s) en %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola speel je met een %s spel van 40 kaarten in vier kleuren: %s, %s, %s en %s."
+
+msgid "RULE_1V1_2"
+msgstr "Elke speler heeft 3 kaarten. Eén kaart ligt open onder de stapel: die kleur is de briscola (troef) voor het hele spel."
+
+msgid "RULE_1V1_3"
+msgstr "Kleur bekennen is niet verplicht. De hoogste briscola wint de slag; zonder briscola wint de hoogste kaart van de uitgespeelde kleur."
+
+msgid "RULE_1V1_4"
+msgstr "Kaartvolgorde, van sterk naar zwak: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Punten: %s 11, 3 = 10, %s 4, %s 3, %s 2. Alle andere kaarten leveren niets op. In totaal zitten er 120 punten in het spel."
+
+msgid "RULE_1V1_6"
+msgstr "De winnaar van de slag trekt als eerste en komt in de volgende slag uit. De open briscola wordt als laatste getrokken."
+
+msgid "RULE_1V1_7"
+msgstr "Als alle kaarten zijn gespeeld, wint wie 61 punten of meer heeft. 60 tegen 60 is gelijkspel."
+
+msgid "RULE_2V2_1"
+msgstr "Vier spelers in twee teams van twee. Je partner zit tegenover je; de tegenstanders zitten links en rechts. De beurt gaat naar rechts."
+
+msgid "RULE_2V2_2"
+msgstr "Elke speler heeft 3 kaarten uit het %s spel van 40 kaarten (%s, %s, %s, %s). Eén open kaart onder de stapel bepaalt de briscola (troef)."
+
+msgid "RULE_2V2_3"
+msgstr "Kleur bekennen hoeft niet. De hoogste briscola wint de slag; zonder briscola wint de hoogste kaart van de gevraagde kleur."
+
+msgid "RULE_2V2_4"
+msgstr "Sterkte: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Punten: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "De slagwinnaar trekt eerst, daarna de rest op volgorde, en komt uit. Partners tellen hun slagen samen: 61 van de 120 punten winnen."
+
+msgid "RULE_2V2_6"
+msgstr "Tafelspraak: druk in jouw beurt op T (of Praat met partner) om je hand te melden, punten te vragen (\"Caricami!\") of laag te spelen (\"Liscio\"). Alleen ware meldingen zijn beschikbaar."
+
+msgid "RULE_2V2_7"
+msgstr "Alles gebeurt hardop: iedereen hoort mee, ook de tegenstanders, en computerspelers praten ook. Gemelde troeven blijven onder de naam zichtbaar tot ze gespeeld zijn."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Kaartenteller"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KAARTPUNTEN"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Tik voor teller"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "sterkste eerst"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 totaal  ·  61 voor winst"
+
+msgid "TRACKER_HEADER"
+msgstr "KAARTENTELLER"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Tik om te verbergen"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C verbergt"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pnt  ·  %d %s nog in spel"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "nog in spel"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "in je hand"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "gespeeld"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Praat met partner"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Jouw partner"
+
+msgid "PLAY_OPPONENT"
+msgstr "Tegenstander"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MATCH"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  spel %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Jouw slagen"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Slagen van %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pnt"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pnt)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pnt · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kaart"
+msgstr[1] "%d kaarten"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Schudden..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Delen..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Jij komt uit — kies een kaart"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Jouw beurt — antwoord op %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Jouw beurt — kies een kaart"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s denkt na"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Speel %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Jij pakt de slag"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Jij pakt de slag  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s pakt de slag"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s pakt de slag  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Stapel leeg — laatste drie kaarten!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "heeft %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Tik op een kaart om te spelen   ·   Houd tafel vast voor versnelling"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T praten"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "dempt"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "herstelt"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klik of druk 1–3%s   ·   houd Spatie vast voor snelheid   ·   M %s geluid   ·   N muziek   ·   Q opmerkingen %s   ·   C teller"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Gepauzeerd"
+
+msgid "PAUSE_RESUME"
+msgstr "Hervatten"
+
+msgid "PROMPT_YOU_61"
+msgstr "Je hebt 61 bereikt — het spel is voor jou!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s bereikt 61 en wint"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Jouw team bereikt 61 — de winst is binnen!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s bereiken 61 en winnen"
+
+msgid "PROMPT_QUESTION"
+msgstr "Nu beëindigen of de laatste kaarten uitspelen voor de eindscore?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: nu stoppen   ·   P: uitspelen"
+
+msgid "PROMPT_END_NOW"
+msgstr "Nu stoppen"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Uitspelen"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "TAFELSPRAAK"
+
+msgid "TALK_SUBHEADER"
+msgstr "iedereen hoort mee"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "troeven"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Ik heb de %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Ik heb de Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Ik heb briscola's."
+
+msgid "TALK_SAY_NONE"
+msgstr "Geen briscola's."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Ik heb een carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Speel punten!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Speel laag."
+
+msgid "TALK_MENU_ACE"
+msgstr "Ik heb de %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "de %s van %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Ik heb de Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "de Drie van %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Ik heb briscola's"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "minstens één troef"
+
+msgid "TALK_MENU_NONE"
+msgstr "Geen briscola's"
+
+msgid "TALK_DESC_NONE"
+msgstr "helemaal geen troef"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Ik heb een carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "een gewone %s of Tre"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Speel punten!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "deze slag is voor ons: leg punten bij"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Speel laag"
+
+msgid "TALK_DESC_LOW"
+msgstr "verspil geen punten aan deze slag"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Jij wint!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Jouw team wint!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s wint"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s winnen"
+
+msgid "RES_DRAW"
+msgstr "Gelijkspel — 60 elk"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Jij wint de match!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Jouw team wint de match!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s wint de match"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s winnen de match"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Jij & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Vroeg geëindigd — %d kaart ongespeeld"
+msgstr[1] "Vroeg geëindigd — %d kaarten ongespeeld"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  spel %d   ·   Match:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Jouw telkaarten"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Telkaarten van jouw team"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Telkaarten van %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pnt  ·  %d kaart gepakt"
+msgstr[1] "%d pnt  ·  %d kaarten gepakt"
+
+msgid "RES_NO_COUNTING"
+msgstr "Geen telkaarten"
+
+msgid "RES_NEXT_GAME"
+msgstr "Volgend spel"
+
+msgid "RES_NEW_MATCH"
+msgstr "Nieuwe match"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Opnieuw spelen"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Speelt meestal op goed geluk"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Speelt degelijke, slimme kaarten"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Telt elke gespeelde kaart mee"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Doorziet elke zet van jou"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... ik bedoel, speel!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Kom, ga bij Nonna zitten."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Die houdt Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ach, je lijkt precies op mij."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Sorry, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna kan het nog steeds!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! En eet nu iets."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, we gaan spelen!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Deel ze maar, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Hup, op mijn stapel!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Ach, beginnersgeluk."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "De espresso is voor jouw rekening!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Gelukskaarten."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Zullen we beginnen?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Een fraai kansspel."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Zoals berekend."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Precies."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Onverwacht."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Interessante keuze."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementair."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, uiteraard."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Kansberekening beloont wie voorbereid is."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Een statistische anomalie."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ik ken je hand al."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Zullen we, mijn vriend?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Hoe voorspelbaar."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Geniet ervan zolang het duurt."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Een zeldzaam cadeautje voor jou."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "De briscola vergeten?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Zoals voorzien."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Onmogelijk!"
