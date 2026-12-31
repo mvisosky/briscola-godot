@@ -1,6 +1,6 @@
 # Terms of Service for Briscola
 
-**Effective date:** December 13, 2026
+**Effective date:** December 31, 2026
 
 By downloading or using **Briscola**, whether the Android app (`com.mvisosky.briscola`) or the Windows desktop version, you agree to these Terms of Service. If you do not agree to these terms, do not use the game.
 
@@ -32,6 +32,15 @@ The regional card decks use images of traditional Italian playing cards from Wik
 | Lombarde/Milanesi | [Cards Milan.jpg](https://commons.wikimedia.org/wiki/File:Cards_Milan.jpg) | Goemon | Public domain |
 
 The Bresciane, Trentine, Triestine, and Sarde images are used under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/). The card images made from them for this game are available under the same license.
+
+### Fonts
+
+Briscola bundles the following fonts from the [Google Noto Fonts](https://github.com/notofonts) project (© The Noto Project Authors), used under the [SIL Open Font License, Version 1.1](https://scripts.sil.org/OFL) (full license text in [`assets/fonts/OFL.txt`](https://github.com/mvisosky/briscola-godot/blob/main/assets/fonts/OFL.txt)):
+
+- **Noto Sans** (Latin, Cyrillic, Greek)
+- **Noto Sans Arabic UI** (Arabic)
+- **Noto Sans Hebrew** (Hebrew)
+- **Noto Sans Devanagari** (Devanagari)
 
 ### Other Assets
 
