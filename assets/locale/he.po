@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "סגור"
+
+msgid "UI_ON"
+msgstr "פעיל"
+
+msgid "UI_OFF"
+msgstr "כבוי"
+
+msgid "UI_ON_LOWER"
+msgstr "פעילות"
+
+msgid "UI_OFF_LOWER"
+msgstr "כבויות"
+
+msgid "UI_MAIN_MENU"
+msgstr "תפריט ראשי"
+
+msgid "UI_YOU"
+msgstr "אתה"
+
+msgid "UI_US"
+msgstr "אנחנו"
+
+msgid "UI_THEM"
+msgstr "הם"
+
+msgid "UI_YOUR_TEAM"
+msgstr "הקבוצה שלך"
+
+msgid "UI_OPPONENTS"
+msgstr "יריבים"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "רמת %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "קל"
+
+msgid "DIFF_MEDIUM"
+msgstr "בינוני"
+
+msgid "DIFF_HARD"
+msgstr "קשה"
+
+msgid "DIFF_INSANE"
+msgstr "מטורף"
+
+msgid "MATCH_SINGLE"
+msgstr "משחק בודד"
+
+msgid "MATCH_BEST_OF"
+msgstr "הטוב מ-%d"
+
+msgid "MODE_1V1"
+msgstr "1 נגד 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 נגד 2  ·  זוגות"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 נגד 2"
+
+msgid "STATS_LINE"
+msgstr "ניצחונות %d  ·  הפסדים %d  ·  תיקו %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "משחק הקלפים האיטלקי הקלאסי"
+
+msgid "MENU_VS_PAIR"
+msgstr "נגד %s ו-%s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "שותף: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "איך משחקים"
+
+msgid "MENU_CARD_DECKS"
+msgstr "חפיסות"
+
+msgid "MENU_OPTIONS"
+msgstr "אפשרויות"
+
+msgid "MENU_QUIT"
+msgstr "יציאה"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "הקש על רמת קושי כדי להתחיל"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "בחר רמת קושי   ·   Tab 1v1 / 2v2   ·   B אורך סדרה   ·   D חפיסות   ·   O אפשרויות   ·   F11 מסך מלא   ·   M שמע   ·   N מוזיקה"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "אפשרויות"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "עוצמת מוזיקה"
+
+msgid "OPT_SFX_VOL"
+msgstr "אפקטים קוליים"
+
+msgid "OPT_LANGUAGE"
+msgstr "שפה"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "בחירת שפה"
+
+msgid "OPT_LANG_AUTO"
+msgstr "אוטומטי (מערכת)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "אוטומטי (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "השמע מושתק"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "השמע מושתק (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "המוזיקה כבויה"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "המוזיקה כבויה (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "גודל חלון"
+
+msgid "OPT_FULLSCREEN"
+msgstr "מסך מלא"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "תצוגה מוטמעת בעורך נועלת שינוי גודל ומסך מלא"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "מעקב קלפים"
+
+msgid "OPT_QUIPS"
+msgstr "הערות יריבים"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "הצג ערך קלף"
+
+msgid "OPT_CARD_DECK"
+msgstr "חפיסת קלפים"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "כל סגנונות החפיסות"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "הקש בחוץ לסגירה"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "מעלה / מטה בחירה   ·   שמאל / ימין שינוי   ·   Esc סגירה"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "סגנונות חפיסה"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "הכול"
+
+msgid "DECKS_TIP_ALL"
+msgstr "כל סגנונות החפיסות"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "חפיסת הבית המקורית"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "חפיסות בסגנון איטלקי"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "חפיסות בסגנון ספרדי"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "חפיסות בסגנון צרפתי"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "חפיסות בסגנון גרמני"
+
+msgid "DECK_SELECTED"
+msgstr "נבחרה"
+
+msgid "DECK_USE"
+msgstr "בחר חפיסה"
+
+msgid "DECK_VIEW_40"
+msgstr "הצג 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "פעילה"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "פעילה"
+
+msgid "DECKS_BACK_MENU"
+msgstr "חזרה לתפריט"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "גרור את פס הגלילה, גלול בגלגלת או מעלה/מטה כדי לעיין בסגנון %d"
+msgstr[1] "גרור את פס הגלילה, גלול בגלגלת או מעלה/מטה כדי לעיין בכל %d הסגנונות"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  כל 40 הקלפים  ·  שמאל / ימין החלפת חפיסה  ·  לחיצה על הרקע או Esc לסגירה"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "חפיסת הבית: קלף ממוסגר, אסים עם זרי דפנה ודמויות רנסנס מלאות"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "מטבעות נאפולי קלאסיים עם נשר, איורי חיתוך עץ ודמויות מלאות"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "דמויות כפולות מסורתיות, מטבעות נשר מוכתר וסמלים מאוגדים"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "דמויות כפולות ונציאניות, אסים מעוטרים בסרטים וחרבות מעוקלות"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "דמויות כפולות אותנטיות מברגמו, אס Vincerai ומקלות מוצלבים"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "דמויות מלאות מסורתיות מברשיה, גביעים הרלדיים וחרבות מעוקלות"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "דמויות מלאות קלאסיות מטרנטינו, סמלים ממוספרים ואסים מצוירים"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "דמויות כפולות אדריאטיות עם כותרות, פתגמים על האסים וסמלים ממוספרים"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "דמויות כפולות מבולוניה, חרבות שזורות ואסים מעוטרים"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "דמויות מלאות מסורתיות מסרדיניה, פינות ממוספרות ווינייטות קלאסיות"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "חפיסה מצפון-מערב איטליה בסדרות צרפתיות עם דמויות כפולות וסמלים קלאסיים"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "גביעים"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "מטבעות"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "חרבות"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "מקלות"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "עלה"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "תלתן"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "יהלום"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "לב"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "פעמונים"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "עלים"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "בלוטים"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "אס"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "איטלקית"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "בסדרות צרפתיות"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "בסדרות גרמניות"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "איך משחקים"
+
+msgid "RULES_TITLE_2V2"
+msgstr "איך משחקים  ·  2 נגד 2"
+
+msgid "RULE_1V1_1"
+msgstr "בריסקולה משוחקת בחפיסה %s של 40 קלפים בארבע סדרות: %s (%s), %s (%s), %s (%s) ו-%s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "בריסקולה משוחקת בחפיסה %s של 40 קלפים בארבע סדרות: %s, %s, %s ו-%s."
+
+msgid "RULE_1V1_2"
+msgstr "כל שחקן מחזיק 3 קלפים. קלף אחד מונח גלוי מתחת לקופה — הסדרה שלו היא השליט (briscola) לכל המשחק."
+
+msgid "RULE_1V1_3"
+msgstr "אין חובה לעקוב אחר הסדרה. השליט הגבוה ביותר לוקח את הסיבוב; אם לא שוחק שליט, הקלף הגבוה מהסדרה שפתחה מנצח."
+
+msgid "RULE_1V1_4"
+msgstr "חוזק הקלפים, מהגבוה לנמוך: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "נקודות: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2. שאר הקלפים שווים 0. בחפיסה יש 120 נקודות בסך הכול."
+
+msgid "RULE_1V1_6"
+msgstr "הזוכה בסיבוב מושך ראשון ופותח את הסיבוב הבא. קלף השליט הגלוי הוא האחרון שנמשך."
+
+msgid "RULE_1V1_7"
+msgstr "כשכל הקלפים שוחקו, שחקן עם 61 נקודות ומעלה מנצח. 60 לכל צד הוא תיקו."
+
+msgid "RULE_2V2_1"
+msgstr "ארבעה שחקנים בשתי קבוצות זוגיות. השותף שלך יושב מולך, והיריבים משמאל ומימין. התור עובר ימינה."
+
+msgid "RULE_2V2_2"
+msgstr "כל שחקן מחזיק 3 קלפים מהחפיסה ה%s של 40 הקלפים (%s, %s, %s, %s). קלף אחד נפתח מתחת לקופה בתור השליט (briscola)."
+
+msgid "RULE_2V2_3"
+msgstr "אין חובה לעקוב אחר הסדרה. השליט הגבוה לוקח את הסיבוב; בלי שליט, הקלף הגבוה מהסדרה שפתחה מנצח."
+
+msgid "RULE_2V2_4"
+msgstr "חוזק מהגבוה: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. נקודות: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2."
+
+msgid "RULE_2V2_5"
+msgstr "הזוכה בסיבוב מושך ראשון, אחריו השאר לפי הסדר, והוא פותח בסיבוב הבא. הזוג מאחד נקודות: קבוצה עם 61 ומעלה מתוך 120 מנצחת."
+
+msgid "RULE_2V2_6"
+msgstr "דיבור בשולחן: בתורך לחץ T (או דבר אל השותף) כדי לספר על היד שלך, לבקש להעמיס נקודות (\"Caricami!\") או לשחק נמוך (\"Liscio\"). מוצעות רק הצהרות אמת."
+
+msgid "RULE_2V2_7"
+msgstr "הדיבור גלוי: כולם שומעים, כולל היריבים, וגם שחקני המחשב מדברים ביניהם. שליטים שהוכרזו נשארים גלויים מתחת לשם השחקן עד שישוחקו."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "מעקב קלפים"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "ניקוד קלפים"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "הקש למעקב"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "מהחזק לחלש"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 בסך הכול  ·  61 לניצחון"
+
+msgid "TRACKER_HEADER"
+msgstr "מעקב קלפים"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "הקש להסתרה"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C מסתיר"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d נק'  ·  %d %s עדיין בחוץ"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "עדיין בחוץ"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "ביד שלך"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "שוחקו"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "תפריט"
+
+msgid "PLAY_TALK_BTN"
+msgstr "דבר אל השותף"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "השותף שלך"
+
+msgid "PLAY_OPPONENT"
+msgstr "יריב"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "בריסקולה"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "סדרה"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  משחק %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "הלקיחות שלך"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "לקיחות של %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d נק'"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d נק')"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d נק' · בריסקולה"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "קלף %d"
+msgstr[1] "%d קלפים"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "מערבב..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "מחלק..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "אתה פותח — בחר קלף"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "תורך — השב לקלף של %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "תורך — בחר קלף"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s חושב"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "שחק %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "בריסקולה: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "בריסקולה: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "לקחת את הסיבוב"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "לקחת את הסיבוב  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s לוקח את הסיבוב"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s לוקח את הסיבוב  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "הקופה ריקה — שלושת הקלפים האחרונים!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "מחזיק %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "הקש על קלף למשחק   ·   החזק על השולחן להאצה"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T דיבור"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "השתקת"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "הפעלת"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "לחץ על קלף או 1–3%s   ·   החזק רווח להאצה   ·   M %s שמע   ·   N מוזיקה   ·   Q הערות %s   ·   C מעקב"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "מושהה"
+
+msgid "PAUSE_RESUME"
+msgstr "המשך"
+
+msgid "PROMPT_YOU_61"
+msgstr "הגעת ל-61 — המשחק שלך!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s הגיע ל-61 וניצח"
+
+msgid "PROMPT_TEAM_61"
+msgstr "הקבוצה שלך הגיעה ל-61 — המשחק שלכם!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s ו-%s הגיעו ל-61 וניצחו"
+
+msgid "PROMPT_QUESTION"
+msgstr "לסיים את המשחק עכשיו, או להמשיך לשחק את שאר הקלפים לתוצאה הסופית?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: סיום עכשיו   ·   P: להמשיך עד הסוף"
+
+msgid "PROMPT_END_NOW"
+msgstr "סיים עכשיו"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "שחק עד הסוף"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "דיבור בשולחן"
+
+msgid "TALK_SUBHEADER"
+msgstr "כולם שומעים"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "שליטים"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (בריסקולה)"
+
+msgid "TALK_SAY_ACE"
+msgstr "יש לי את ה-%s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "יש לי את ה-Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "יש לי שליטים (briscole)."
+
+msgid "TALK_SAY_NONE"
+msgstr "אין לי שליטים."
+
+msgid "TALK_SAY_CARICO"
+msgstr "אני מחזיק carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! תעמיס נקודות!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! שחק נמוך."
+
+msgid "TALK_MENU_ACE"
+msgstr "יש לי את ה-%s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "ה-%s של %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "יש לי את ה-Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "השלוש של %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "יש לי שליטים"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "לפחות שליט אחד"
+
+msgid "TALK_MENU_NONE"
+msgstr "אין לי שליטים"
+
+msgid "TALK_DESC_NONE"
+msgstr "בלי שליטים בכלל"
+
+msgid "TALK_MENU_CARICO"
+msgstr "יש לי carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "%s רגיל או שלוש"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! תעמיס!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "הסיבוב שלנו: הוסף נקודות"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! שחק נמוך"
+
+msgid "TALK_DESC_LOW"
+msgstr "אל תבזבז נקודות בסיבוב הזה"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "ניצחת!"
+
+msgid "RES_TEAM_WINS"
+msgstr "הקבוצה שלך ניצחה!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s ניצח"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s ניצחו"
+
+msgid "RES_DRAW"
+msgstr "תיקו — 60 לכל צד"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "ניצחת בסדרה!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "הקבוצה שלך ניצחה בסדרה!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s ניצח בסדרה"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s ניצחו בסדרה"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "אתה ו-%s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "הסתיים מוקדם — נותר קלף %d שלא שוחק"
+msgstr[1] "הסתיים מוקדם — נותרו %d קלפים שלא שוחקו"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  משחק %d   ·   סדרה:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "קלפי הניקוד שלך"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "קלפי הניקוד של הקבוצה"
+
+msgid "RES_OPP_COUNTING"
+msgstr "קלפי הניקוד של %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d נק'  ·  קלף %d נלקח"
+msgstr[1] "%d נק'  ·  %d קלפים נלקחו"
+
+msgid "RES_NO_COUNTING"
+msgstr "אין קלפי ניקוד"
+
+msgid "RES_NEXT_GAME"
+msgstr "משחק הבא"
+
+msgid "RES_NEW_MATCH"
+msgstr "סדרה חדשה"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "שחק שוב"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "משחקת בעיקר באקראי"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "משחק קלפים שקולים ויציבים"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "סופר כל קלף ששוחק"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "קורא כל מהלך שלך"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... כלומר, תשחק!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "בוא, שב עם Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "או! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "את אלה Nonna שומרת."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "בראבו, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "אה, ירשת את זה ממני."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "סליחה, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "ל-Nonna עדיין יש את זה!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! ועכשיו תאכל משהו."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, בוא נשחק!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "חלק אותם, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "ישר לערימה שלי!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "אה, מזל של מתחילים."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "הא! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "האספרסו עליך!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "בא! קלפים של מזל."
+
+msgid "QUIP_HARD_START_1"
+msgstr "נתחיל?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "משחק משובח של הסתברות."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "כפי שחושב."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "במדויק."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "הממ. בלתי צפוי."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "בחירה מעניינת."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. בסיסי."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, כמובן."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "ההסתברות נוטה לטובת המוכנים."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "חריגה סטטיסטית."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "אני כבר יודע מה ביד שלך."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "נתחיל, ידידי?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "כמה צפוי."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...תיהנה מזה כל עוד אפשר."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "פינוק נדיר בשבילך."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "שכחת את הבריסקולה?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "כפי שנחזה."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "בלתי אפשרי!"

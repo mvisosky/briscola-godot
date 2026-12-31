@@ -247,15 +247,132 @@ static func draw_concave_polygon(ci: CanvasItem, pts: PackedVector2Array, color:
 ## draw_string's defaults, spelled out so a trailing oversampling factor can be passed.
 const TEXT_JST := TextServer.JUSTIFICATION_KASHIDA | TextServer.JUSTIFICATION_WORD_BOUND
 
+## Cached multi-script UI font chains (Noto Sans + Arabic UI / Hebrew / Devanagari + CJK
+## SystemFont). All bundled Noto fonts share identical ascent/descent/height metrics so no
+## language shifts baselines vertically.
+## Never mutate a SystemFont's font_names at runtime: rebuilding a live SystemFont attached to
+## a FontVariation crashes Godot's TextServer on Android.
+static var _ui_font_variants: Dictionary = {} # bucket -> FontVariation
+static var _ui_base_fonts_loaded: bool = false
+static var _ui_base_font: Font = null
+static var _ui_script_fallbacks: Array[Font] = []
+
+
+static func _cjk_bucket(loc: String) -> String:
+	# Android ships a unified CJK fallback; reuse one immutable chain across all locales.
+	if OS.has_feature("android"):
+		return "android"
+	if loc == "ja":
+		return "ja"
+	if loc == "ko":
+		return "ko"
+	return "sc"
+
+
+static func _ensure_base_fonts() -> void:
+	if _ui_base_fonts_loaded:
+		return
+	_ui_base_fonts_loaded = true
+	_ui_base_font = load("res://assets/fonts/NotoSans-Regular.ttf") if ResourceLoader.exists("res://assets/fonts/NotoSans-Regular.ttf") else ThemeDB.fallback_font
+	for fpath in [
+		"res://assets/fonts/NotoSansArabicUI-Regular.ttf",
+		"res://assets/fonts/NotoSansHebrew-Regular.ttf",
+		"res://assets/fonts/NotoSansDevanagari-Regular.ttf",
+	]:
+		if ResourceLoader.exists(fpath):
+			var f: Font = load(fpath)
+			if f != null:
+				_ui_script_fallbacks.append(f)
+
+
+static func ui_font() -> Font:
+	var bucket: String = _cjk_bucket(Locales.current())
+	if _ui_font_variants.has(bucket):
+		return _ui_font_variants[bucket]
+	_ensure_base_fonts()
+	var fv := FontVariation.new()
+	fv.base_font = _ui_base_font
+	var fallbacks: Array[Font] = []
+	fallbacks.append_array(_ui_script_fallbacks)
+	var sys := SystemFont.new()
+	sys.font_names = _cjk_face_order(bucket)
+	fallbacks.append(sys)
+	fallbacks.append(ThemeDB.fallback_font)
+	fv.fallbacks = fallbacks
+	_ui_font_variants[bucket] = fv
+	return fv
+
+
+static func _cjk_face_order(bucket: String) -> PackedStringArray:
+	if bucket == "ja":
+		return PackedStringArray([
+			"Yu Gothic", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP",
+			"Microsoft YaHei", "Malgun Gothic", "Droid Sans Fallback", "sans-serif",
+		])
+	if bucket == "ko":
+		return PackedStringArray([
+			"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR",
+			"Yu Gothic", "Microsoft YaHei", "Droid Sans Fallback", "sans-serif",
+		])
+	return PackedStringArray([
+		"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC",
+		"Yu Gothic", "Meiryo", "Malgun Gothic", "Droid Sans Fallback", "sans-serif",
+	])
+
+
+## Base BiDi direction for the active locale so strings starting with Latin names or digits
+## still order properly in Arabic and Hebrew.
+static func text_dir() -> TextServer.Direction:
+	return TextServer.DIRECTION_RTL if Locales.is_rtl() else TextServer.DIRECTION_LTR
+
+
+static func _build_paragraph(font: Font, text: String, font_size: int, max_w: float, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, max_lines: int = -1) -> TextParagraph:
+	var para := TextParagraph.new()
+	para.direction = text_dir()
+	para.alignment = align
+	para.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	para.width = maxf(1.0, max_w)
+	if max_lines > 0:
+		para.max_lines_visible = max_lines
+		para.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	para.add_string(text, font, font_size, Locales.current())
+	return para
+
+
+## Measures the rendered height (and line count) of text wrapped to max_w using Unicode/ICU line breaking.
+static func measure_wrapped(font: Font, text: String, font_size: int, max_w: float, max_lines: int = -1) -> Vector2:
+	if text.is_empty():
+		return Vector2.ZERO
+	var para := _build_paragraph(font, text, font_size, max_w, HORIZONTAL_ALIGNMENT_LEFT, max_lines)
+	return para.get_size()
+
+
+static func wrapped_line_count(font: Font, text: String, font_size: int, max_w: float) -> int:
+	if text.is_empty():
+		return 0
+	var para := _build_paragraph(font, text, font_size, max_w)
+	return para.get_line_count()
+
+
+## Draws a Unicode-wrapped paragraph aligned inside [pos.x, pos.x + max_w]. Returns the y below the last line.
+static func draw_paragraph(ci: CanvasItem, font: Font, font_size: int, text: String, pos: Vector2, max_w: float, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, shadow: bool = false, max_lines: int = -1) -> float:
+	if text.is_empty():
+		return pos.y
+	var para := _build_paragraph(font, text, font_size, max_w, align, max_lines)
+	if shadow:
+		para.draw(ci.get_canvas_item(), pos + Vector2(1.5, 1.5), Color(0, 0, 0, color.a * 0.5))
+	para.draw(ci.get_canvas_item(), pos, color)
+	return pos.y + para.get_size().y
+
 
 ## oversampling: 0 = the viewport's own factor (normal text). Pass a higher factor for text drawn
 ## rotated, so its glyphs are rasterised finer than the screen and stay smooth when resampled.
 static func draw_text_centered(ci: CanvasItem, font: Font, font_size: int, text: String, rect: Rect2, color: Color, shadow: bool = false, oversampling: float = 0.0) -> void:
-	var sz: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size)
+	var dir := text_dir()
 	var baseline_y: float = rect.position.y + (rect.size.y - font.get_height(font_size)) * 0.5 + font.get_ascent(font_size)
 	if shadow:
-		ci.draw_string(font, Vector2(rect.position.x + 1.5, baseline_y + 1.5), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, Color(0, 0, 0, color.a * 0.5), TEXT_JST, TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, oversampling)
-	ci.draw_string(font, Vector2(rect.position.x, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, color, TEXT_JST, TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, oversampling)
+		ci.draw_string(font, Vector2(rect.position.x + 1.5, baseline_y + 1.5), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, Color(0, 0, 0, color.a * 0.5), TEXT_JST, dir, TextServer.ORIENTATION_HORIZONTAL, oversampling)
+	ci.draw_string(font, Vector2(rect.position.x, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, color, TEXT_JST, dir, TextServer.ORIENTATION_HORIZONTAL, oversampling)
 
 
 ## Largest size <= font_size (but >= min_size) at which text fits in max_w.
@@ -271,15 +388,10 @@ static func draw_text_fit(ci: CanvasItem, font: Font, font_size: int, text: Stri
 	draw_text_centered(ci, font, fit_font_size(font, text, font_size, rect.size.x - 4.0, min_size), text, rect, color, shadow)
 
 
-## Word-wraps text to max_w and draws the lines centered on center_x, starting at top_y.
+## Word-wraps text to max_w (with Unicode/CJK/BiDi support) and draws lines centered on center_x.
 ## Returns the y just below the last line.
 static func draw_text_wrapped(ci: CanvasItem, font: Font, font_size: int, text: String, center_x: float, top_y: float, max_w: float, color: Color, shadow: bool = false) -> float:
-	var y: float = top_y
-	var line_h: float = font.get_height(font_size)
-	for ln in StyledButton._wrap_text(font, text, font_size, max_w):
-		draw_text_centered(ci, font, font_size, ln, Rect2(center_x - max_w * 0.5 - 4.0, y, max_w + 8.0, line_h), color, shadow)
-		y += line_h
-	return y
+	return draw_paragraph(ci, font, font_size, text, Vector2(center_x - max_w * 0.5, top_y), max_w, color, HORIZONTAL_ALIGNMENT_CENTER, shadow)
 
 
 static func draw_flag(ci: CanvasItem, code: String, rect: Rect2) -> void:

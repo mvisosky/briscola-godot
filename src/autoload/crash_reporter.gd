@@ -61,6 +61,7 @@ func trigger_test_crash() -> void:
 func _sync_environment_keys() -> void:
 	set_key_string("platform", OS.get_name())
 	set_key_string("deck_id", AppSettings.deck_id)
+	set_key_string("app_locale", AppSettings.active_locale)
 	_sync_layout_keys()
 
 

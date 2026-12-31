@@ -43,5 +43,5 @@ func game_no() -> int:
 
 static func label(p_best_of: int) -> String:
 	if p_best_of <= 1:
-		return "Single game"
-	return "Best of %d" % p_best_of
+		return Locales.t("MATCH_SINGLE")
+	return Locales.t("MATCH_BEST_OF") % p_best_of

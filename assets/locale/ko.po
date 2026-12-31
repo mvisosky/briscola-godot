@@ -1,0 +1,801 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "닫기"
+
+msgid "UI_ON"
+msgstr "켜짐"
+
+msgid "UI_OFF"
+msgstr "꺼짐"
+
+msgid "UI_ON_LOWER"
+msgstr "켜짐"
+
+msgid "UI_OFF_LOWER"
+msgstr "꺼짐"
+
+msgid "UI_MAIN_MENU"
+msgstr "메인 메뉴"
+
+msgid "UI_YOU"
+msgstr "나"
+
+msgid "UI_US"
+msgstr "우리 팀"
+
+msgid "UI_THEM"
+msgstr "상대 팀"
+
+msgid "UI_YOUR_TEAM"
+msgstr "내 팀"
+
+msgid "UI_OPPONENTS"
+msgstr "상대"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "%s 난이도"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "쉬움"
+
+msgid "DIFF_MEDIUM"
+msgstr "보통"
+
+msgid "DIFF_HARD"
+msgstr "어려움"
+
+msgid "DIFF_INSANE"
+msgstr "극악"
+
+msgid "MATCH_SINGLE"
+msgstr "단판"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d판 다승제"
+
+msgid "MODE_1V1"
+msgstr "1 대 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 대 2  ·  파트너전"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 대 2"
+
+msgid "STATS_LINE"
+msgstr "%d승  ·  %d패  ·  %d무"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "정통 이탈리아 카드 게임"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "파트너: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "게임 방법"
+
+msgid "MENU_CARD_DECKS"
+msgstr "카드 덱"
+
+msgid "MENU_OPTIONS"
+msgstr "설정"
+
+msgid "MENU_QUIT"
+msgstr "종료"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "난이도를 탭하여 시작하세요"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "난이도를 선택해 시작   ·   Tab 1v1 / 2v2   ·   B 경기 수   ·   D 덱   ·   O 설정   ·   F11 전체 화면   ·   M 소리   ·   N 음악"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "설정"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "음악 음량"
+
+msgid "OPT_SFX_VOL"
+msgstr "효과음 음량"
+
+msgid "OPT_LANGUAGE"
+msgstr "언어"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "언어 선택"
+
+msgid "OPT_LANG_AUTO"
+msgstr "자동 (시스템)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "자동 (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "소리가 음소거됨"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "소리가 음소거됨 (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "음악이 꺼져 있음"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "음악이 꺼져 있음 (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "창 크기"
+
+msgid "OPT_FULLSCREEN"
+msgstr "전체 화면"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "에디터 내장 미리보기에서는 창 크기 조절과 전체 화면이 잠깁니다 — 'Embed Game on Next Play'를 해제하거나 단독 실행하세요"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "카드 추적기"
+
+msgid "OPT_QUIPS"
+msgstr "상대 대사"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "카드 점수 툴팁 표시"
+
+msgid "OPT_CARD_DECK"
+msgstr "카드 덱"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "모든 덱 스타일"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "바깥을 탭하여 닫기"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "위 / 아래 선택   ·   좌 / 우 변경   ·   Esc 닫기"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "카드 덱 스타일"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "전체"
+
+msgid "DECKS_TIP_ALL"
+msgstr "모든 덱 스타일"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "오리지널 하우스 덱"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "이탈리아식 무늬 덱"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "스페인식 무늬 덱"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "프랑스식 무늬 덱"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "독일식 무늬 덱"
+
+msgid "DECK_SELECTED"
+msgstr "선택됨"
+
+msgid "DECK_USE"
+msgstr "덱 사용"
+
+msgid "DECK_VIEW_40"
+msgstr "40장 보기"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "사용 중"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "사용 중"
+
+msgid "DECKS_BACK_MENU"
+msgstr "메뉴로 돌아가기"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "스크롤바 드래그, 마우스 휠, 또는 위/아래 키로 총 %d개 스타일 둘러보기"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  전체 40장  ·  좌 / 우 덱 전환  ·  배경 클릭 또는 Esc로 닫기"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "하우스 덱: 양피지 테두리, 월계관 에이스와 르네상스 전신 인물 카드"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "정통 나폴리 독수리 데나리, 목판화 숫자패와 전신 인물 카드"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "전통 양면 인물 카드, 왕관 독수리 데나리와 띠 장식 숫자패"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "베네치아 양면 인물 카드, 리본 에이스와 곡선형 검"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "정통 베르가모 양면 인물 카드, Vincerai 에이스와 교차 곤봉"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "전통 브레시아 전신 인물, 문장풍 성배와 곡선형 검"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "클래식 트렌티노 전신 인물 카드, 번호 표기 숫자패와 채색 에이스"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "아드리아해 양면 명칭 인물 카드, 격언이 담긴 에이스와 번호 숫자패"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "볼로냐 양면 인물 카드, 엮인 검과 화려한 에이스"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "전통 사르데냐 전신 인물 카드, 모서리 숫자와 고전 삽화"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "양면 인물 카드와 표준 무늬를 갖춘 북서부 이탈리아 프랑스식 덱"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "성배"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "동전"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "검"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "곤봉"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "스페이드"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "클럽"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "다이아몬드"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "하트"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "종"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "나뭇잎"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "도토리"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "에이스"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "이탈리아식"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "프랑스식 무늬"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "독일식 무늬"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "게임 방법"
+
+msgid "RULES_TITLE_2V2"
+msgstr "게임 방법  ·  2 대 2"
+
+msgid "RULE_1V1_1"
+msgstr "브리스콜라는 40장의 %s 덱과 네 가지 무늬(%s(%s), %s(%s), %s(%s), %s(%s))를 사용합니다."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "브리스콜라는 40장의 %s 덱과 네 가지 무늬(%s, %s, %s, %s)를 사용합니다."
+
+msgid "RULE_1V1_2"
+msgstr "각 플레이어는 3장의 카드를 쥡니다. 덱 아래에 카드 한 장을 앞면으로 놓으며, 그 무늬가 판 전체의 브리스콜라(으뜸패)가 됩니다."
+
+msgid "RULE_1V1_3"
+msgstr "선공 무늬를 따라 낼 의무는 없습니다. 가장 높은 브리스콜라가 트릭을 가져가며, 브리스콜라가 없다면 선공 무늬의 가장 높은 카드가 이깁니다."
+
+msgid "RULE_1V1_4"
+msgstr "카드 서열 (높은 순): %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "점수: %s 11점, 3 = 10점, %s 4점, %s 3점, %s 2점. 나머지 카드는 0점이며, 덱 전체 총점은 120점입니다."
+
+msgid "RULE_1V1_6"
+msgstr "트릭 승자가 먼저 카드를 뽑고 다음 트릭을 선공합니다. 앞면으로 놓인 브리스콜라가 가장 마지막에 뽑힙니다."
+
+msgid "RULE_1V1_7"
+msgstr "모든 카드를 다 낸 뒤 61점 이상을 얻은 쪽이 승리합니다. 60점 동점은 무승부입니다."
+
+msgid "RULE_2V2_1"
+msgstr "네 명이 두 팀으로 나눕니다. 맞은편이 파트너, 좌우가 상대입니다. 차례는 오른쪽으로 돌아갑니다."
+
+msgid "RULE_2V2_2"
+msgstr "각 플레이어는 40장의 %s 덱(%s, %s, %s, %s)에서 3장을 받습니다. 덱 아래에 뒤집어 둔 한 장이 브리스콜라(으뜸패)가 됩니다."
+
+msgid "RULE_2V2_3"
+msgstr "선공 무늬를 따라 낼 의무는 없습니다. 가장 높은 브리스콜라가 트릭을 가져가며, 브리스콜라가 없다면 선공 무늬의 가장 높은 카드가 이깁니다."
+
+msgid "RULE_2V2_4"
+msgstr "서열 (높은 순): %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. 점수: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "승자가 먼저 뽑고 차례대로 뽑은 뒤 승자가 다음을 선공합니다. 파트너끼리 점수를 합산해 120점 중 61점 이상을 얻은 팀이 승리합니다."
+
+msgid "RULE_2V2_6"
+msgstr "테이블 대화: 내 차례에 T(또는 '파트너와 대화')를 눌러 패를 알리거나 점수 얹기(\"Caricami!\"), 낮은 패 버리기(\"Liscio\")를 요청하세요. 사실인 내용만 선택할 수 있습니다."
+
+msgid "RULE_2V2_7"
+msgstr "대화는 공개됩니다: 상대를 포함해 모두가 들으며 AI도 파트너와 대화합니다. 선언한 으뜸패는 낼 때까지 이름 아래에 표시됩니다."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "카드 추적기"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "카드 점수"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "탭하여 추적기 열기"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "높은 순"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "총 120점  ·  61점 승리"
+
+msgid "TRACKER_HEADER"
+msgstr "카드 추적기"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "탭하여 숨기기"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C로 숨기기"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d점  ·  남은 %d장의 %s 미출현"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "남음"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "내 손패"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "사용됨"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "메뉴"
+
+msgid "PLAY_TALK_BTN"
+msgstr "파트너와 대화"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "내 파트너"
+
+msgid "PLAY_OPPONENT"
+msgstr "상대"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "으뜸패"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "으뜸패"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "매치"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  %d판째"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "내 획득 패"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%s의 획득 패"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d점"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d점)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d점 · 으뜸패"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d장 남음"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "셔플 중..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "카드 배분 중..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "내 선공 — 카드를 선택하세요"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "내 차례 — %s의 카드에 응수하세요"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "내 차례 — 카드를 선택하세요"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s 생각 중"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "%s%s%s 내기"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "으뜸패: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "으뜸패: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "트릭 획득"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "트릭 획득  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s 트릭 획득"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s 트릭 획득  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "덱이 비었습니다 — 마지막 세 장!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "%s(%s) 보유"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "카드를 탭해 내기   ·   테이블 길게 눌러 배속"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T 대화"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "음소거"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "음소거 해제"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "클릭 또는 1–3으로 내기%s   ·   Space 길게 눌러 배속   ·   M 소리 %s   ·   N 음악   ·   Q 대사 %s   ·   C 추적기"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "일시정지"
+
+msgid "PAUSE_RESUME"
+msgstr "계속하기"
+
+msgid "PROMPT_YOU_61"
+msgstr "61점 달성 — 승리했습니다!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s님이 61점에 도달해 승리했습니다"
+
+msgid "PROMPT_TEAM_61"
+msgstr "우리 팀이 61점을 달성해 승리했습니다!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s 팀이 61점에 도달해 승리했습니다"
+
+msgid "PROMPT_QUESTION"
+msgstr "지금 경기를 끝낼까요, 아니면 최종 점수까지 남은 카드를 마저 칠까요?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: 지금 끝내기   ·   P: 끝까지 플레이"
+
+msgid "PROMPT_END_NOW"
+msgstr "지금 끝내기"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "끝까지 플레이"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "테이블 대화"
+
+msgid "TALK_SUBHEADER"
+msgstr "모두에게 들립니다"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "으뜸패"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (으뜸패)"
+
+msgid "TALK_SAY_ACE"
+msgstr "%s di %s 갖고 있어!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Tre di %s 갖고 있어!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "으뜸패 좀 있어."
+
+msgid "TALK_SAY_NONE"
+msgstr "으뜸패가 하나도 없어."
+
+msgid "TALK_SAY_CARICO"
+msgstr "고득점 패(Carico) 쥐고 있어."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! 점수 얹어줘!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! 낮은 패로 흘려."
+
+msgid "TALK_MENU_ACE"
+msgstr "%s di %s 보유"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Tre di %s 보유"
+
+msgid "TALK_DESC_THREE"
+msgstr "3 (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "으뜸패 있어"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "으뜸패 최소 1장 보유"
+
+msgid "TALK_MENU_NONE"
+msgstr "으뜸패 없어"
+
+msgid "TALK_DESC_NONE"
+msgstr "으뜸패 전혀 없음"
+
+msgid "TALK_MENU_CARICO"
+msgstr "고득점 패(Carico) 보유"
+
+msgid "TALK_DESC_CARICO"
+msgstr "으뜸패가 아닌 %s 또는 3"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! 점수 얹어!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "우리가 먹는 판: 점수를 더해줘"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! 낮게 내"
+
+msgid "TALK_DESC_LOW"
+msgstr "이번 판에 점수 아끼자"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "승리!"
+
+msgid "RES_TEAM_WINS"
+msgstr "우리 팀 승리!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s 승리"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s 승리"
+
+msgid "RES_DRAW"
+msgstr "무승부 — 60 대 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "매치 승리!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "우리 팀 매치 승리!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s 매치 승리"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s 매치 승리"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "나 & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "조기 종료 — 남은 카드 %d장"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  %d판째   ·   매치:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "내 점수 카드"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "우리 팀 점수 카드"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%s의 점수 카드"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d점  ·  %d장 획득"
+
+msgid "RES_NO_COUNTING"
+msgstr "점수 카드 없음"
+
+msgid "RES_NEXT_GAME"
+msgstr "다음 판"
+
+msgid "RES_NEW_MATCH"
+msgstr "새 매치"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "다시 플레이"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "대체로 마음 가는 대로 냅니다"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "탄탄하고 무난하게 칩니다"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "나온 카드를 전부 기억합니다"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "당신의 모든 수를 꿰뚫어 봅니다"
+
+msgid "QUIP_EASY_START_1"
+msgstr "어서 먹어, 먹어... 아니, 어서 쳐!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "이리 와, 할머니 옆에 앉으렴."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "어머! 그라치에, 우리 강아지."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "이건 할머니가 챙겨둘게."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "브라보, 우리 보물!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "허허, 꼭 나를 닮았구나."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "브리스콜라란다, 아모레!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "미안하구나, 아가... 브리스콜라!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "할머니도 아직 안 죽었지!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "브라비시모! 이제 뭐라도 좀 먹으렴."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "알로라, 한 판 붙어보자고!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "카드 돌려, 조카!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "에코 파토! 깔끔하네!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "내 패 더미로 쏙!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "만나자... 아깝네."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "흥, 초심자의 행운이지."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "브리스콜라!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "하! 브리스콜라다!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "에스프레소는 네가 사는 거다!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "칫! 패 운이 좋았을 뿐이야."
+
+msgid "QUIP_HARD_START_1"
+msgstr "시작해 볼까요?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "근사한 확률 싸움이 되겠군요."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "계산대로군요."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "정확합니다."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "흠. 의외로군요."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "흥미로운 선택입니다."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "브리스콜라. 기초적인 수죠."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "당연히 브리스콜라입니다."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "확률은 준비된 자의 편입니다."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "통계적 예외 상황이군요."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "네 패는 이미 다 알고 있다."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "시작해 볼까, 친구?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "델리치오소. 일품이군."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "너무 뻔하군."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...누릴 수 있을 때 실컷 즐겨둬."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "드문 선물을 받았군."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "브리스콜라, 당연히."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "으뜸패를 깜빡한 건가?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "예견된 결과다."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "말도 안 돼!"

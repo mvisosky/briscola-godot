@@ -52,6 +52,11 @@ texture={
 
 pointing/emulate_mouse_from_touch=false
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/locale/en.po", "res://assets/locale/it.po", "res://assets/locale/ar.po", "res://assets/locale/bg.po", "res://assets/locale/ca.po", "res://assets/locale/zh_CN.po", "res://assets/locale/hr.po", "res://assets/locale/cs.po", "res://assets/locale/da.po", "res://assets/locale/nl.po", "res://assets/locale/et.po", "res://assets/locale/fi.po", "res://assets/locale/fr.po", "res://assets/locale/de.po", "res://assets/locale/el.po", "res://assets/locale/he.po", "res://assets/locale/hi.po", "res://assets/locale/hu.po", "res://assets/locale/is.po", "res://assets/locale/ja.po", "res://assets/locale/ko.po", "res://assets/locale/lv.po", "res://assets/locale/lt.po", "res://assets/locale/nb.po", "res://assets/locale/pl.po", "res://assets/locale/pt.po", "res://assets/locale/ro.po", "res://assets/locale/ru.po", "res://assets/locale/sk.po", "res://assets/locale/sl.po", "res://assets/locale/es.po", "res://assets/locale/sv.po", "res://assets/locale/tr.po", "res://assets/locale/uk.po", "res://assets/locale/vi.po", "res://assets/locale/zu.po")
+locale/fallback="en"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=2

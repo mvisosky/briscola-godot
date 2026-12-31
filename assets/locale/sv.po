@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Stäng"
+
+msgid "UI_ON"
+msgstr "På"
+
+msgid "UI_OFF"
+msgstr "Av"
+
+msgid "UI_ON_LOWER"
+msgstr "på"
+
+msgid "UI_OFF_LOWER"
+msgstr "av"
+
+msgid "UI_MAIN_MENU"
+msgstr "Huvudmeny"
+
+msgid "UI_YOU"
+msgstr "Du"
+
+msgid "UI_US"
+msgstr "Vi"
+
+msgid "UI_THEM"
+msgstr "De"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Ditt lag"
+
+msgid "UI_OPPONENTS"
+msgstr "Motståndare"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Svårighetsgrad: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Lätt"
+
+msgid "DIFF_MEDIUM"
+msgstr "Medel"
+
+msgid "DIFF_HARD"
+msgstr "Svår"
+
+msgid "DIFF_INSANE"
+msgstr "Galen"
+
+msgid "MATCH_SINGLE"
+msgstr "Enstaka spel"
+
+msgid "MATCH_BEST_OF"
+msgstr "Bäst av %d"
+
+msgid "MODE_1V1"
+msgstr "1 mot 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 mot 2  ·  lagspel"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 mot 2"
+
+msgid "STATS_LINE"
+msgstr "Vunna %d  ·  Förlorade %d  ·  Oavgjorda %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Det klassiska italienska kortspelet"
+
+msgid "MENU_VS_PAIR"
+msgstr "mot %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Spelregler"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kortlekar"
+
+msgid "MENU_OPTIONS"
+msgstr "Inställningar"
+
+msgid "MENU_QUIT"
+msgstr "Avsluta"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Tryck på en svårighetsgrad för att börja"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Välj svårighetsgrad   ·   Tab 1 mot 1 / 2 mot 2   ·   B matchlängd   ·   D kortlekar   ·   O inställningar   ·   F11 helskärm   ·   M ljud   ·   N musik"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Inställningar"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Musikvolym"
+
+msgid "OPT_SFX_VOL"
+msgstr "Ljudeffekter"
+
+msgid "OPT_LANGUAGE"
+msgstr "Språk"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Välj språk"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (System)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Ljudet är avstängt"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Ljudet är avstängt (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Musiken är avstängd"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Musiken är avstängd (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Fönsterstorlek"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Helskärm"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Inbäddad editorförhandsvisning låser storlek och helskärm — avmarkera 'Embed Game on Next Play' eller kör fristående"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Korträknare"
+
+msgid "OPT_QUIPS"
+msgstr "Motståndarkommentarer"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Visa kortvärde i verktygstips"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kortlek"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Alla kortstilar"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Tryck utanför för att stänga"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Upp / Ned välj   ·   Vänster / Höger ändra   ·   Esc stänger"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kortleksstilar"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Alla"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Alla kortleksstilar"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Husets originalkortlek"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Italienska kortlekar"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Spanska kortlekar"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Franska kortlekar"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Tyska kortlekar"
+
+msgid "DECK_SELECTED"
+msgstr "Vald"
+
+msgid "DECK_USE"
+msgstr "Använd lek"
+
+msgid "DECK_VIEW_40"
+msgstr "Visa 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTIV"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktiv"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Tillbaka till menyn"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Dra rullningslisten, använd skrollhjulet eller Upp/Ned för att se %d stil"
+msgstr[1] "Dra rullningslisten, använd skrollhjulet eller Upp/Ned för att se alla %d stilar"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Alla 40 kort  ·  Vänster / Höger byter kortlek  ·  Klicka på bakgrunden eller Esc stänger"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Husets kortlek: inramat pergament, lagerkrans-ess och renässansklädda kort i helfigur"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klassiska neapolitanska örn-Denari, träsnittsfärger och klädda kort i helfigur"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Traditionella dubbelhuvade klädda kort, krönt örn-Denari och bandprydda färger"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venetianska dubbelhuvade klädda kort, ess med band och böjda svärd"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autentiska dubbelhuvade Bergamo-kort, Vincerai-ess och korsade stavar"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Traditionella Brescia-helfigurer, heraldiska Bägare och böjda Svärd"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klassiska Trentino-kort i helfigur, numrerade färger och målade ess"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adriatiska dubbelhuvade klädda kort med titlar, ordspråk på essen och numrerade färger"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Dubbelhuvade bolognesiska klädda kort, flätade Svärd och utsmyckade ess"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Traditionella sardiska klädda kort i helfigur, numrerade hörn och klassiska vinjetter"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Nordvästitaliensk franskfärgad kortlek med dubbelhuvade klädda kort och vanliga färger"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Bägare"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Mynt"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Svärd"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Stavar"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Spader"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Klöver"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Ruter"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Hjärter"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Bjällror"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Löv"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Ekollon"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Ess"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italiensk"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "franskfärgad"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "tyskfärgad"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Spelregler"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Spelregler  ·  2 mot 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola spelas med en %s kortlek om 40 kort i fyra färger: %s (%s), %s (%s), %s (%s) och %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola spelas med en %s kortlek om 40 kort i fyra färger: %s, %s, %s och %s."
+
+msgid "RULE_1V1_2"
+msgstr "Varje spelare har 3 kort på hand. Ett kort vänds upp under talongen. Dess färg är briscola (trumf) under hela spelet."
+
+msgid "RULE_1V1_3"
+msgstr "Du behöver inte följa färg. Högsta briscola vinner sticket; om ingen briscola spelats vinner det högsta kortet i utspelsfärgen."
+
+msgid "RULE_1V1_4"
+msgstr "Kortens styrka från högst till lägst: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Poäng: %s 11, 3 = 10, %s 4, %s 3, %s 2. Övriga kort ger 0 poäng. Totalt finns 120 poäng i leken."
+
+msgid "RULE_1V1_6"
+msgstr "Den som tar sticket drar först och spelar ut i nästa stick. Den öppna briscolan dras allra sist."
+
+msgid "RULE_1V1_7"
+msgstr "När alla kort spelats vinner den spelare som har minst 61 poäng. 60 var innebär oavgjort."
+
+msgid "RULE_2V2_1"
+msgstr "Fyra spelare i två lag om två. Din partner sitter mitt emot dig; motståndarna sitter till vänster och höger. Turen går åt höger."
+
+msgid "RULE_2V2_2"
+msgstr "Varje spelare håller 3 kort ur en %s kortlek med 40 kort (%s, %s, %s, %s). Ett kort läggs uppvänt under talongen som briscola (trumf)."
+
+msgid "RULE_2V2_3"
+msgstr "Du behöver inte följa färg. Högsta briscola vinner sticket; om ingen briscola spelats vinner det högsta kortet i utspelsfärgen."
+
+msgid "RULE_2V2_4"
+msgstr "Kortstyrka från högst: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Poäng: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Den som tar sticket drar först, sedan de andra i turordning, och spelar ut nästa gång. Lagkamrater räknar ihop sina stick: ett lag med minst 61 av 120 poäng vinner."
+
+msgid "RULE_2V2_6"
+msgstr "Bordssnack: på din tur trycker du T (eller Prata med partner) för att berätta om din hand, be om poäng (\"Caricami!\") eller lågt kort (\"Liscio\"). Endast sanna påståenden erbjuds."
+
+msgid "RULE_2V2_7"
+msgstr "Snacket är öppet: alla hör det, även motståndarna, och datorspelare pratar också med sin partner. Utropade trumfkort syns under spelarens namn tills de spelas."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Korträknare"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KORTPOÄNG"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Tryck för räknare"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "starkast först"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 totalt  ·  61 för vinst"
+
+msgid "TRACKER_HEADER"
+msgstr "KORTRÄKNARE"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Tryck för att dölja"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C döljer"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d p  ·  %d %s kvar ute"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "kvar ute"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "på hand"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "spelade"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Meny"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Prata med partner"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Din partner"
+
+msgid "PLAY_OPPONENT"
+msgstr "Motståndare"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MATCH"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  parti %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Dina stick"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%ss stick"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d p"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d p)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d p · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kort"
+msgstr[1] "%d kort"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Blandar..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Delar ut..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Ditt utspel — välj ett kort"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Din tur — svara på %ss kort"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Din tur — välj ett kort"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s funderar"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Spela %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Du tar sticket"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Du tar sticket  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s tar sticket"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s tar sticket  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Talongen är tom — sista tre korten!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "har %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Tryck på ett kort för att spela   ·   Håll på bordet för att snabba på"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T prata"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "stänger av"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "slår på"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klicka på ett kort eller tryck 1–3%s   ·   håll Mellanslag för fart   ·   M %s ljud   ·   N musik   ·   Q repliker %s   ·   C räknare"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pausad"
+
+msgid "PAUSE_RESUME"
+msgstr "Fortsätt"
+
+msgid "PROMPT_YOU_61"
+msgstr "Du har nått 61 — spelet är ditt!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s har nått 61 och vinner"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Ditt lag har nått 61 — spelet är ert!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s når 61 och vinner"
+
+msgid "PROMPT_QUESTION"
+msgstr "Avsluta spelet nu, eller spela ut de återstående korten för slutresultatet?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: avsluta nu   ·   P: spela ut"
+
+msgid "PROMPT_END_NOW"
+msgstr "Avsluta nu"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Spela ut"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "BORDSSNACK"
+
+msgid "TALK_SUBHEADER"
+msgstr "alla hör det"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "trumf"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Jag har %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Jag har Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Jag har briscole."
+
+msgid "TALK_SAY_NONE"
+msgstr "Inga briscole här."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Jag sitter på en carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Lägg på poäng!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Spela lågt."
+
+msgid "TALK_MENU_ACE"
+msgstr "Jag har %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s i %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Jag har Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Trean i %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Jag har briscole"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "minst ett trumfkort"
+
+msgid "TALK_MENU_NONE"
+msgstr "Inga briscole här"
+
+msgid "TALK_DESC_NONE"
+msgstr "inga trumfkort alls"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Jag sitter på en carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "ett %s eller Tre utanför trumf"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Lägg på poäng!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "sticket är vårt: fyll på med poäng"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Spela lågt"
+
+msgid "TALK_DESC_LOW"
+msgstr "slösa inte poäng på detta stick"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Du vann!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Ditt lag vann!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s vann"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s vann"
+
+msgid "RES_DRAW"
+msgstr "Oavgjort — 60 var"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Du vann matchen!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Ditt lag vann matchen!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s vann matchen"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s vann matchen"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Du & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Avslutades i förtid — %d kort ospelat"
+msgstr[1] "Avslutades i förtid — %d kort ospelade"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  parti %d   ·   Match:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Dina poängkort"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Ditt lags poängkort"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%ss poängkort"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d p  ·  %d kort taget"
+msgstr[1] "%d p  ·  %d kort tagna"
+
+msgid "RES_NO_COUNTING"
+msgstr "Inga poängkort"
+
+msgid "RES_NEXT_GAME"
+msgstr "Nästa parti"
+
+msgid "RES_NEW_MATCH"
+msgstr "Ny match"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Spela igen"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Spelar mest på måfå"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Spelar förnuftiga, stabila kort"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Räknar varenda spelat kort"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Läser varenda drag du gör"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... jag menar, spela!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Kom och slå dig ner hos Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Åh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Dem tar Nonna hand om."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Aha, du brås på mig."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Förlåt, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna har fortfarande takterna!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Ät nu något."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, då spelar vi!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dela ut dem, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Ner i högen åker den!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Äsch, nybörjartur."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Du bjuder på espresson!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Tur med korten."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Ska vi börja?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Ett utsökt spel i sannolikhet."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Enligt beräkning."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Precis."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Oväntat."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Intressant val."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementärt."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, förstås."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Sannolikheten gynnar den förberedde."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "En statistisk anomali."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Jag känner redan till din hand."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Ska vi, min vän?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Så förutsägbart."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Njut så länge det varar."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "En sällsynt ynnest för dig."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Glömde du briscolan?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Som förutsett."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Omöjligt!"

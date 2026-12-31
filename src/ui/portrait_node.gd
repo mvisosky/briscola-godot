@@ -179,6 +179,33 @@ func char_name() -> String:
 	return String(ch["name"])
 
 
+static func blurb(p_level: String) -> String:
+	var key := "CHAR_BLURB_" + p_level.to_upper()
+	var tr_val := Locales.t(key)
+	if tr_val == key:
+		return String(CHARS.get(p_level, CHARS["medium"])["blurb"])
+	return tr_val
+
+
+static func quip_lines(p_level: String, ev_name: String) -> Array[String]:
+	var src: Array = CHARS.get(p_level, CHARS["medium"])["lines"].get(ev_name, [])
+	var out: Array[String] = []
+	var ev_key := ""
+	match ev_name:
+		"start": ev_key = "START"
+		"bigWin": ev_key = "BIG_WIN"
+		"bigLoss": ev_key = "BIG_LOSS"
+		"briscola": ev_key = "BRISCOLA"
+		"gameWon": ev_key = "GAME_WON"
+		"gameLost": ev_key = "GAME_LOST"
+		_: ev_key = ev_name.to_upper()
+	for i in range(src.size()):
+		var key := "QUIP_%s_%s_%d" % [p_level.to_upper(), ev_key, i + 1]
+		var tr_val := Locales.t(key)
+		out.append(String(src[i]) if tr_val == key else tr_val)
+	return out
+
+
 func set_base(p_mood: String) -> void:
 	base_expr = p_mood
 
@@ -223,11 +250,10 @@ func _shape_mood(m: float) -> float:
 
 
 func event(ev_name: String, quiet: bool = false) -> void:
-	var lines: Dictionary = ch["lines"]
-	var arr: Array = lines.get(ev_name, [])
+	var arr: Array[String] = quip_lines(level, ev_name)
 	var pick: String = ""
 	if not quiet and not arr.is_empty():
-		pick = String(arr[_rng.randi_range(0, arr.size() - 1)])
+		pick = arr[_rng.randi_range(0, arr.size() - 1)]
 	match ev_name:
 		"start":
 			say(pick, 2.8)
@@ -525,7 +551,7 @@ func _draw_char_hair(ctx: DrawUtils.DrawCtx) -> void:
 
 
 func _draw_plaque_and_bubble() -> void:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var pf: float = LayoutMetrics.phone_factor
 	if show_plaque and plaque_name_size > 0:
 		_draw_plaque_sized(font)
@@ -576,8 +602,8 @@ static func draw_speech_bubble(ci: CanvasItem, font: Font, text: String, bt: flo
 	if a <= 0.0:
 		return
 	var sz: int = 24 if LayoutMetrics.is_portrait else int(roundf(16.0 + 5.0 * pf))
-	if max_w > 0.0:
-		sz = DrawUtils.fit_font_size(font, text, sz, max_w - 26.0, 18)
+	var eff_max_w: float = max_w if max_w > 0.0 else (380.0 if not LayoutMetrics.is_mobile else 460.0)
+	sz = DrawUtils.fit_font_size(font, text, sz, eff_max_w - 26.0, 14 if not LayoutMetrics.is_portrait else 18)
 	var bw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x + 26.0
 	var bh: float = font.get_height(sz) + 14.0
 	var bx: float = box_pos.x - bw if align_right else box_pos.x

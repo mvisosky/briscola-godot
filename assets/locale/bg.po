@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: bg\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Затвори"
+
+msgid "UI_ON"
+msgstr "Вкл."
+
+msgid "UI_OFF"
+msgstr "Изкл."
+
+msgid "UI_ON_LOWER"
+msgstr "вкл."
+
+msgid "UI_OFF_LOWER"
+msgstr "изкл."
+
+msgid "UI_MAIN_MENU"
+msgstr "Главно меню"
+
+msgid "UI_YOU"
+msgstr "Ти"
+
+msgid "UI_US"
+msgstr "Ние"
+
+msgid "UI_THEM"
+msgstr "Те"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Твоят отбор"
+
+msgid "UI_OPPONENTS"
+msgstr "Противници"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Трудност: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Лесно"
+
+msgid "DIFF_MEDIUM"
+msgstr "Средно"
+
+msgid "DIFF_HARD"
+msgstr "Трудно"
+
+msgid "DIFF_INSANE"
+msgstr "Безумно"
+
+msgid "MATCH_SINGLE"
+msgstr "Една игра"
+
+msgid "MATCH_BEST_OF"
+msgstr "Най-добър от %d"
+
+msgid "MODE_1V1"
+msgstr "1 срещу 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 срещу 2  ·  по двойки"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 срещу 2"
+
+msgid "STATS_LINE"
+msgstr "Победи %d  ·  Загуби %d  ·  Равни %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Класическата италианска игра на карти"
+
+msgid "MENU_VS_PAIR"
+msgstr "срещу %s и %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Партньор: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Правила"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Тестета"
+
+msgid "MENU_OPTIONS"
+msgstr "Настройки"
+
+msgid "MENU_QUIT"
+msgstr "Изход"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Докосни трудност, за да започнеш"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Избери трудност   ·   Tab 1v1 / 2v2   ·   B дължина на мача   ·   D тестета   ·   O настройки   ·   F11 цял екран   ·   M звук   ·   N музика"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Настройки"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Сила на музиката"
+
+msgid "OPT_SFX_VOL"
+msgstr "Звукови ефекти"
+
+msgid "OPT_LANGUAGE"
+msgstr "Език"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Избери език"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Автоматичен (Система)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Авто (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Звукът е заглушен"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Звукът е заглушен (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Музиката е изключена"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Музиката е изключена (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Размер на прозореца"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Цял екран"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Вграденият преглед в редактора заключва размера и целия екран"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Брояч на карти"
+
+msgid "OPT_QUIPS"
+msgstr "Реплики на противниците"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Показвай име и точки на картата"
+
+msgid "OPT_CARD_DECK"
+msgstr "Тесте карти"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Всички тестета"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Докосни отвън за затваряне"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Нагоре / Надолу избор   ·   Наляво / Надясно промяна   ·   Esc затваря"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Стилове тестета"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Всички"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Всички стилове тестета"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Оригинално фирмено тесте"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Тестета с италиански бои"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Тестета с испански бои"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Тестета с френски бои"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Тестета с немски бои"
+
+msgid "DECK_SELECTED"
+msgstr "Избрано"
+
+msgid "DECK_USE"
+msgstr "Използвай"
+
+msgid "DECK_VIEW_40"
+msgstr "Виж 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "АКТИВНО"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Активно"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Към менюто"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Плъзни лентата, скролирай или използвай Нагоре/Надолу, за да разгледаш %d стил"
+msgstr[1] "Плъзни лентата, скролирай или използвай Нагоре/Надолу, за да разгледаш всички %d стила"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Всички 40 карти  ·  Наляво / Надясно смяна на тестето  ·  Клик на фона или Esc затваря"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Фирмено тесте: рамкиран пергамент, лаврови аса и цели ренесансови фигури"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Класически неаполитански динари с орел, гравирани знаци и цели фигури"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Традиционни двуглави фигури, динари с коронован орел и украсени знаци"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Венециански двуглави фигури, аса с ленти и извити шпаги"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Автентични двуглави фигури от Бергамо, асо Vincerai и кръстосани тояги"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Традиционни цели фигури от Бреша, хералдически чаши и извити шпаги"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Класически цели фигури от Трентино, номерирани знаци и рисувани аса"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Адриатически двуглави фигури с титли, поговорки на асата и номерирани знаци"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Болонски двуглави фигури, преплетени шпаги и богато украсени аса"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Традиционни цели сардински фигури, номерирани ъгли и класически винетки"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Северозападно италианско тесте с френски бои, двуглави фигури и класически знаци"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Чаши"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Монети"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Мечове"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Тояги"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Пики"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Спатии"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Кари"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Купи"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Звънчета"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Листа"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Жълъди"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Асо"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "италианско"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "с френски бои"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "с немски бои"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Как се играе"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Как се играе  ·  2 срещу 2"
+
+msgid "RULE_1V1_1"
+msgstr "Брискола се играе с тесте от 40 карти (%s) в четири бои: %s (%s), %s (%s), %s (%s) и %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Брискола се играе с тесте от 40 карти (%s) в четири бои: %s, %s, %s и %s."
+
+msgid "RULE_1V1_2"
+msgstr "Всеки играч държи по 3 карти. Една карта се обръща с лице нагоре под тестето: боята ѝ е брискола (коз) за цялата игра."
+
+msgid "RULE_1V1_3"
+msgstr "Няма задължение да отговаряш на боята. Най-силната брискола печели ръката; ако няма брискола, печели най-силната карта от първата изиграна боя."
+
+msgid "RULE_1V1_4"
+msgstr "Сила на картите, от най-силната: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Точки: %s 11, 3 = 10, %s 4, %s 3, %s 2. Останалите карти не носят точки. В тестето има общо 120 точки."
+
+msgid "RULE_1V1_6"
+msgstr "Спечелилият ръката тегли пръв и играе пръв в следващата ръка. Обърнатата брискола се тегли последна."
+
+msgid "RULE_1V1_7"
+msgstr "Когато всички карти се изиграят, печели играчът с 61 или повече точки. При 60 на 60 играта е равна."
+
+msgid "RULE_2V2_1"
+msgstr "Четирима играчи в два отбора по двама. Партньорът ти седи срещу теб, а противниците отляво и отдясно. Редът се върти надясно."
+
+msgid "RULE_2V2_2"
+msgstr "Всеки играч държи 3 карти от тестето от 40 карти (%s: %s, %s, %s, %s). Една карта се обръща под тестето като брискола (коз)."
+
+msgid "RULE_2V2_3"
+msgstr "Няма задължение да отговаряш на боята. Най-силната брискола печели ръката; ако няма брискола, печели най-силната карта от първата изиграна боя."
+
+msgid "RULE_2V2_4"
+msgstr "Сила на картите: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Точки: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Спечелилият ръката тегли пръв, след това останалите по ред, и води следващата ръка. Партньорите събират точките си: печели отборът с поне 61 от 120."
+
+msgid "RULE_2V2_6"
+msgstr "Разговор на масата: на своя ход натисни T (или Говори с партньора), за да подскажеш за картите си, да поискаш точки (\"Caricami!\") или слаба карта (\"Liscio\"). Предлагат се само верни твърдения."
+
+msgid "RULE_2V2_7"
+msgstr "Говори се на глас: всички чуват, включително противниците, а компютърните играчи също си говорят. Обявените козове остават видими под името, докато не бъдат изиграни."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Брояч карти"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "ТОЧКИ НА КАРТИТЕ"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Докосни за брояч"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "от най-силната"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Общо 120  ·  61 за победа"
+
+msgid "TRACKER_HEADER"
+msgstr "БРОЯЧ НА КАРТИ"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Докосни за скриване"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C скрива"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d т.  ·  %d %s остават"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "в игра"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "в ръка"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "изиграни"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Меню"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Говори с партньора"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Твоят партньор"
+
+msgid "PLAY_OPPONENT"
+msgstr "Противник"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "БРИСКОЛА"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Брискола"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "МАЧ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  игра %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Твоите ръце"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Ръце на %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d т."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d т.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d т. · Брискола"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d карта"
+msgstr[1] "%d карти"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Разбъркване..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Раздаване..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Ти си пръв — избери карта"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Твой ред — отговори на %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Твой ред — избери карта"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s мисли"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Изиграй %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Брискола: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Брискола: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Ти взимаш ръката"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Ти взимаш ръката  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s взима ръката"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s взима ръката  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Тестето свърши — последни три карти!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "има %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Докосни карта, за да играеш   ·   Задръж масата за ускоряване"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T разговор"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "заглушава"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "включва"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Кликни карта или натисни 1–3%s   ·   задръж Space за ускоряване   ·   M %s звука   ·   N музика   ·   Q реплики %s   ·   C брояч"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Пауза"
+
+msgid "PAUSE_RESUME"
+msgstr "Продължи"
+
+msgid "PROMPT_YOU_61"
+msgstr "Достигна 61 — играта е твоя!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s достигна 61 и печели"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Твоят отбор достигна 61 — победа!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s и %s достигнаха 61 и печелят"
+
+msgid "PROMPT_QUESTION"
+msgstr "Да приключи ли играта сега, или да доиграете останалите карти за крайния резултат?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: приключи сега   ·   P: доиграй до края"
+
+msgid "PROMPT_END_NOW"
+msgstr "Приключи сега"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Доиграй до края"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "РАЗГОВОР НА МАСАТА"
+
+msgid "TALK_SUBHEADER"
+msgstr "всички чуват"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "коза"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (брискола)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Имам %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Имам Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Имам брисколи."
+
+msgid "TALK_SAY_NONE"
+msgstr "Нямам брисколи."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Държа карико."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Хвърляй точки!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Играй слабо."
+
+msgid "TALK_MENU_ACE"
+msgstr "Имам %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Имам Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Тройка (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Имам брисколи"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "поне един коз"
+
+msgid "TALK_MENU_NONE"
+msgstr "Нямам брисколи"
+
+msgid "TALK_DESC_NONE"
+msgstr "никакви козове в ръка"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Държа карико"
+
+msgid "TALK_DESC_CARICO"
+msgstr "некозово %s или Тройка"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Хвърляй точки!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "ръката е наша: добави точки"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Играй слабо"
+
+msgid "TALK_DESC_LOW"
+msgstr "не хаби точки за тази ръка"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Победа!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Твоят отбор печели!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s печели"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s печелят"
+
+msgid "RES_DRAW"
+msgstr "Равенство — 60 на 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Печелиш мача!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Твоят отбор печели мача!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s печели мача"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s печелят мача"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Ти и %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Приключи по-рано — остана %d неизиграна карта"
+msgstr[1] "Приключи по-рано — останаха %d неизиграни карти"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  игра %d   ·   Мач:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Твоите точкови карти"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Точковите карти на отбора ти"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Точковите карти на %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d т.  ·  %d взета карта"
+msgstr[1] "%d т.  ·  %d взети карти"
+
+msgid "RES_NO_COUNTING"
+msgstr "Няма точкови карти"
+
+msgid "RES_NEXT_GAME"
+msgstr "Следваща игра"
+
+msgid "RES_NEW_MATCH"
+msgstr "Нов мач"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Играй отново"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Играе почти на случаен принцип"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Играе разумно и стабилно"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Брои всяка изиграна карта"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Чете всеки твой ход"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... тоест, играй!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Ела, седни до Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "О! Grazie, миличък."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Тези си ги пази Nonna."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, съкровище!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ех, на мен си се метнал."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Брискола, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Извинявай, миличък... брискола!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna още я бива!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Сега хапни нещо."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, да играем!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Раздавай, племеннико!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Прибирам ги в купчината!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Ех, късмет на начинаещия."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Брискола!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ха! Брискола!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Кафето е от теб!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Бах! Късметлийски карти."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Да започваме ли?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Изящна игра на вероятности."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Точно по сметките."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Точно така."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Хм. Неочаквано."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Интересен избор."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Брискола. Елементарно."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Брискола, разбира се."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Вероятността помага на подготвените."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Статистическа аномалия."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Вече знам картите ти."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Да започваме, приятелю?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Колко предвидимо."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Наслаждавай се, докато трае."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Рядко удоволствие за теб."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Брискола, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Забрави ли за брисколата?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Както предвидих."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Невъзможно!"

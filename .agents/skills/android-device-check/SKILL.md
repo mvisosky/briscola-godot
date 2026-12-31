@@ -110,6 +110,7 @@ Pick what applies to the change. For a release candidate, do all of it on both e
 - **Scrolling follows the finger:** on Card Decks, take a screenshot, swipe up 800 pixels, take another. The list must have moved about 800 pixels (a few less: a drag travels a short way before it starts scrolling), and swiping back must return it. Repeat in the 40-card gallery on the phone.
 - **Play:** tap a card in the hand and confirm it is played. Hold the empty table and confirm the game speeds up.
 - **Overlays:** Options, How to play, the pause menu and (in 2 vs 2) Talk open, respond to taps and close.
+- **Language picker & non-Latin fonts:** In Options, tap the Language value pill to open the 36-language picker, swipe up/down to verify smooth finger scrolling, and switch live to non-Latin / RTL locales (`ar`, `hi`, `zh_CN`, `ja`) to confirm native Android glyph rendering (zero missing-glyph boxes) and clean wrapping.
 - **Log:** `Get-GameLog -ErrorsOnly` returns nothing.
 - **Firebase Crashlytics (when `google-services.test.json` is present):** `adb logcat -s godot FirebaseCrashlytics` shows `CrashReporter: BriscolaCrashlytics singleton active` and `Initializing Firebase Crashlytics`. On `-AndroidDebug` builds, a test crash can be triggered via `Invoke-DeviceAdb shell am start -n com.mvisosky.briscola/com.godot.game.GodotAppLauncher --ez briscola_test_crash true`.
 
@@ -120,7 +121,7 @@ Pick what applies to the change. For a release candidate, do all of it on both e
 Invoke-DeviceAdb shell am force-stop $DevicePackage
 ```
 
-Close the game when done: left running, it uses enough CPU to fail the benchmark in the next build. The game saves options as they are changed, so put back any setting you changed (mode, match length, deck, tracker). Only shut down an emulator that you started. If you do, `./emulator.ps1 <avd> -Action Stop` waits until it has fully exited; starting it again before that can freeze it.
+Close the game when done: left running, it uses enough CPU to fail the benchmark in the next build. The game saves options as they are changed, so put back any setting you changed (language, mode, match length, deck, tracker). Only shut down an emulator that you started. If you do, `./emulator.ps1 <avd> -Action Stop` waits until it has fully exited; starting it again before that can freeze it.
 
 ## Things that go wrong
 

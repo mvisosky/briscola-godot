@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "बंद करें"
+
+msgid "UI_ON"
+msgstr "चालू"
+
+msgid "UI_OFF"
+msgstr "बंद"
+
+msgid "UI_ON_LOWER"
+msgstr "चालू"
+
+msgid "UI_OFF_LOWER"
+msgstr "बंद"
+
+msgid "UI_MAIN_MENU"
+msgstr "मुख्य मेनू"
+
+msgid "UI_YOU"
+msgstr "आप"
+
+msgid "UI_US"
+msgstr "हम"
+
+msgid "UI_THEM"
+msgstr "वे"
+
+msgid "UI_YOUR_TEAM"
+msgstr "आपकी टीम"
+
+msgid "UI_OPPONENTS"
+msgstr "प्रतिद्वंद्वी"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "%s कठिनाई"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "आसान"
+
+msgid "DIFF_MEDIUM"
+msgstr "मध्यम"
+
+msgid "DIFF_HARD"
+msgstr "कठिन"
+
+msgid "DIFF_INSANE"
+msgstr "अत्यंत कठिन"
+
+msgid "MATCH_SINGLE"
+msgstr "एकल खेल"
+
+msgid "MATCH_BEST_OF"
+msgstr "%d में से सर्वश्रेष्ठ"
+
+msgid "MODE_1V1"
+msgstr "1 बनाम 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 बनाम 2  ·  जोड़ीदार"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 बनाम 2"
+
+msgid "STATS_LINE"
+msgstr "जीत %d  ·  हार %d  ·  ड्रॉ %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "क्लासिक इतालवी ताश का खेल"
+
+msgid "MENU_VS_PAIR"
+msgstr "बनाम %s और %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "जोड़ीदार: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "कैसे खेलें"
+
+msgid "MENU_CARD_DECKS"
+msgstr "ताश की गड्डियाँ"
+
+msgid "MENU_OPTIONS"
+msgstr "विकल्प"
+
+msgid "MENU_QUIT"
+msgstr "बाहर निकलें"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "शुरू करने के लिए कठिनाई चुनें"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "शुरू करने के लिए कठिनाई चुनें   ·   Tab 1v1 / 2v2   ·   B मैच लंबाई   ·   D गड्डियाँ   ·   O विकल्प   ·   F11 फुलस्क्रीन   ·   M ध्वनि   ·   N संगीत"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "विकल्प"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "संगीत आवाज़"
+
+msgid "OPT_SFX_VOL"
+msgstr "ध्वनि प्रभाव"
+
+msgid "OPT_LANGUAGE"
+msgstr "भाषा"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "भाषा चुनें"
+
+msgid "OPT_LANG_AUTO"
+msgstr "स्वतः (सिस्टम)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "स्वतः (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "ध्वनि म्यूट है"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "ध्वनि म्यूट है (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "संगीत बंद है"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "संगीत बंद है (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "विंडो आकार"
+
+msgid "OPT_FULLSCREEN"
+msgstr "फुलस्क्रीन"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "एडिटर एम्बेडेड प्रीव्यू रीसाइज़ और फुलस्क्रीन को लॉक करता है"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "पत्ते ट्रैकर"
+
+msgid "OPT_QUIPS"
+msgstr "प्रतिद्वंद्वी टिप्पणियाँ"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "पत्ते का मान दिखाएँ"
+
+msgid "OPT_CARD_DECK"
+msgstr "ताश की गड्डी"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "सभी गड्डी शैलियाँ"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "बंद करने के लिए बाहर टैप करें"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "ऊपर / नीचे चुनें   ·   बाएँ / दाएँ बदलें   ·   Esc बंद करें"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "ताश की गड्डी शैलियाँ"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "सभी"
+
+msgid "DECKS_TIP_ALL"
+msgstr "सभी गड्डी शैलियाँ"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "मूल इन-हाउस गड्डी"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "इतालवी चिह्न वाली गड्डियाँ"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "स्पैनिश चिह्न वाली गड्डियाँ"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "फ़्रांसीसी चिह्न वाली गड्डियाँ"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "जर्मन चिह्न वाली गड्डियाँ"
+
+msgid "DECK_SELECTED"
+msgstr "चयनित"
+
+msgid "DECK_USE"
+msgstr "चुनें"
+
+msgid "DECK_VIEW_40"
+msgstr "40 देखें"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "सक्रिय"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "सक्रिय"
+
+msgid "DECKS_BACK_MENU"
+msgstr "मेनू पर लौटें"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "%d शैली देखने के लिए स्क्रॉलबार खींचें, व्हील घुमाएँ या ऊपर/नीचे दबाएँ"
+msgstr[1] "सभी %d शैलियाँ देखने के लिए स्क्रॉलबार खींचें, व्हील घुमाएँ या ऊपर/नीचे दबाएँ"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  सभी 40 पत्ते  ·  बाएँ / दाएँ गड्डी बदलें  ·  पृष्ठभूमि पर क्लिक करें या Esc से बंद करें"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "मूल गड्डी: फ्रेम किया चर्मपत्र, लॉरेल इक्के और पूर्ण-आकार पुनर्जागरण चित्र"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "गरुड़ वाले क्लासिक नेपोलिटन देनारी, वुडकट चिह्न और पूर्ण-आकार चित्र"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "पारंपरिक दोहरे सिर वाले चित्र, मुकुटधारी गरुड़ देनारी और बंधे हुए चिह्न"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "वेनिस के दोहरे सिर वाले चित्र, रिबन वाले इक्के और मुड़ी हुई तलवारें"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "प्रामाणिक बर्गामो दोहरे चित्र, Vincerai इक्का और क्रॉस किए डंडे"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "पारंपरिक ब्रेशिया पूर्ण-आकार आकृतियाँ, राजसी प्याले और मुड़ी तलवारें"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "क्लासिक ट्रेंटिनो पूर्ण-आकार चित्र, क्रमांकित चिह्न और चित्रित इक्के"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "शीर्षक वाले एड्रियाटिक दोहरे चित्र, इक्कों पर कहावतें और क्रमांकित चिह्न"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "बोलोनिया के दोहरे सिर वाले चित्र, गुंथी तलवारें और अलंकृत इक्के"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "पारंपरिक सार्डिनिया पूर्ण-आकार चित्र, क्रमांकित कोने और क्लासिक विग्नेट"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "दोहरे सिर वाले चित्रों और पारंपरिक चिह्नों वाली उत्तर-पश्चिमी इतालवी फ़्रांसीसी गड्डी"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "प्याले"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "सिक्के"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "तलवारें"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "डंडे"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "हुकुम"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "चिड़ी"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "ईंट"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "पान"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "घंटियाँ"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "पत्ते"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "शाहबलूत"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "इक्का"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "इतालवी"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "फ़्रांसीसी चिह्न वाली"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "जर्मन चिह्न वाली"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "कैसे खेलें"
+
+msgid "RULES_TITLE_2V2"
+msgstr "कैसे खेलें  ·  2 बनाम 2"
+
+msgid "RULE_1V1_1"
+msgstr "ब्रिस्कोला चार रंगों की 40 पत्तों वाली %s गड्डी से खेली जाती है: %s (%s), %s (%s), %s (%s) और %s (%s)।"
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "ब्रिस्कोला चार रंगों की 40 पत्तों वाली %s गड्डी से खेली जाती है: %s, %s, %s और %s।"
+
+msgid "RULE_1V1_2"
+msgstr "हर खिलाड़ी के हाथ में 3 पत्ते होते हैं। एक पत्ता गड्डी के नीचे सीधा रखा जाता है—उसका रंग पूरे खेल के लिए हुकुम (briscola) होता है।"
+
+msgid "RULE_1V1_3"
+msgstr "उसी रंग का पत्ता चलना ज़रूरी नहीं है। सबसे बड़ा ब्रिस्कोला चाल जीतता है; यदि कोई ब्रिस्कोला न चले, तो शुरुआती रंग का सबसे बड़ा पत्ता जीतता है।"
+
+msgid "RULE_1V1_4"
+msgstr "पत्तों की ताक़त, सबसे बड़े से: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2।"
+
+msgid "RULE_1V1_5"
+msgstr "अंक: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2। बाकी पत्तों के कोई अंक नहीं। गड्डी में कुल 120 अंक होते हैं।"
+
+msgid "RULE_1V1_6"
+msgstr "चाल जीतने वाला पहले पत्ता उठाता है और अगली चाल शुरू करता है। खुला ब्रिस्कोला सबसे अंत में उठाया जाता है।"
+
+msgid "RULE_1V1_7"
+msgstr "सभी पत्ते खेले जाने पर 61 या अधिक अंक वाला खिलाड़ी जीतता है। 60–60 पर खेल ड्रॉ होता है।"
+
+msgid "RULE_2V2_1"
+msgstr "दो-दो खिलाड़ियों की दो टीमों में चार खिलाड़ी। आपका जोड़ीदार सामने बैठता है और प्रतिद्वंद्वी बाएँ-दाएँ। बारी दाईं ओर चलती है।"
+
+msgid "RULE_2V2_2"
+msgstr "हर खिलाड़ी 40 पत्तों वाली %s गड्डी (%s, %s, %s, %s) से 3 पत्ते रखता है। एक पत्ता गड्डी के नीचे ब्रिस्कोला (ट्रंप) के रूप में खुला रहता है।"
+
+msgid "RULE_2V2_3"
+msgstr "उसी रंग का पत्ता चलना ज़रूरी नहीं है। सबसे बड़ा ब्रिस्कोला चाल जीतता है; बिना ब्रिस्कोला के शुरुआती रंग का सबसे बड़ा पत्ता जीतता है।"
+
+msgid "RULE_2V2_4"
+msgstr "ताक़त का क्रम: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2। अंक: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2।"
+
+msgid "RULE_2V2_5"
+msgstr "चाल जीतने वाला पहले पत्ता उठाता है, फिर बारी-बारी बाकी, और वही अगली चाल चलता है। जोड़ीदार अंक जोड़ते हैं: 120 में से 61+ अंक वाली टीम जीतती है।"
+
+msgid "RULE_2V2_6"
+msgstr "टेबल टॉक: अपनी बारी पर T दबाएँ (या जोड़ीदार से बात करें) और अपने पत्तों का संकेत दें, अंक डालने को कहें (\"Caricami!\") या छोटा पत्ता माँगें (\"Liscio\")। केवल सच्चे संकेत ही उपलब्ध होते हैं।"
+
+msgid "RULE_2V2_7"
+msgstr "बातचीत खुली होती है: प्रतिद्वंद्वियों सहित सब सुनते हैं और कंप्यूटर खिलाड़ी भी अपने जोड़ीदार से बात करते हैं। बताए गए ट्रंप खेले जाने तक खिलाड़ी के नाम के नीचे दिखते हैं।"
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "पत्ते ट्रैकर"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "पत्तों के अंक"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "ट्रैकर के लिए टैप करें"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "सबसे मजबूत पहले"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "कुल 120  ·  जीत के लिए 61"
+
+msgid "TRACKER_HEADER"
+msgstr "पत्ते ट्रैकर"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "छिपाने के लिए टैप करें"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C से छिपाएँ"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d अंक  ·  %d %s अभी बाहर"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "अभी बाहर"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "हाथ में"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "खेले गए"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "मेनू"
+
+msgid "PLAY_TALK_BTN"
+msgstr "जोड़ीदार से बात करें"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "आपका जोड़ीदार"
+
+msgid "PLAY_OPPONENT"
+msgstr "प्रतिद्वंद्वी"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "ब्रिस्कोला"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "मैच"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  खेल %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "आपकी चालें"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "%s की चालें"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d अंक"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d अंक)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d अंक · ब्रिस्कोला"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d पत्ता"
+msgstr[1] "%d पत्ते"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "फेंट रहे हैं..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "पत्ते बाँट रहे हैं..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "आपकी शुरुआत — एक पत्ता चुनें"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "आपकी बारी — %s के पत्ते का जवाब दें"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "आपकी बारी — एक पत्ता चुनें"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s सोच रहे हैं"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "%s%s%s खेलें"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "ब्रिस्कोला: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "ब्रिस्कोला: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "आपने चाल जीती"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "आपने चाल जीती  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s ने चाल जीती"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s ने चाल जीती  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "गड्डी खत्म — अंतिम तीन पत्ते!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "पास है %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "खेलने के लिए पत्ते पर टैप करें   ·   तेज़ करने के लिए टेबल दबाए रखें"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T बातचीत"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "म्यूट"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "अनम्यूट"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "पत्ते पर क्लिक करें या 1–3 दबाएँ%s   ·   तेज़ करने को Space दबाए रखें   ·   M ध्वनि %s   ·   N संगीत   ·   Q टिप्पणियाँ %s   ·   C ट्रैकर"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "रुका हुआ"
+
+msgid "PAUSE_RESUME"
+msgstr "जारी रखें"
+
+msgid "PROMPT_YOU_61"
+msgstr "आप 61 तक पहुँच गए — खेल आपका है!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s ने 61 अंक पाए और जीत गए"
+
+msgid "PROMPT_TEAM_61"
+msgstr "आपकी टीम 61 तक पहुँच गई — जीत आपकी है!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s और %s ने 61 अंक पाए और जीत गए"
+
+msgid "PROMPT_QUESTION"
+msgstr "खेल अभी समाप्त करें, या अंतिम स्कोर के लिए बाकी पत्ते भी खेलें?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: अभी समाप्त करें   ·   P: पूरा खेलें"
+
+msgid "PROMPT_END_NOW"
+msgstr "अभी समाप्त करें"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "पूरा खेलें"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "टेबल टॉक"
+
+msgid "TALK_SUBHEADER"
+msgstr "सब सुनते हैं"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "ब्रिस्कोला"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (ब्रिस्कोला)"
+
+msgid "TALK_SAY_ACE"
+msgstr "मेरे पास %s di %s है!"
+
+msgid "TALK_SAY_THREE"
+msgstr "मेरे पास Tre di %s है!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "मेरे पास ब्रिस्कोला है।"
+
+msgid "TALK_SAY_NONE"
+msgstr "मेरे पास कोई ब्रिस्कोला नहीं।"
+
+msgid "TALK_SAY_CARICO"
+msgstr "मेरे पास एक carico है।"
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! बड़े अंक डालो!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! छोटा पत्ता चलो।"
+
+msgid "TALK_MENU_ACE"
+msgstr "मेरे पास %s di %s है"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "मेरे पास Tre di %s है"
+
+msgid "TALK_DESC_THREE"
+msgstr "%s की तिक्की"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "मेरे पास ब्रिस्कोला है"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "कम से कम एक ट्रंप"
+
+msgid "TALK_MENU_NONE"
+msgstr "कोई ब्रिस्कोला नहीं"
+
+msgid "TALK_DESC_NONE"
+msgstr "हाथ में कोई ट्रंप नहीं"
+
+msgid "TALK_MENU_CARICO"
+msgstr "मेरे पास carico है"
+
+msgid "TALK_DESC_CARICO"
+msgstr "साधारण %s या तिक्की"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! अंक डालो!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "चाल हमारी है: अंक जोड़ो"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! छोटा चलो"
+
+msgid "TALK_DESC_LOW"
+msgstr "इस चाल में अंक मत गँवाओ"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "आप जीत गए!"
+
+msgid "RES_TEAM_WINS"
+msgstr "आपकी टीम जीत गई!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s जीत गए"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s जीत गए"
+
+msgid "RES_DRAW"
+msgstr "ड्रॉ — दोनों के 60 अंक"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "आपने मैच जीत लिया!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "आपकी टीम ने मैच जीत लिया!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s ने मैच जीत लिया"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s ने मैच जीत लिया"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "आप और %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "जल्दी समाप्त — %d पत्ता बिना खेले रहा"
+msgstr[1] "जल्दी समाप्त — %d पत्ते बिना खेले रहे"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  खेल %d   ·   मैच:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "आपके अंक वाले पत्ते"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "आपकी टीम के अंक वाले पत्ते"
+
+msgid "RES_OPP_COUNTING"
+msgstr "%s के अंक वाले पत्ते"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d अंक  ·  %d पत्ता लिया"
+msgstr[1] "%d अंक  ·  %d पत्ते लिए"
+
+msgid "RES_NO_COUNTING"
+msgstr "कोई अंक वाला पत्ता नहीं"
+
+msgid "RES_NEXT_GAME"
+msgstr "अगला खेल"
+
+msgid "RES_NEW_MATCH"
+msgstr "नया मैच"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "फिर से खेलें"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "ज़्यादातर अंदाज़े से खेलती हैं"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "समझदारी और सधे पत्ते खेलते हैं"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "हर खेले गए पत्ते का हिसाब रखते हैं"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "आपकी हर चाल भाँप लेते हैं"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... मेरा मतलब, खेलो!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "आओ, Nonna के पास बैठो।"
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "ओह! Grazie, caro।"
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "इन्हें Nonna रख लेगी।"
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "शाबाश, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "अरे वाह, बिल्कुल मुझ पर गए हो।"
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "माफ़ करना, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna में अब भी दम है!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! अब कुछ खा लो।"
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, चलो खेलें!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "पत्ते बाँटो, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "सीधे मेरी ढेरी में!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "अरे, नौसिखिए की किस्मत।"
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "हा! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "एस्प्रेसो तुम्हारी तरफ़ से!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "ऊँह! किस्मत के पत्ते।"
+
+msgid "QUIP_HARD_START_1"
+msgstr "क्या हम शुरू करें?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "संभावनाओं का एक बढ़िया खेल।"
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "बिल्कुल गणना के अनुसार।"
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "सटीक।"
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "हम्म। अप्रत्याशित।"
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "दिलचस्प चुनाव।"
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola। मामूली बात।"
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, निस्संदेह।"
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "संभावना तैयार खिलाड़ी का साथ देती है।"
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "एक सांख्यिकीय अपवाद।"
+
+msgid "QUIP_INSANE_START_1"
+msgstr "मैं तुम्हारे पत्ते पहले ही जानता हूँ।"
+
+msgid "QUIP_INSANE_START_2"
+msgstr "शुरू करें, मेरे दोस्त?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso।"
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "कितना अनुमानित।"
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...जब तक चले, मज़ा ले लो।"
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "तुम्हारे लिए एक दुर्लभ तोहफ़ा।"
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente।"
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "क्या ब्रिस्कोला भूल गए?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "जैसा पहले ही देख लिया था।"
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "असंभव!"

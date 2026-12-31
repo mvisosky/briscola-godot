@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Zavrieť"
+
+msgid "UI_ON"
+msgstr "Zap."
+
+msgid "UI_OFF"
+msgstr "Vyp."
+
+msgid "UI_ON_LOWER"
+msgstr "zap."
+
+msgid "UI_OFF_LOWER"
+msgstr "vyp."
+
+msgid "UI_MAIN_MENU"
+msgstr "Hlavná ponuka"
+
+msgid "UI_YOU"
+msgstr "Ty"
+
+msgid "UI_US"
+msgstr "My"
+
+msgid "UI_THEM"
+msgstr "Oni"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Tvoj tím"
+
+msgid "UI_OPPONENTS"
+msgstr "Súperi"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Obtiažnosť: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Ľahká"
+
+msgid "DIFF_MEDIUM"
+msgstr "Stredná"
+
+msgid "DIFF_HARD"
+msgstr "Ťažká"
+
+msgid "DIFF_INSANE"
+msgstr "Šialená"
+
+msgid "MATCH_SINGLE"
+msgstr "Jedna hra"
+
+msgid "MATCH_BEST_OF"
+msgstr "Na %d hier"
+
+msgid "MODE_1V1"
+msgstr "1 na 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 na 2  ·  dvojice"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 na 2"
+
+msgid "STATS_LINE"
+msgstr "Výhry %d  ·  Prehry %d  ·  Remízy %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klasická talianska kartová hra"
+
+msgid "MENU_VS_PAIR"
+msgstr "proti %s a %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Ako hrať"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Balíčky kariet"
+
+msgid "MENU_OPTIONS"
+msgstr "Možnosti"
+
+msgid "MENU_QUIT"
+msgstr "Ukončiť"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Ťuknutím na obtiažnosť začni hrať"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Vyber obtiažnosť   ·   Tab 1 na 1 / 2 na 2   ·   B dĺžka zápasu   ·   D balíčky   ·   O možnosti   ·   F11 celá obrazovka   ·   M zvuk   ·   N hudba"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Možnosti"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Hlasitosť hudby"
+
+msgid "OPT_SFX_VOL"
+msgstr "Zvukové efekty"
+
+msgid "OPT_LANGUAGE"
+msgstr "Jazyk"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Vybrať jazyk"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automaticky (Systém)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Zvuk je stlmený"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Zvuk je stlmený (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Hudba je vypnutá"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Hudba je vypnutá (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Veľkosť okna"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Celá obrazovka"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Vstavaný náhľad editora blokuje zmenu veľkosti a celú obrazovku — vypni 'Embed Game on Next Play' alebo spusti samostatne"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Prehľad kariet"
+
+msgid "OPT_QUIPS"
+msgstr "Hlášky súperov"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Popis hodnoty karty"
+
+msgid "OPT_CARD_DECK"
+msgstr "Balíček kariet"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Všetky balíčky"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Ťuknutím mimo okna zavri"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Hore / Dole výber   ·   Vľavo / Vpravo zmena   ·   Esc zavrieť"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Štýly kartových balíčkov"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Všetky"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Všetky štýly balíčkov"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Pôvodný domáci balíček"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Balíčky s talianskymi farbami"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Balíčky so španielskymi farbami"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Balíčky s francúzskymi farbami"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Balíčky s nemeckými farbami"
+
+msgid "DECK_SELECTED"
+msgstr "Vybrané"
+
+msgid "DECK_USE"
+msgstr "Použiť"
+
+msgid "DECK_VIEW_40"
+msgstr "Zobraziť 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTÍVNY"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktívny"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Späť do ponuky"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Posuvníkom, kolieskom alebo Hore/Dole prezri %d štýl"
+msgstr[1] "Posuvníkom, kolieskom alebo Hore/Dole prezri %d štýly"
+msgstr[2] "Posuvníkom, kolieskom alebo Hore/Dole prezri všetkých %d štýlov"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Všetkých 40 kariet  ·  Vľavo / Vpravo prepnúť balíček  ·  Kliknutie na pozadie alebo Esc zavrie"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Domáci balíček: zdobený pergamen, vavrínové Esá a celopostavové renesančné figúry"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klasické neapolské Denari s orlom, drevorytové znaky a celopostavové figúry"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Tradičné dvojhlavé figúry, Denari s korunovaným orlom a páskované znaky"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Benátske dvojhlavé figúry, Esá so stuhami a zahnuté meče"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autentické dvojhlavé figúry z Bergama, Eso Vincerai a skrížené palice"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Tradičné celopostavové figúry z Brescie, heraldické Poháre a zahnuté Meče"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasické celopostavové figúry z Tridentu, číslované karty a maľované Esá"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Jadranské dvojhlavé figúry s titulmi, príslovia na Esách a číslované znaky"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Dvojhlavé bolonské figúry, prepletené Meče a zdobené Esá"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Tradičné sardínske celopostavové figúry, číslované rohy a klasické vinety"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Severozápadný taliansky balíček francúzskych farieb s dvojhlavými figúrami a klasickými znakmi"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Poháre"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Mince"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Meče"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Palice"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Piky"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Kríže"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Kára"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Srdcia"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Gule"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Listy"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Žalude"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Eso"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "taliansky"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "francúzsky"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "nemecký"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Ako hrať"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Ako hrať  ·  2 na 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola sa hrá so 40-kartovým balíčkom (%s) v štyroch farbách: %s (%s), %s (%s), %s (%s) a %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola sa hrá so 40-kartovým balíčkom (%s) v štyroch farbách: %s, %s, %s a %s."
+
+msgid "RULE_1V1_2"
+msgstr "Každý hráč má 3 karty. Jedna karta leží lícom nahor pod balíčkom — jej farba je briscola (tromf) na celú hru."
+
+msgid "RULE_1V1_3"
+msgstr "Nemusíš ctiť farbu. Zdvih berie najvyššia briscola; ak nebola zahraná briscola, berie najvyššia karta vynesenej farby."
+
+msgid "RULE_1V1_4"
+msgstr "Sila kariet od najsilnejšej: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Body: %s 11, 3 = 10, %s 4, %s 3, %s 2. Ostatné karty nemajú žiadne body. V balíčku je spolu 120 bodov."
+
+msgid "RULE_1V1_6"
+msgstr "Víťaz zdvihu ťahá prvý a vynáša do ďalšieho zdvihu. Otočená briscola sa ťahá ako posledná karta."
+
+msgid "RULE_1V1_7"
+msgstr "Po odohraní všetkých kariet vyhráva hráč so 61 alebo viac bodmi. 60 na oboch stranách je remíza."
+
+msgid "RULE_2V2_1"
+msgstr "Štyria hráči v dvoch dvojiciach. Tvoj partner sedí oproti tebe, súperi naľavo a napravo. Hrá sa doprava."
+
+msgid "RULE_2V2_2"
+msgstr "Každý hráč drží 3 karty zo 40-kartového balíčka (%s: %s, %s, %s, %s). Jedna karta sa otočí pod balíček ako briscola (tromf)."
+
+msgid "RULE_2V2_3"
+msgstr "Nemusíš ctiť farbu. Zdvih berie najvyššia briscola; bez briscoly berie najvyššia karta vynesenej farby."
+
+msgid "RULE_2V2_4"
+msgstr "Sila od najsilnejšej: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Body: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Víťaz zdvihu ťahá prvý, potom ostatní po rade, a vynáša ďalší zdvih. Partneri sčítavajú body: vyhráva tím s aspoň 61 zo 120 bodov."
+
+msgid "RULE_2V2_6"
+msgstr "Hlásenia pri stole: na svojom ťahu stlač T (alebo Povedz partnerovi) a daj partnerovi správu o kartách, požiadaj o body (\"Caricami!\") alebo nízku kartu (\"Liscio\"). Ponúkajú sa len pravdivé hlásenia."
+
+msgid "RULE_2V2_7"
+msgstr "Hovorí sa nahlas: počujú to všetci vrátane súperov a počítačoví hráči tiež hlásia. Oznámené tromfy ostávajú viditeľné pod menom hráča, kým ich nezahrá."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Prehľad kariet"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "BODY KARIET"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Ťukni pre prehľad"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "od najsilnejšej"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 spolu  ·  61 na výhru"
+
+msgid "TRACKER_HEADER"
+msgstr "PREHĽAD KARIET"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Ťuknutím skry"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C skryje"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d b.  ·  %d %s v hre"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "v hre"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "v ruke"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "odohrané"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Povedz partnerovi"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Tvoj partner"
+
+msgid "PLAY_OPPONENT"
+msgstr "Súper"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "ZÁPAS"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  hra %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Tvoje zdvihy"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Zdvihy: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d b."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d b.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d b. · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d karta"
+msgstr[1] "%d karty"
+msgstr[2] "%d kariet"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Miešanie..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Rozdávanie..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Tvoj výnos — vyber kartu"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Si na ťahu — odpovedz na kartu: %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Si na ťahu — vyber kartu"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s premýšľa"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Zahrať %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Berieš zdvih"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Berieš zdvih  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s berie zdvih"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s berie zdvih  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Balíček je prázdny — posledné tri karty!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "drží %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Ťuknutím zahraj kartu   ·   Podržaním stola zrýchli"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T hlásenie"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "stlmí"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "zapne"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klikni na kartu alebo stlač 1–3%s   ·   podrž Medzerník na zrýchlenie   ·   M %s zvuk   ·   N hudba   ·   Q hlášky %s   ·   C prehľad"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pozastavené"
+
+msgid "PAUSE_RESUME"
+msgstr "Pokračovať"
+
+msgid "PROMPT_YOU_61"
+msgstr "Máš 61 bodov — hra je tvoja!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s dosahuje 61 bodov a vyhráva"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Tvoj tím má 61 bodov — hra je vaša!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s a %s dosahujú 61 bodov a vyhrávajú"
+
+msgid "PROMPT_QUESTION"
+msgstr "Ukončiť hru hneď, alebo dohrať zvyšné karty pre konečné skóre?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: ukončiť hneď   ·   P: dohrať do konca"
+
+msgid "PROMPT_END_NOW"
+msgstr "Ukončiť hneď"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Dohrať do konca"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "HLÁSENIA PRI STOLE"
+
+msgid "TALK_SUBHEADER"
+msgstr "všetci to počujú"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "tromfy"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Mám %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Mám Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Mám briscoly."
+
+msgid "TALK_SAY_NONE"
+msgstr "Nemám žiadnu briscolu."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Držím carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Prilož body!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Hraj nízko."
+
+msgid "TALK_MENU_ACE"
+msgstr "Mám %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Mám Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Trojka (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Mám briscoly"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "aspoň jeden tromf"
+
+msgid "TALK_MENU_NONE"
+msgstr "Žiadne briscoly"
+
+msgid "TALK_DESC_NONE"
+msgstr "v ruke žiadny tromf"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Držím carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "netromfové %s alebo Trojka"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Prilož body!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "zdvih je náš: pridaj body"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Hraj nízko"
+
+msgid "TALK_DESC_LOW"
+msgstr "nemíňaj body na tento zdvih"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Vyhrávaš!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Tvoj tím vyhráva!"
+
+msgid "RES_OPP_WINS"
+msgstr "Vyhráva %s"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "Vyhrávajú %s"
+
+msgid "RES_DRAW"
+msgstr "Remíza — 60 na oboch stranách"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Vyhrávaš zápas!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Tvoj tím vyhráva zápas!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s vyhráva zápas"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s vyhrávajú zápas"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Ty a %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Ukončené predčasne — zostala %d neodohraná karta"
+msgstr[1] "Ukončené predčasne — zostali %d neodohrané karty"
+msgstr[2] "Ukončené predčasne — zostalo %d neodohraných kariet"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  hra %d   ·   Zápas:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Tvoje bodované karty"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Bodované karty tímu"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Bodované karty: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d b.  ·  %d získaná karta"
+msgstr[1] "%d b.  ·  %d získané karty"
+msgstr[2] "%d b.  ·  %d získaných kariet"
+
+msgid "RES_NO_COUNTING"
+msgstr "Žiadne bodované karty"
+
+msgid "RES_NEXT_GAME"
+msgstr "Ďalšia hra"
+
+msgid "RES_NEW_MATCH"
+msgstr "Nový zápas"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Hrať znova"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Hrá prevažne náhodne"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Hrá rozumne a spoľahlivo"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Počíta každú zahranú kartu"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Číta každý tvoj ťah"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... teda, hraj!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Poď, sadni si k Nonne."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ó! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Toto si Nonna nechá."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ach, si celý po mne."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Prepáč, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna na to stále má!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! A teraz niečo zjedz."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, poďme hrať!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Rozdávaj, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "A šup na kôpku!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, šťastie začiatočníka."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Espresso platíš ty!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Šťastné karty."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Môžeme začať?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Jemná hra pravdepodobnosti."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Podľa výpočtov."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Presne tak."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Nečakané."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Zaujímavá voľba."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementárne."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, samozrejme."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Pravdepodobnosť praje pripraveným."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Štatistická anomália."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Už poznám tvoje karty."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Začneme, priateľu?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Aké predvídateľné."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Uži si to, kým môžeš."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Vzácna odmena pre teba."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Zabudol si na briscolu?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Ako som predvídal."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Nemožné!"

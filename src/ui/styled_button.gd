@@ -46,8 +46,8 @@ var disabled_btn: bool = false:
 		if disabled_btn != v:
 			disabled_btn = v
 			queue_redraw()
-## Portrait phone layouts: shrink label / sub so they never spill outside the button.
-var fit_text: bool = false
+## Shrink label / sub so translated or long text never spills outside the button.
+var fit_text: bool = true
 ## Optional small right-aligned text on the label row of a portrait-icon button (e.g. a win/loss record).
 var corner_text: String = "":
 	set(v):
@@ -59,6 +59,10 @@ var corner_size: int = 20
 var _hover: float = 0.0
 var _hovered_now: bool = false
 var _pressed_inside: bool = false
+
+
+func _init() -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_LTR
 
 
 func _ready() -> void:
@@ -106,8 +110,8 @@ func _gui_input(event: InputEvent) -> void:
 		elif _pressed_inside:
 			_pressed_inside = false
 			if Rect2(Vector2(-8, -8), size + Vector2(16, 16)).has_point(event.position):
-				clicked.emit()
 				accept_event()
+				clicked.emit()
 	elif event is InputEventScreenTouch:
 		if event.pressed:
 			_pressed_inside = true
@@ -117,8 +121,8 @@ func _gui_input(event: InputEvent) -> void:
 			_pressed_inside = false
 			_hovered_now = false
 			if Rect2(Vector2(-10, -10), size + Vector2(20, 20)).has_point(event.position):
-				clicked.emit()
 				accept_event()
+				clicked.emit()
 
 
 func _draw() -> void:
@@ -135,71 +139,75 @@ func _draw() -> void:
 	DrawUtils.draw_round_rect_fill(self, r, 10.0, fill)
 	DrawUtils.draw_round_rect_line(self, Rect2(r.position + Vector2(1, 1), r.size - Vector2(2, 2)), 9.0, Color(0.95, 0.78, 0.35, 0.6 + h * 0.4), 2.0)
 
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
+	var dir := DrawUtils.text_dir()
 	var th: float = font.get_height(font_size)
 	if portrait_node != null:
 		var tx: float = icon_w + 20.0
 		var tw: float = size.x - icon_w - 28.0
-		var sh: float = font.get_height(sub_size) if not sub.is_empty() else 0.0
-		var nh: float = 0.0
-		var note_lines: PackedStringArray = []
-		if not note.is_empty():
-			note_lines = _wrap_text(font, note, note_size, tw)
-			nh = float(note_lines.size()) * font.get_height(note_size)
-		var top_y: float = y_off + (size.y - th - sh - nh) * 0.5
-		_draw_left_text(font, label, Vector2(tx, top_y), font_size, CREAM, true)
+		var lbl_max_w: float = tw
 		if not corner_text.is_empty():
-			var c_y: float = top_y + (th - font.get_height(corner_size)) * 0.5 + font.get_ascent(corner_size)
-			draw_string(font, Vector2(tx, c_y), corner_text, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 18.0 - tx, corner_size, Color(0.86, 0.90, 0.84, 0.9))
+			var c_w: float = font.get_string_size(corner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, corner_size).x
+			lbl_max_w = maxf(60.0, tw - c_w - 10.0)
+		var lbl_sz: int = DrawUtils.fit_font_size(font, label, font_size, lbl_max_w, 14) if fit_text else font_size
+		var sub_sz: int = DrawUtils.fit_font_size(font, sub, sub_size, tw, 12) if (fit_text and not sub.is_empty()) else sub_size
+		var n_sz: int = note_size
+		var lh_lbl: float = font.get_height(lbl_sz)
+		var lh_sub: float = font.get_height(sub_sz) if not sub.is_empty() else 0.0
+		var nh: float = DrawUtils.measure_wrapped(font, note, n_sz, tw, 2).y if not note.is_empty() else 0.0
+		# Step down note size slightly if a 2-line wrap would crowd the bottom border.
+		while n_sz > 10 and not note.is_empty() and (lh_lbl + lh_sub + nh) > size.y - 12.0:
+			n_sz -= 1
+			nh = DrawUtils.measure_wrapped(font, note, n_sz, tw, 2).y
+		var total_h: float = lh_lbl + lh_sub + nh
+		var top_y: float = y_off + maxf(4.0, (size.y - total_h) * 0.5)
+		_draw_left_text(font, label, Vector2(tx, top_y), lbl_sz, CREAM, true)
+		if not corner_text.is_empty():
+			var c_sz: int = DrawUtils.fit_font_size(font, corner_text, corner_size, tw * 0.65, 13)
+			var c_y: float = top_y + (lh_lbl - font.get_height(c_sz)) * 0.5 + font.get_ascent(c_sz)
+			draw_string(font, Vector2(tx, c_y), corner_text, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 18.0 - tx, c_sz, Color(0.86, 0.90, 0.84, 0.9), DrawUtils.TEXT_JST, dir)
 		if not sub.is_empty():
-			var sub_sz: int = DrawUtils.fit_font_size(font, sub, sub_size, tw, 14) if fit_text else sub_size
-			_draw_left_text(font, sub, Vector2(tx, top_y + th + (sh - font.get_height(sub_sz)) * 0.5), sub_sz, GOLD, false)
-		if not note_lines.is_empty():
-			var ny: float = top_y + th + sh
-			var line_h: float = font.get_height(note_size)
-			for ln in note_lines:
-				_draw_left_text(font, ln, Vector2(tx, ny), note_size, Color(0.95, 0.85, 0.65, 0.85), false)
-				ny += line_h
+			_draw_left_text(font, sub, Vector2(tx, top_y + lh_lbl), sub_sz, GOLD, false)
+		if not note.is_empty():
+			DrawUtils.draw_paragraph(self, font, n_sz, note, Vector2(tx, top_y + lh_lbl + lh_sub), tw, Color(0.95, 0.85, 0.65, 0.85), HORIZONTAL_ALIGNMENT_LEFT, false, 2)
 	elif not sub.is_empty():
 		var sh: float = font.get_height(sub_size)
 		var top_y: float = y_off + (size.y - th - sh) * 0.5
-		DrawUtils.draw_text_centered(self, font, font_size, label, Rect2(0, top_y, size.x, th), CREAM, true)
-		DrawUtils.draw_text_centered(self, font, sub_size, sub, Rect2(0, top_y + th, size.x, sh), Color(0.95, 0.85, 0.65, 0.9))
+		var lbl_sz2: int = DrawUtils.fit_font_size(font, label, font_size, size.x - 16.0, 12) if fit_text else font_size
+		var sub_sz2: int = DrawUtils.fit_font_size(font, sub, sub_size, size.x - 16.0, 11) if fit_text else sub_size
+		DrawUtils.draw_text_centered(self, font, lbl_sz2, label, Rect2(0, top_y, size.x, th), CREAM, true)
+		DrawUtils.draw_text_centered(self, font, sub_sz2, sub, Rect2(0, top_y + th, size.x, sh), Color(0.95, 0.85, 0.65, 0.9))
 	elif not flag_code.is_empty():
 		var fh: float = clampf(size.y * 0.54, 15.0, 22.0)
 		var fw: float = roundf(fh * 1.5)
 		var gap: float = 8.0
-		var txt_sz: Vector2 = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		var lbl_sz3: int = DrawUtils.fit_font_size(font, label, font_size, size.x - fw - gap - 16.0, 12) if (fit_text and not label.is_empty()) else font_size
+		var txt_sz: Vector2 = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, lbl_sz3)
 		var total_w: float = fw + (gap + txt_sz.x if not label.is_empty() else 0.0)
 		var start_x: float = r.position.x + (r.size.x - total_w) * 0.5
 		var fy: float = r.position.y + (r.size.y - fh) * 0.5
 		DrawUtils.draw_flag(self, flag_code, Rect2(start_x, fy, fw, fh))
 		if not label.is_empty():
-			var ty: float = r.position.y + (r.size.y - th) * 0.5
-			_draw_left_text(font, label, Vector2(start_x + fw + gap, ty), font_size, CREAM, true)
+			var ty: float = r.position.y + (r.size.y - font.get_height(lbl_sz3)) * 0.5
+			_draw_left_text(font, label, Vector2(start_x + fw + gap, ty), lbl_sz3, CREAM, true)
 	else:
-		var lbl_sz: int = DrawUtils.fit_font_size(font, label, font_size, size.x - 16.0, 14) if fit_text else font_size
+		var lbl_sz: int = DrawUtils.fit_font_size(font, label, font_size, size.x - 16.0, 12) if fit_text else font_size
 		DrawUtils.draw_text_centered(self, font, lbl_sz, label, r, CREAM, true)
 
 
 func _draw_left_text(font: Font, text: String, pos: Vector2, sz: int, col: Color, shadow: bool) -> void:
+	var dir := DrawUtils.text_dir()
 	var base_y: float = pos.y + font.get_ascent(sz)
 	if shadow:
-		draw_string(font, Vector2(pos.x + 1.5, base_y + 1.5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(0, 0, 0, col.a * 0.55))
-	draw_string(font, Vector2(pos.x, base_y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
+		draw_string(font, Vector2(pos.x + 1.5, base_y + 1.5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(0, 0, 0, col.a * 0.55), DrawUtils.TEXT_JST, dir)
+	draw_string(font, Vector2(pos.x, base_y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col, DrawUtils.TEXT_JST, dir)
 
 
 static func _wrap_text(font: Font, text: String, sz: int, max_w: float) -> PackedStringArray:
-	var words := text.split(" ")
+	var para := DrawUtils._build_paragraph(font, text, sz, max_w)
 	var lines := PackedStringArray()
-	var cur := ""
-	for w in words:
-		var cand := w if cur.is_empty() else (cur + " " + w)
-		if font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x <= max_w or cur.is_empty():
-			cur = cand
-		else:
-			lines.append(cur)
-			cur = w
-	if not cur.is_empty():
-		lines.append(cur)
+	var cnt: int = para.get_line_count()
+	for i in range(cnt):
+		var rng: Vector2i = para.get_line_range(i)
+		lines.append(text.substr(rng.x, rng.y - rng.x).strip_edges())
 	return lines

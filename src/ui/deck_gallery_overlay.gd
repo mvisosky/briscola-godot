@@ -27,6 +27,10 @@ var _drag_last_y: float = 0.0
 var _drag_travel: float = 0.0 # finger travel of the current touch drag
 
 
+func _init() -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_LTR
+
+
 func _ready() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -37,6 +41,11 @@ func _ready() -> void:
 			queue_redraw()
 	)
 	AppSettings.deck_changed.connect(func(_id: String):
+		if is_open:
+			_build()
+			queue_redraw()
+	)
+	AppSettings.language_changed.connect(func(_loc: String):
 		if is_open:
 			_build()
 			queue_redraw()
@@ -109,16 +118,16 @@ func _build() -> void:
 		add_child(btn)
 		_buttons.append(btn)
 
-	make_btn.call("<", x, arrow_w, slate, func(): step_style(-1))
+	make_btn.call("\u2066<\u2069", x, arrow_w, slate, func(): step_style(-1))
 	x += arrow_w + gap
 	_label_rect = Rect2(x, y, lbl_w, h)
 	x += lbl_w + gap
-	make_btn.call(">", x, arrow_w, slate, func(): step_style(1))
+	make_btn.call("\u2066>\u2069", x, arrow_w, slate, func(): step_style(1))
 	x += arrow_w + gap
 
 	var is_active := (preview_style_id == DeckManager.current_id)
 	make_btn.call(
-		"Active" if is_active else "Use Deck",
+		Locales.t("DECK_ACTIVE_BTN") if is_active else Locales.t("DECK_USE"),
 		x,
 		use_w,
 		Color(0.16, 0.38, 0.20) if is_active else Color(0.18, 0.34, 0.44),
@@ -126,7 +135,7 @@ func _build() -> void:
 		is_active
 	)
 	x += use_w + gap
-	make_btn.call("Close", x, cls_w, Color(0.45, 0.07, 0.10), close)
+	make_btn.call(Locales.t("UI_CLOSE"), x, cls_w, Color(0.45, 0.07, 0.10), close)
 
 
 ## Phone portrait: two header rows (deck switcher, then Use Deck / Close) above a scrolling card grid.
@@ -153,20 +162,20 @@ func _build_portrait() -> void:
 		add_child(btn)
 		_buttons.append(btn)
 
-	make_btn.call("<", Rect2(16.0, y1, arrow_w, row_h), slate, func(): step_style(-1))
+	make_btn.call("\u2066<\u2069", Rect2(16.0, y1, arrow_w, row_h), slate, func(): step_style(-1))
 	_label_rect = Rect2(16.0 + arrow_w + gap, y1, w - 32.0 - 2.0 * (arrow_w + gap), row_h)
-	make_btn.call(">", Rect2(w - 16.0 - arrow_w, y1, arrow_w, row_h), slate, func(): step_style(1))
+	make_btn.call("\u2066>\u2069", Rect2(w - 16.0 - arrow_w, y1, arrow_w, row_h), slate, func(): step_style(1))
 
 	var half: float = (w - 32.0 - gap) * 0.5
 	var is_active := (preview_style_id == DeckManager.current_id)
 	make_btn.call(
-		"Active" if is_active else "Use Deck",
+		Locales.t("DECK_ACTIVE_BTN") if is_active else Locales.t("DECK_USE"),
 		Rect2(16.0, y2, half, row_h),
 		Color(0.16, 0.38, 0.20) if is_active else Color(0.18, 0.34, 0.44),
 		func(): AppSettings.set_deck(preview_style_id),
 		is_active
 	)
-	make_btn.call("Close", Rect2(16.0 + half + gap, y2, half, row_h), Color(0.45, 0.07, 0.10), close)
+	make_btn.call(Locales.t("UI_CLOSE"), Rect2(16.0 + half + gap, y2, half, row_h), Color(0.45, 0.07, 0.10), close)
 
 	var grid_top: float = y2 + row_h + 14.0
 	_pitch.x = floorf((w - 24.0) / float(P_COLS))
@@ -175,6 +184,7 @@ func _build_portrait() -> void:
 	var content_h: float = 8.0 * _pitch.y + 10.0
 
 	_grid_clip = Control.new()
+	_grid_clip.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_grid_clip.position = Vector2(0.0, grid_top)
 	_grid_clip.size = Vector2(w, h - grid_top)
 	_grid_clip.clip_contents = true
@@ -184,6 +194,7 @@ func _build_portrait() -> void:
 	_max_scroll = maxf(0.0, content_h - _grid_clip.size.y)
 	_scroll_y = clampf(_scroll_y, 0.0, _max_scroll)
 	_grid = Control.new()
+	_grid.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_grid.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_grid.position = Vector2(0.0, -_scroll_y)
 	_grid.size = Vector2(w, maxf(content_h, _grid_clip.size.y))
@@ -286,7 +297,7 @@ func _draw() -> void:
 		return
 	var ox: float = -LayoutMetrics.left
 	var oy: float = -LayoutMetrics.top
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	draw_rect(LayoutMetrics.dim_rect(size), Color(0.02, 0.09, 0.05, 0.98))
 
 	var st := DeckManager.get_style_info(preview_style_id)
@@ -320,5 +331,5 @@ func _draw() -> void:
 				var cy: float = 152.0 + float(s - 1) * 176.0 + oy
 				draw_texture_rect(tex, DeckManager.padded_card_rect(Rect2(cx - w * 0.5, cy - h * 0.5, w, h)), false)
 
-	var footer := "%s  —  All 40 cards  ·  Left / Right switch deck  ·  Click background or Esc closes" % st["name"]
-	DrawUtils.draw_text_centered(self, font, 17, footer, Rect2(640 + ox - 520, 768 + oy, 1040, 26), GOLD)
+	var footer := Locales.t("GALLERY_FOOTER") % st["name"]
+	DrawUtils.draw_text_fit(self, font, 17, footer, Rect2(640 + ox - 560, 768 + oy, 1120, 26), GOLD, false, 12)

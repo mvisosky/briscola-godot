@@ -62,25 +62,36 @@ static func say_text(kind: String, style_id: String, trump_suit: int = 0) -> Str
 	var ace_name: String = DeckStyles.rank_names(style_id)[0]
 	var suit_lbl: String = DeckStyles.suit_names(style_id)[trump_suit - 1] if trump_suit in [1, 2, 3, 4] else "briscola"
 	if kind == "ace":
-		return "I have the %s di %s!" % [ace_name, suit_lbl]
+		return Locales.t("TALK_SAY_ACE") % [ace_name, suit_lbl]
 	if kind == "three":
-		return "I have the Tre di %s!" % suit_lbl
-	return String(SAY.get(kind, ""))
+		return Locales.t("TALK_SAY_THREE") % suit_lbl
+	var key := "TALK_SAY_" + kind.to_upper()
+	var translated := Locales.t(key)
+	return String(SAY.get(kind, "")) if translated == key else translated
 
 
 static func menu_entry(kind: String, style_id: String, trump_suit: int = 0) -> Array:
 	var ace_name: String = DeckStyles.rank_names(style_id)[0]
 	var suit_lbl: String = DeckStyles.suit_names(style_id)[trump_suit - 1] if trump_suit in [1, 2, 3, 4] else "briscola"
-	var suit_en: String = DeckStyles.suit_names_en(style_id)[trump_suit - 1] if trump_suit in [1, 2, 3, 4] else "trumps"
-	var suit_desc := "%s (briscola)" % suit_en if trump_suit in [1, 2, 3, 4] else "trumps"
-	var ace_en := "Daus" if ace_name == "Daus" else "Ace"
+	var hide_gloss: bool = Locales.hide_suit_gloss()
+	var suit_gloss: String = DeckStyles.suit_names_gloss(style_id)[trump_suit - 1] if (trump_suit in [1, 2, 3, 4] and not hide_gloss) else ""
+	var suit_desc: String = (Locales.t("TALK_SUIT_TRUMP_FMT") % suit_gloss) if not suit_gloss.is_empty() else Locales.t("TALK_TRUMPS_WORD")
+	var ace_gloss: String = "Daus" if ace_name == "Daus" else Locales.t("RANK_GLOSS_ACE")
 	if kind == "ace":
-		return ["I have the %s di %s" % [ace_name, suit_lbl], "the %s of %s" % [ace_en, suit_desc]]
+		var desc_ace: String = (Locales.t("TALK_DESC_ACE_IT") % [ace_name, suit_lbl]) if hide_gloss else (Locales.t("TALK_DESC_ACE") % [ace_gloss, suit_desc])
+		return [Locales.t("TALK_MENU_ACE") % [ace_name, suit_lbl], desc_ace]
 	if kind == "three":
-		return ["I have the Tre di %s" % suit_lbl, "the Three of %s" % suit_desc]
+		var desc_three: String = (Locales.t("TALK_DESC_THREE_IT") % suit_lbl) if hide_gloss else (Locales.t("TALK_DESC_THREE") % suit_desc)
+		return [Locales.t("TALK_MENU_THREE") % suit_lbl, desc_three]
 	if kind == "carico":
-		return ["I'm holding a carico", "a plain %s or Tre" % ace_name]
-	return MENU.get(kind, ["", ""])
+		return [Locales.t("TALK_MENU_CARICO"), Locales.t("TALK_DESC_CARICO") % ace_name]
+	var k_up := kind.to_upper()
+	var m_key := "TALK_MENU_" + k_up
+	var d_key := "TALK_DESC_" + k_up
+	var fallback: Array = MENU.get(kind, ["", ""])
+	var m_txt := Locales.t(m_key)
+	var d_txt := Locales.t(d_key)
+	return [fallback[0] if m_txt == m_key else m_txt, fallback[1] if d_txt == d_key else d_txt]
 
 
 static func live_claims(g: GameState, p: int, style_id: String = "") -> Array[String]:

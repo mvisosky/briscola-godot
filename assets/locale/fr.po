@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Fermer"
+
+msgid "UI_ON"
+msgstr "Oui"
+
+msgid "UI_OFF"
+msgstr "Non"
+
+msgid "UI_ON_LOWER"
+msgstr "activées"
+
+msgid "UI_OFF_LOWER"
+msgstr "coupées"
+
+msgid "UI_MAIN_MENU"
+msgstr "Menu principal"
+
+msgid "UI_YOU"
+msgstr "Vous"
+
+msgid "UI_US"
+msgstr "Nous"
+
+msgid "UI_THEM"
+msgstr "Eux"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Votre équipe"
+
+msgid "UI_OPPONENTS"
+msgstr "Adversaires"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Difficulté %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Facile"
+
+msgid "DIFF_MEDIUM"
+msgstr "Moyen"
+
+msgid "DIFF_HARD"
+msgstr "Difficile"
+
+msgid "DIFF_INSANE"
+msgstr "Extrême"
+
+msgid "MATCH_SINGLE"
+msgstr "Partie simple"
+
+msgid "MATCH_BEST_OF"
+msgstr "Meilleur des %d"
+
+msgid "MODE_1V1"
+msgstr "1 contre 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 contre 2  ·  en équipe"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 contre 2"
+
+msgid "STATS_LINE"
+msgstr "Gagnées %d  ·  Perdues %d  ·  Nulles %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Le jeu de cartes italien classique"
+
+msgid "MENU_VS_PAIR"
+msgstr "contre %s et %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partenaire : %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Règles"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Jeux de cartes"
+
+msgid "MENU_OPTIONS"
+msgstr "Options"
+
+msgid "MENU_QUIT"
+msgstr "Quitter"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Touchez une difficulté pour jouer"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Choisissez une difficulté   ·   Tab 1v1 / 2v2   ·   B durée   ·   D jeux   ·   O options   ·   F11 plein écran   ·   M son   ·   N musique"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Options"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Volume musique"
+
+msgid "OPT_SFX_VOL"
+msgstr "Effets sonores"
+
+msgid "OPT_LANGUAGE"
+msgstr "Langue"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Choisir la langue"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (Système)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Son coupé"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Son coupé (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Musique coupée"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Musique coupée (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Taille de fenêtre"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Plein écran"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "L'aperçu intégré bloque le redimensionnement et le plein écran — décochez 'Embed Game on Next Play' ou lancez hors éditeur"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Suivi des cartes"
+
+msgid "OPT_QUIPS"
+msgstr "Répliques"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Infobulle valeur de carte"
+
+msgid "OPT_CARD_DECK"
+msgstr "Jeu de cartes"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Tous les styles"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Touchez dehors pour fermer"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Haut / Bas choisir   ·   Gauche / Droite régler   ·   Échap fermer"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Styles de cartes"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Tous"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Tous les styles de jeux"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Jeu original maison"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Jeux aux enseignes italiennes"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Jeux aux enseignes espagnoles"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Jeux aux enseignes françaises"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Jeux aux enseignes allemandes"
+
+msgid "DECK_SELECTED"
+msgstr "Sélectionné"
+
+msgid "DECK_USE"
+msgstr "Utiliser"
+
+msgid "DECK_VIEW_40"
+msgstr "Voir 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "ACTIF"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Actif"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Retour au menu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Barre, molette ou Haut/Bas pour parcourir %d style"
+msgstr[1] "Barre, molette ou Haut/Bas pour parcourir les %d styles"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Les 40 cartes  ·  Gauche / Droite changer de jeu  ·  Clic fond ou Échap ferme"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Jeu maison : parchemin encadré, As couronnés de laurier et figures Renaissance en pied"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Classiques Denari napolitains à l'aigle, enseignes gravées et figures en pied"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Figures doubles traditionnelles, Denari à l'aigle couronné et enseignes cerclées"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Figures doubles vénitiennes, As à phylactères et épées courbes"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Authentiques figures doubles bergamasques, As Vincerai et bâtons croisés"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Figures en pied traditionnelles de Brescia, Coupes héraldiques et Épées courbes"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Figures en pied classiques du Trentin, enseignes numérotées et As peints"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Figures doubles adriatiques titrées, proverbes sur les As et enseignes numérotées"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Figures doubles bolonaises, Épées tressées et As ornementés"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Figures en pied sardes traditionnelles, coins numérotés et vignettes classiques"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Jeu du nord-ouest italien aux enseignes françaises, figures doubles et couleurs classiques"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Coupes"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Deniers"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Épées"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Bâtons"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Piques"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Trèfles"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Carreaux"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Cœurs"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Grelots"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Feuilles"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Glands"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "As"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "italien"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "aux enseignes françaises"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "aux enseignes allemandes"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Règles du jeu"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Règles du jeu  ·  2 contre 2"
+
+msgid "RULE_1V1_1"
+msgstr "La Briscola se joue avec un jeu %s de 40 cartes en quatre enseignes : %s (%s), %s (%s), %s (%s) et %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "La Briscola se joue avec un jeu %s de 40 cartes en quatre enseignes : %s, %s, %s et %s."
+
+msgid "RULE_1V1_2"
+msgstr "Chaque joueur a 3 cartes en main. Une carte est retournée sous la pioche : son enseigne est la briscola (atout) pour toute la partie."
+
+msgid "RULE_1V1_3"
+msgstr "Il n'est pas obligatoire de fournir. La plus forte briscola remporte le pli ; sans briscola, la plus forte carte de l'enseigne demandée l'emporte."
+
+msgid "RULE_1V1_4"
+msgstr "Ordre de force, du plus fort au plus faible : %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Points : %s 11, 3 = 10, %s 4, %s 3, %s 2. Les autres cartes ne valent rien. Le jeu totalise 120 points."
+
+msgid "RULE_1V1_6"
+msgstr "Le vainqueur du pli pioche en premier et entame le pli suivant. La briscola retournée est la dernière carte piochée."
+
+msgid "RULE_1V1_7"
+msgstr "Une fois toutes les cartes jouées, le joueur atteignant 61 points ou plus gagne. 60 chacun fait match nul."
+
+msgid "RULE_2V2_1"
+msgstr "Quatre joueurs en deux équipes de deux. Votre partenaire est en face de vous ; les adversaires à gauche et à droite. On joue vers la droite."
+
+msgid "RULE_2V2_2"
+msgstr "Chaque joueur a 3 cartes du jeu %s de 40 cartes (%s, %s, %s, %s). Une carte retournée sous la pioche fixe la briscola (atout)."
+
+msgid "RULE_2V2_3"
+msgstr "Pas d'obligation de fournir. La plus forte briscola gagne le pli ; sans briscola, la plus forte carte de l'enseigne entamée l'emporte."
+
+msgid "RULE_2V2_4"
+msgstr "Force : %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Points : %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Le gagnant du pli pioche premier, puis chacun à son tour, et entame ensuite. Les partenaires cumulent leurs plis : 61 points sur 120 gagnent."
+
+msgid "RULE_2V2_6"
+msgstr "Annonces : à votre tour, appuyez sur T (ou Parler au partenaire) pour décrire votre main, demander des points (\"Caricami!\") ou jouer petit (\"Liscio\"). Seules les annonces vraies sont proposées."
+
+msgid "RULE_2V2_7"
+msgstr "On parle à voix haute : tout le monde entend, adversaires compris, et l'IA parle aussi à son partenaire. Les briscolas annoncées restent affichées sous le nom jusqu'à être jouées."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Suivi cartes"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "POINTS DES CARTES"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Toucher pour suivi"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "du plus fort"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 au total  ·  61 pour gagner"
+
+msgid "TRACKER_HEADER"
+msgstr "SUIVI DES CARTES"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Toucher pour cacher"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C masque"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pts  ·  %d %s encore en jeu"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "en jeu"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "en main"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "jouées"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Parler au partenaire"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Votre partenaire"
+
+msgid "PLAY_OPPONENT"
+msgstr "Adversaire"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MATCH"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  manche %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Vos plis"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Plis de %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pts"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pts)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pts · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d carte"
+msgstr[1] "%d cartes"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Mélange..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Distribution..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "À vous d'entamer — choisissez une carte"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "À vous — répondez à %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "À vous — choisissez une carte"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s réfléchit"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Jouer %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola : %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola : %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Vous remportez le pli"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Vous remportez le pli  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s remporte le pli"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s remporte le pli  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Pioche vide — trois dernières cartes !"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "a %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Touchez une carte pour jouer   ·   Maintenez la table pour accélérer"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T parler"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "coupe"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "rétablit"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Cliquez ou tapez 1–3%s   ·   maintenez Espace pour accélérer   ·   M %s le son   ·   N musique   ·   Q répliques %s   ·   C suivi"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pause"
+
+msgid "PAUSE_RESUME"
+msgstr "Reprendre"
+
+msgid "PROMPT_YOU_61"
+msgstr "Vous atteignez 61 — la manche est à vous !"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s atteint 61 et l'emporte"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Votre équipe atteint 61 — victoire !"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s et %s atteignent 61 et l'emportent"
+
+msgid "PROMPT_QUESTION"
+msgstr "Terminer maintenant ou jouer les dernières cartes pour le score final ?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Entrée : terminer   ·   P : finir la manche"
+
+msgid "PROMPT_END_NOW"
+msgstr "Terminer"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Finir la manche"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "ANNONCES"
+
+msgid "TALK_SUBHEADER"
+msgstr "tout le monde entend"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "atouts"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "J'ai l'%s di %s !"
+
+msgid "TALK_SAY_THREE"
+msgstr "J'ai le Tre di %s !"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "J'ai des briscolas."
+
+msgid "TALK_SAY_NONE"
+msgstr "Pas de briscola."
+
+msgid "TALK_SAY_CARICO"
+msgstr "J'ai un carico en main."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami ! Charge les points !"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio ! Joue petit."
+
+msgid "TALK_MENU_ACE"
+msgstr "J'ai l'%s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "l'%s de %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "J'ai le Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "le Trois de %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "J'ai des briscolas"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "au moins un atout"
+
+msgid "TALK_MENU_NONE"
+msgstr "Pas de briscola"
+
+msgid "TALK_DESC_NONE"
+msgstr "aucun atout en main"
+
+msgid "TALK_MENU_CARICO"
+msgstr "J'ai un carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "un %s ou un Tre hors atout"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami ! Charge !"
+
+msgid "TALK_DESC_LOAD"
+msgstr "le pli est à nous : mets des points"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio ! Joue petit"
+
+msgid "TALK_DESC_LOW"
+msgstr "ne gaspille pas de points sur ce pli"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Vous gagnez !"
+
+msgid "RES_TEAM_WINS"
+msgstr "Votre équipe gagne !"
+
+msgid "RES_OPP_WINS"
+msgstr "%s gagne"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s gagnent"
+
+msgid "RES_DRAW"
+msgstr "Match nul — 60 partout"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Vous remportez le match !"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Votre équipe remporte le match !"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s remporte le match"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s remportent le match"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Vous et %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Fin anticipée — %d carte non jouée"
+msgstr[1] "Fin anticipée — %d cartes non jouées"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  manche %d   ·   Match :  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Vos cartes à points"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Cartes à points de l'équipe"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Cartes à points de %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pts  ·  %d carte prise"
+msgstr[1] "%d pts  ·  %d cartes prises"
+
+msgid "RES_NO_COUNTING"
+msgstr "Aucune carte à points"
+
+msgid "RES_NEXT_GAME"
+msgstr "Manche suivante"
+
+msgid "RES_NEW_MATCH"
+msgstr "Nouveau match"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Rejouer"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Joue presque au hasard"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Joue des cartes solides et sensées"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Compte chaque carte jouée"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Lit chacun de vos coups"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... enfin, joue !"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Viens t'asseoir avec Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh ! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Nonna garde celles-ci."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro !"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, tu tiens ça de moi."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore !"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Pardon, caro... briscola !"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna a encore la main !"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo ! Maintenant mange un morceau."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, on joue !"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Distribue, nipote !"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto !"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Et dans mon tas !"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Bah, la chance du débutant."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola !"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha ! Briscola !"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "C'est toi qui paies l'expresso !"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah ! Quel coup de chance."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Commençons-nous ?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Un bel exercice de probabilités."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Comme calculé."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Précisément."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Inattendu."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Choix intéressant."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Élémentaire."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, bien entendu."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Les probabilités favorisent les esprits préparés."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Une anomalie statistique."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Je connais déjà votre main."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "On y va, mon ami ?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Si prévisible."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Profitez-en tant que ça dure."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Une rare faveur pour vous."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Avez-vous oublié la briscola ?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Comme prévu."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Impossible !"

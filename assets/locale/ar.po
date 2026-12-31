@@ -1,0 +1,821 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "إغلاق"
+
+msgid "UI_ON"
+msgstr "تشغيل"
+
+msgid "UI_OFF"
+msgstr "إيقاف"
+
+msgid "UI_ON_LOWER"
+msgstr "مفعّلة"
+
+msgid "UI_OFF_LOWER"
+msgstr "متوقفة"
+
+msgid "UI_MAIN_MENU"
+msgstr "القائمة الرئيسية"
+
+msgid "UI_YOU"
+msgstr "أنت"
+
+msgid "UI_US"
+msgstr "نحن"
+
+msgid "UI_THEM"
+msgstr "هم"
+
+msgid "UI_YOUR_TEAM"
+msgstr "فريقك"
+
+msgid "UI_OPPONENTS"
+msgstr "الخصوم"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "مستوى %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "سهل"
+
+msgid "DIFF_MEDIUM"
+msgstr "متوسط"
+
+msgid "DIFF_HARD"
+msgstr "صعب"
+
+msgid "DIFF_INSANE"
+msgstr "جنوني"
+
+msgid "MATCH_SINGLE"
+msgstr "جولة واحدة"
+
+msgid "MATCH_BEST_OF"
+msgstr "الأفضل من %d"
+
+msgid "MODE_1V1"
+msgstr "1 ضد 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 ضد 2  ·  شركاء"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 ضد 2"
+
+msgid "STATS_LINE"
+msgstr "فوز %d  ·  خسارة %d  ·  تعادل %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "لعبة الورق الإيطالية الكلاسيكية"
+
+msgid "MENU_VS_PAIR"
+msgstr "ضد %s و%s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "الشريك: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "طريقة اللعب"
+
+msgid "MENU_CARD_DECKS"
+msgstr "مجموعات الورق"
+
+msgid "MENU_OPTIONS"
+msgstr "الخيارات"
+
+msgid "MENU_QUIT"
+msgstr "خروج"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "اضغط على مستوى الصعوبة للبدء"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "اختر الصعوبة للبدء   ·   Tab 1 ضد 1 / 2 ضد 2   ·   B طول المباراة   ·   D الأوراق   ·   O الخيارات   ·   F11 ملء الشاشة   ·   M الصوت   ·   N الموسيقى"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "الخيارات"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "مستوى الموسيقى"
+
+msgid "OPT_SFX_VOL"
+msgstr "المؤثرات الصوتية"
+
+msgid "OPT_LANGUAGE"
+msgstr "اللغة"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "اختر اللغة"
+
+msgid "OPT_LANG_AUTO"
+msgstr "تلقائي (النظام)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "تلقائي (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "الصوت مكتوم"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "الصوت مكتوم (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "الموسيقى متوقفة"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "الموسيقى متوقفة (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "حجم النافذة"
+
+msgid "OPT_FULLSCREEN"
+msgstr "ملء الشاشة"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "المعاينة المدمجة في المحرر تقفل تغيير الحجم وملء الشاشة"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "متتبّع الأوراق"
+
+msgid "OPT_QUIPS"
+msgstr "تعليقات الخصم"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "إظهار قيمة الورقة"
+
+msgid "OPT_CARD_DECK"
+msgstr "مجموعة الورق"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "كل أنماط الورق"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "اضغط في الخارج للإغلاق"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "أعلى / أسفل للاختيار   ·   يمين / يسار للتغيير   ·   Esc للإغلاق"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "أنماط مجموعات الورق"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "الكل"
+
+msgid "DECKS_TIP_ALL"
+msgstr "جميع أنماط الأوراق"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "مجموعة اللعبة الأصلية"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "مجموعات بنقوش إيطالية"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "مجموعات بنقوش إسبانية"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "مجموعات بنقوش فرنسية"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "مجموعات بنقوش ألمانية"
+
+msgid "DECK_SELECTED"
+msgstr "مختارة"
+
+msgid "DECK_USE"
+msgstr "استخدام"
+
+msgid "DECK_VIEW_40"
+msgstr "عرض 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "نشطة"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "نشطة"
+
+msgid "DECKS_BACK_MENU"
+msgstr "العودة للقائمة"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح %d نمط"
+msgstr[1] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح %d نمط"
+msgstr[2] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح نمطين (%d)"
+msgstr[3] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح جميع الـ %d أنماط"
+msgstr[4] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح جميع الـ %d نمطاً"
+msgstr[5] "اسحب الشريط أو استخدم العجلة أو أعلى/أسفل لتصفّح جميع الـ %d نمط"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  جميع الـ 40 ورقة  ·  يمين / يسار لتبديل المجموعة  ·  انقر على الخلفية أو Esc للإغلاق"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "المجموعة الأصلية: رقّ مؤطّر، أوراق الآس بأكاليل الغار وصور كاملة من عصر النهضة"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "عملات نابولي الكلاسيكية بالنسر، نقوش خشبية وصور كاملة الطول"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "صور تقليدية برأسين، عملات بالنسر المتوّج ونقوش مزخرفة"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "صور البندقية برأسين، أوراق الآس بالأشرطة وسيوف مقوّسة"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "صور بيرغامو الأصيلة برأسين، آس Vincerai وهراوات متقاطعة"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "صور بريشيا التقليدية الكاملة، كؤوس شعارية وسيوف مقوّسة"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "صور ترينتينو الكلاسيكية الكاملة، أوراق مرقّمة وأوراق آس مرسومة"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "صور الأدرياتيك المعنونة برأسين، أمثال على أوراق الآس وأوراق مرقّمة"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "صور بولونيا برأسين، سيوف متشابكة وأوراق آس مزخرفة"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "صور سردينيا التقليدية الكاملة، زوايا مرقّمة وزخارف كلاسيكية"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "مجموعة من شمال غرب إيطاليا بنقوش فرنسية وصور برأسين ورموز تقليدية"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "كؤوس"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "عملات"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "سيوف"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "هراوات"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "بستوني"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "سباتي"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "ديناري"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "كوبا"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "أجراس"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "أوراق شجر"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "بلوط"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "آس"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "إيطالية"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "فرنسية النقوش"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "ألمانية النقوش"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "طريقة اللعب"
+
+msgid "RULES_TITLE_2V2"
+msgstr "طريقة اللعب  ·  2 ضد 2"
+
+msgid "RULE_1V1_1"
+msgstr "تُستخدم في بريسكولا مجموعة %s من 40 ورقة بأربعة أصناف: %s (%s)، %s (%s)، %s (%s) و%s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "تُستخدم في بريسكولا مجموعة %s من 40 ورقة بأربعة أصناف: %s، %s، %s و%s."
+
+msgid "RULE_1V1_2"
+msgstr "يحمل كل لاعب 3 أوراق. تُكشف ورقة واحدة تحت الكومة؛ ويكون صنفها هو الورقة الرابحة (briscola) طوال الجولة."
+
+msgid "RULE_1V1_3"
+msgstr "لستَ مُلزَماً باتباع الصنف نفسه. أعلى ورقة بريسكولا تكسب اللفة؛ وإن لم تُلعب بريسكولا، تكسب أعلى ورقة من الصنف الأول."
+
+msgid "RULE_1V1_4"
+msgstr "قوة الأوراق من الأعلى: %s، 3، %s، %s، %s، 7، 6، 5، 4، 2."
+
+msgid "RULE_1V1_5"
+msgstr "النقاط: %s = 11، 3 = 10، %s = 4، %s = 3، %s = 2. بقية الأوراق بلا نقاط. مجموع نقاط المجموعة 120 نقطة."
+
+msgid "RULE_1V1_6"
+msgstr "الفائز باللفة يسحب أولاً ويبدأ اللفة التالية. الورقة المكشوفة هي آخر ورقة تُسحب."
+
+msgid "RULE_1V1_7"
+msgstr "عند انتهاء الأوراق، يفوز من جمع 61 نقطة أو أكثر. 60 لكل لاعب يعني تعادلاً."
+
+msgid "RULE_2V2_1"
+msgstr "أربعة لاعبين في فريقين من اثنين. يجلس شريكك أمامك، والخصمان عن يسارك ويمينك. يدور اللعب نحو اليمين."
+
+msgid "RULE_2V2_2"
+msgstr "يحمل كل لاعب 3 أوراق من المجموعة الـ %s ذات الـ 40 ورقة (%s، %s، %s، %s). تُكشف ورقة تحت الكومة لتحديد البريسكولا."
+
+msgid "RULE_2V2_3"
+msgstr "لا يُشترط اتباع الصنف. أعلى ورقة بريسكولا تكسب اللفة؛ ومن دون بريسكولا تكسب أعلى ورقة من الصنف الذي فُتح به اللعب."
+
+msgid "RULE_2V2_4"
+msgstr "القوة من الأعلى: %s، 3، %s، %s، %s، 7، 6، 5، 4، 2. النقاط: %s = 11، 3 = 10، %s = 4، %s = 3، %s = 2."
+
+msgid "RULE_2V2_5"
+msgstr "الفائز باللفة يسحب أولاً ثم الآخرون بالتتابع، ويبدأ اللفة التالية. يجمع الشريكان نقاطهما: يفوز الفريق الذي يحصد 61 نقطة فأكثر من أصل 120."
+
+msgid "RULE_2V2_6"
+msgstr "الحديث على الطاولة: في دورك اضغط T (أو تحدّث إلى الشريك) لإخبار شريكك عن أوراقك، أو اطلب منه إلقاء نقاط (\"Caricami!\") أو ورقة صغيرة (\"Liscio\"). لا تُعرض إلا التصريحات الصادقة."
+
+msgid "RULE_2V2_7"
+msgstr "الحديث علني: يسمعه الجميع بمن فيهم الخصوم، ويتبادل لاعبو الحاسوب الإشارات أيضاً. تبقى أوراق البريسكولا المُعلنة ظاهرة تحت اسم اللاعب حتى تُلعب."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "متتبّع الأوراق"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "نقاط الأوراق"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "اضغط للمتتبّع"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "الأقوى أولاً"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 إجمالاً  ·  61 للفوز"
+
+msgid "TRACKER_HEADER"
+msgstr "متتبّع الأوراق"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "اضغط للإخفاء"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C للإخفاء"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d نقطة  ·  %d %s لا تزال متبقية"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "متبقية"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "في يدك"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "لُعبت"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "القائمة"
+
+msgid "PLAY_TALK_BTN"
+msgstr "تحدّث إلى الشريك"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "شريكك"
+
+msgid "PLAY_OPPONENT"
+msgstr "الخصم"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "بريسكولا"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "المباراة"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  جولة %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "لفّاتك"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "لفّات %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d نقطة"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d نقطة)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d نقطة · بريسكولا"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d ورقة"
+msgstr[1] "%d ورقة"
+msgstr[2] "ورقتان (%d)"
+msgstr[3] "%d أوراق"
+msgstr[4] "%d ورقة"
+msgstr[5] "%d ورقة"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "جارٍ الخلط..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "جارٍ التوزيع..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "دورك للبدء — اختر ورقة"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "دورك — ردّ على ورقة %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "دورك — اختر ورقة"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s يفكّر"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "العب %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "البريسكولا: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "البريسكولا: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "ربحت اللفة"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "ربحت اللفة  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s يربح اللفة"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s يربح اللفة  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "نفدت الكومة — آخر ثلاث أوراق!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "معه %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "اضغط على ورقة للعب   ·   اضغط مطوّلاً على الطاولة للتسريع"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T حديث"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "كتم"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "تشغيل"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "انقر على ورقة أو اضغط 1–3%s   ·   اضغط Space مطوّلاً للتسريع   ·   M %s الصوت   ·   N الموسيقى   ·   Q التعليقات %s   ·   C المتتبّع"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "إيقاف مؤقت"
+
+msgid "PAUSE_RESUME"
+msgstr "استئناف"
+
+msgid "PROMPT_YOU_61"
+msgstr "وصلت إلى 61 — الجولة لك!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s وصل إلى 61 وفاز"
+
+msgid "PROMPT_TEAM_61"
+msgstr "وصل فريقك إلى 61 — الجولة لكم!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s و%s وصلا إلى 61 وفازا"
+
+msgid "PROMPT_QUESTION"
+msgstr "هل تنهي الجولة الآن أم تكمل الأوراق المتبقية للنتيجة النهائية؟"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: إنهاء الآن   ·   P: إكمال اللعب"
+
+msgid "PROMPT_END_NOW"
+msgstr "إنهاء الآن"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "إكمال اللعب"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "حديث الطاولة"
+
+msgid "TALK_SUBHEADER"
+msgstr "الجميع يسمع"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "بريسكولا"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (بريسكولا)"
+
+msgid "TALK_SAY_ACE"
+msgstr "معي %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "معي Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "معي أوراق بريسكولا."
+
+msgid "TALK_SAY_NONE"
+msgstr "ليست معي أي بريسكولا."
+
+msgid "TALK_SAY_CARICO"
+msgstr "معي ورقة carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! ألقِ النقاط!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! العب ورقة صغيرة."
+
+msgid "TALK_MENU_ACE"
+msgstr "معي %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s من %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "معي Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "ثلاثة من %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "معي أوراق بريسكولا"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "ورقة بريسكولا واحدة على الأقل"
+
+msgid "TALK_MENU_NONE"
+msgstr "لا بريسكولا لديّ"
+
+msgid "TALK_DESC_NONE"
+msgstr "لا توجد أي بريسكولا في يدي"
+
+msgid "TALK_MENU_CARICO"
+msgstr "معي carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "%s عادي أو ثلاثة"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! ألقِ النقاط!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "اللفة لنا: أضف النقاط"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! العب صغيراً"
+
+msgid "TALK_DESC_LOW"
+msgstr "لا تضيّع النقاط في هذه اللفة"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "لقد فزت!"
+
+msgid "RES_TEAM_WINS"
+msgstr "فاز فريقك!"
+
+msgid "RES_OPP_WINS"
+msgstr "فاز %s"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "فاز %s"
+
+msgid "RES_DRAW"
+msgstr "تعادل — 60 لكل طرف"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "فزت بالمباراة!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "فاز فريقك بالمباراة!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "فاز %s بالمباراة"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "فاز %s بالمباراة"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "أنت و%s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "انتهت مبكراً — لم تُلعب %d ورقة"
+msgstr[1] "انتهت مبكراً — بقيت %d ورقة لم تُلعب"
+msgstr[2] "انتهت مبكراً — بقيت ورقتان (%d) لم تُلعبا"
+msgstr[3] "انتهت مبكراً — بقيت %d أوراق لم تُلعب"
+msgstr[4] "انتهت مبكراً — بقيت %d ورقة لم تُلعب"
+msgstr[5] "انتهت مبكراً — بقيت %d ورقة لم تُلعب"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  جولة %d   ·   المباراة:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "أوراقك ذات النقاط"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "أوراق فريقك ذات النقاط"
+
+msgid "RES_OPP_COUNTING"
+msgstr "أوراق %s ذات النقاط"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d نقطة  ·  %d ورقة مأخوذة"
+msgstr[1] "%d نقطة  ·  %d ورقة مأخوذة"
+msgstr[2] "%d نقطة  ·  ورقتان (%d) مأخوذتان"
+msgstr[3] "%d نقطة  ·  %d أوراق مأخوذة"
+msgstr[4] "%d نقطة  ·  %d ورقة مأخوذة"
+msgstr[5] "%d نقطة  ·  %d ورقة مأخوذة"
+
+msgid "RES_NO_COUNTING"
+msgstr "لا أوراق ذات نقاط"
+
+msgid "RES_NEXT_GAME"
+msgstr "الجولة التالية"
+
+msgid "RES_NEW_MATCH"
+msgstr "مباراة جديدة"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "العب مجدداً"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "تلعب بعشوائية في الغالب"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "يلعب أوراقاً متزنة وحذرة"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "يحصي كل ورقة لُعبت"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "يقرأ كل حركة تقوم بها"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... أقصد، هيا العب!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "تعال، اجلس مع الجدة Nonna."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "أوه! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "ستحتفظ Nonna بهذه."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "برافو يا tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "آه، أنت تشبهني تماماً."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola يا amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "آسفة يا caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "لا تزال Nonna في أوج مهارتها!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! والآن كُل شيئاً."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora، هيا نلعب!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "وزّع الأوراق يا nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "إلى كومتي مباشرة!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "إيه، حظ المبتدئين."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "ها! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "الإسبريسو على حسابك!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "باه! أوراق محظوظة."
+
+msgid "QUIP_HARD_START_1"
+msgstr "هل نبدأ؟"
+
+msgid "QUIP_HARD_START_2"
+msgstr "لعبة احتمالات راقية."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "كما هو محسوب."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "بدقة متناهية."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "همم. غير متوقع."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "اختيار مثير للاهتمام."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. بديهي."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola، بطبيعة الحال."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "الاحتمالات تنصف المستعدّين."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "شذوذ إحصائي."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "أعرف أوراقك مسبقاً."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "هل نبدأ يا صديقي؟"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "كم أنت متوقّع."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...استمتع بها ما دامت."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "هدية نادرة لك."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "هل نسيتَ البريسكولا؟"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "كما توقعتُ تماماً."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "مستحيل!"

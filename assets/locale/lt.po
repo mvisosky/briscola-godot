@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lt\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Uždaryti"
+
+msgid "UI_ON"
+msgstr "Įj."
+
+msgid "UI_OFF"
+msgstr "Išj."
+
+msgid "UI_ON_LOWER"
+msgstr "įj."
+
+msgid "UI_OFF_LOWER"
+msgstr "išj."
+
+msgid "UI_MAIN_MENU"
+msgstr "Pagrindinis meniu"
+
+msgid "UI_YOU"
+msgstr "Tu"
+
+msgid "UI_US"
+msgstr "Mes"
+
+msgid "UI_THEM"
+msgstr "Jie"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Tavo komanda"
+
+msgid "UI_OPPONENTS"
+msgstr "Varžovai"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Sudėtingumas: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Lengvas"
+
+msgid "DIFF_MEDIUM"
+msgstr "Vidutinis"
+
+msgid "DIFF_HARD"
+msgstr "Sunkus"
+
+msgid "DIFF_INSANE"
+msgstr "Beprotiškas"
+
+msgid "MATCH_SINGLE"
+msgstr "Viena partija"
+
+msgid "MATCH_BEST_OF"
+msgstr "Iš %d partijų"
+
+msgid "MODE_1V1"
+msgstr "1 prieš 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 prieš 2  ·  poromis"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 prieš 2"
+
+msgid "STATS_LINE"
+msgstr "Pergalės %d  ·  Pralaimėjimai %d  ·  Lygiosios %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klasikinis italų kortų žaidimas"
+
+msgid "MENU_VS_PAIR"
+msgstr "prieš %s ir %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partneris: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Taisyklės"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kortų kaladės"
+
+msgid "MENU_OPTIONS"
+msgstr "Nustatymai"
+
+msgid "MENU_QUIT"
+msgstr "Išeiti"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Paliesk sudėtingumą, kad pradėtum"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Pasirink sudėtingumą   ·   Tab 1v1 / 2v2   ·   B mačo trukmė   ·   D kaladės   ·   O nustatymai   ·   F11 visas ekranas   ·   M garsas   ·   N muzika"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Nustatymai"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Muzikos garsumas"
+
+msgid "OPT_SFX_VOL"
+msgstr "Garso efektai"
+
+msgid "OPT_LANGUAGE"
+msgstr "Kalba"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Pasirinkti kalbą"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automatinė (Sistema)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Garsas nutildytas"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Garsas nutildytas (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Muzika išjungta"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Muzika išjungta (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Lango dydis"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Visas ekranas"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Redaktoriaus įterptoji peržiūra užrakina dydžio keitimą ir visą ekraną — išjunk 'Embed Game on Next Play' arba paleisk atskirai"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Kortų sekiklis"
+
+msgid "OPT_QUIPS"
+msgstr "Varžovų replikos"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Rodyti kortos vertės patarimą"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kortų kaladė"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Visos kaladės"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Paliesk šalia, kad uždarytum"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Aukštyn / Žemyn pasirinkti   ·   Kairėn / Dešinėn keisti   ·   Esc uždaryti"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kortų kaladžių stiliai"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Visi"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Visi kaladžių stiliai"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Originali žaidimo kaladė"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Itališkų spalvų kaladės"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Ispaniškų spalvų kaladės"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Prancūziškų spalvų kaladės"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Vokiškų spalvų kaladės"
+
+msgid "DECK_SELECTED"
+msgstr "Pasirinkta"
+
+msgid "DECK_USE"
+msgstr "Naudoti"
+
+msgid "DECK_VIEW_40"
+msgstr "Visos 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTYVI"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktyvi"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Atgal į meniu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Tempk slinkties juostą, suk ratuką arba Aukštyn/Žemyn, kad peržiūrėtum %d stilių"
+msgstr[1] "Tempk slinkties juostą, suk ratuką arba Aukštyn/Žemyn, kad peržiūrėtum visus %d stilius"
+msgstr[2] "Tempk slinkties juostą, suk ratuką arba Aukštyn/Žemyn, kad peržiūrėtum visus %d stilių"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Visos 40 kortų  ·  Kairėn / Dešinėn keisti kaladę  ·  Spustelėjimas fone arba Esc uždaro"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Žaidimo kaladė: įrėmintas pergamentas, laurų Tūzai ir viso ūgio renesanso figūros"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klasikiniai Neapolio Denari su ereliu, medžio raižinio ženklai ir viso ūgio figūros"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Tradicinės dvipusės figūros, Denari su karūnuotu ereliu ir juostuoti ženklai"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venecijos dvipusės figūros, Tūzai su juostomis ir lenkti kardai"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autentiškos Bergamo dvipusės figūros, Vincerai Tūzas ir sukryžiuotos lazdos"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Tradicinės Brešos viso ūgio figūros, heraldinės Taurės ir lenkti Kardai"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasikinės Trentino viso ūgio figūros, sunumeruotos kortos ir tapyti Tūzai"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adrijos dvipusės figūros su titulais, patarlės ant Tūzų ir sunumeruoti ženklai"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Bolonijos dvipusės figūros, supinti Kardai ir puošnūs Tūzai"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Tradicinės Sardinijos viso ūgio figūros, numeruoti kampai ir klasikinės vinjetės"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Šiaurės vakarų Italijos prancūziškų spalvų kaladė su dvipusėmis figūromis ir klasikiniais ženklais"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Taurės"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Monetos"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Kardai"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Lazdos"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Vynai"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Kryžiai"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Būgnai"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Širdys"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Varpeliai"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Lapai"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Gilės"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Tūzas"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "itališka"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "prancūziška"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "vokiška"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Kaip žaisti"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Kaip žaisti  ·  2 prieš 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola žaidžiama 40 kortų kalade (%s) su keturiomis spalvomis: %s (%s), %s (%s), %s (%s) ir %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola žaidžiama 40 kortų kalade (%s) su keturiomis spalvomis: %s, %s, %s ir %s."
+
+msgid "RULE_1V1_2"
+msgstr "Kiekvienas žaidėjas turi po 3 kortas. Viena korta atverčiama po kalade — jos spalva yra briscola (kozirius) visai partijai."
+
+msgid "RULE_1V1_3"
+msgstr "Pridėti tos pačios spalvos nebūtina. Kirtį laimi aukščiausia briscola; jei briscolos nėra, laimi aukščiausia ėjimo spalvos korta."
+
+msgid "RULE_1V1_4"
+msgstr "Kortų stiprumas nuo aukščiausios: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Taškai: %s 11, 3 = 10, %s 4, %s 3, %s 2. Kitos kortos taškų neduoda. Kaladėje iš viso yra 120 taškų."
+
+msgid "RULE_1V1_6"
+msgstr "Kirčio laimėtojas traukia kortą pirmas ir pradeda kitą kirtį. Atversta briscola paimama paskutinė."
+
+msgid "RULE_1V1_7"
+msgstr "Sužaidus visas kortas laimi žaidėjas, surinkęs bent 61 tašką. Po 60 taškų — lygiosios."
+
+msgid "RULE_2V2_1"
+msgstr "Keturi žaidėjai dviejose porose. Tavo partneris sėdi priešais, o varžovai kairėje ir dešinėje. Ėjimas keliauja į dešinę."
+
+msgid "RULE_2V2_2"
+msgstr "Kiekvienas laiko po 3 kortas iš 40 kortų kaladės (%s: %s, %s, %s, %s). Viena korta atverčiama po kalade kaip briscola (kozirius)."
+
+msgid "RULE_2V2_3"
+msgstr "Pridėti tos pačios spalvos nebūtina. Kirtį laimi aukščiausia briscola; be briscolos laimi aukščiausia ėjimo spalvos korta."
+
+msgid "RULE_2V2_4"
+msgstr "Stiprumas nuo aukščiausios: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Taškai: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Kirčio laimėtojas traukia pirmas, po jo kiti iš eilės, ir pradeda kitą kirtį. Partneriai sumuoja taškus: laimi pora, surinkusi bent 61 iš 120."
+
+msgid "RULE_2V2_6"
+msgstr "Pokalbiai prie stalo: savo ėjimo metu spausk T (arba Pasakyti partneriui), kad praneštum apie kortas, paprašytum taškų (\"Caricami!\") ar žemos kortos (\"Liscio\"). Siūlomi tik teisingi pranešimai."
+
+msgid "RULE_2V2_7"
+msgstr "Kalbama atvirai: girdi visi, įskaitant varžovus, o kompiuterio žaidėjai taip pat bendrauja. Paskelbti koziriai matomi po vardu, kol nesužaisti."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Kortų sekiklis"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KORTŲ TAŠKAI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Paliesk sekikliui"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "nuo stipriausios"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 iš viso  ·  61 pergalei"
+
+msgid "TRACKER_HEADER"
+msgstr "KORTŲ SEKIKLIS"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Paliesk, kad paslėptum"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C paslepia"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d tšk.  ·  %d %s dar žaidime"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "dar žaidime"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "tavo rankoje"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "sužaistos"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Meniu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Pasakyti partneriui"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Tavo partneris"
+
+msgid "PLAY_OPPONENT"
+msgstr "Varžovas"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MAČAS"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  %d partija"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Tavo kirčiai"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Kirčiai: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d tšk."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d tšk.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d tšk. · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d korta"
+msgstr[1] "%d kortos"
+msgstr[2] "%d kortų"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Maišoma..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Dalijama..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Tavo pradžia — pasirink kortą"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Tavo ėjimas — atsakyk į %s kortą"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Tavo ėjimas — pasirink kortą"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s galvoja"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Žaisti %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Imi kirtį"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Imi kirtį  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s ima kirtį"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s ima kirtį  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Kaladė tuščia — paskutinės trys kortos!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "turi %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Paliesk kortą, kad žaistum   ·   Laikyk stalą, kad pagreitintum"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T kalbėti"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "nutildo"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "įjungia"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Spustelėk kortą arba spausk 1–3%s   ·   laikyk Tarpą greitinimui   ·   M %s garsą   ·   N muzika   ·   Q replikos %s   ·   C sekiklis"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pauzė"
+
+msgid "PAUSE_RESUME"
+msgstr "Tęsti"
+
+msgid "PROMPT_YOU_61"
+msgstr "Surinkai 61 tašką — partija tavo!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s surinko 61 tašką ir laimi"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Tavo komanda surinko 61 tašką — partija jūsų!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s ir %s surinko 61 tašką ir laimi"
+
+msgid "PROMPT_QUESTION"
+msgstr "Baigti partiją dabar ar sužaisti likusias kortas dėl galutinio rezultato?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: baigti dabar   ·   P: žaisti iki galo"
+
+msgid "PROMPT_END_NOW"
+msgstr "Baigti dabar"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Žaisti iki galo"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "POKALBIAI PRIE STALO"
+
+msgid "TALK_SUBHEADER"
+msgstr "visi tai girdi"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "koziriai"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Turiu %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Turiu Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Turiu briscolų."
+
+msgid "TALK_SAY_NONE"
+msgstr "Neturiu briscolų."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Rankoje laikau carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Dėk taškų!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Žaisk žemai."
+
+msgid "TALK_MENU_ACE"
+msgstr "Turiu %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Turiu Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Trejetukas (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Turiu briscolų"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "bent vienas kozirius"
+
+msgid "TALK_MENU_NONE"
+msgstr "Be briscolų"
+
+msgid "TALK_DESC_NONE"
+msgstr "rankoje nėra kozirių"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Laikau carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "nekozirinis %s arba Trejetukas"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Dėk taškų!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "kirtis mūsų: pridėk taškų"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Žaisk žemai"
+
+msgid "TALK_DESC_LOW"
+msgstr "nešvaistyk taškų šiam kirčiui"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Laimėjai!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Tavo komanda laimi!"
+
+msgid "RES_OPP_WINS"
+msgstr "Laimi %s"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "Laimi %s"
+
+msgid "RES_DRAW"
+msgstr "Lygiosios — po 60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Laimėjai mačą!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Tavo komanda laimi mačą!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s laimi mačą"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s laimi mačą"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Tu ir %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Baigta anksčiau — liko %d nesužaista korta"
+msgstr[1] "Baigta anksčiau — liko %d nesužaistos kortos"
+msgstr[2] "Baigta anksčiau — liko %d nesužaistų kortų"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  %d partija   ·   Mačas:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Tavo taškų kortos"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Komandos taškų kortos"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Taškų kortos: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d tšk.  ·  %d paimta korta"
+msgstr[1] "%d tšk.  ·  %d paimtos kortos"
+msgstr[2] "%d tšk.  ·  %d paimtų kortų"
+
+msgid "RES_NO_COUNTING"
+msgstr "Taškų kortų nėra"
+
+msgid "RES_NEXT_GAME"
+msgstr "Kita partija"
+
+msgid "RES_NEW_MATCH"
+msgstr "Naujas mačas"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Žaisti dar kartą"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Žaidžia daugiausia atsitiktinai"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Žaidžia protingai ir tvirtai"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Skaičiuoja kiekvieną sužaistą kortą"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Skaito kiekvieną tavo ėjimą"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... tai yra, žaisk!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Ateik, prisėsk prie Nonnos."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "O! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Šitas Nonna pasiliks."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ak, tu visas į mane."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Atleisk, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna dar turi parako!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! O dabar ką nors užkąsk."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, pažaiskime!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dalink kortas, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Tiesiai į krūvelę!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, naujoko sėkmė."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Espresas — tavo sąskaita!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Laimingos kortos."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Pradėkime?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Subtilus tikimybių žaidimas."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Kaip apskaičiuota."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Tiksliai taip."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Netikėta."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Įdomus pasirinkimas."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementaru."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, žinoma."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Tikimybė palanki pasiruošusiems."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Statistinė anomalija."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Jau žinau tavo kortas."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Pradėsime, bičiuli?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Kaip nuspėjama."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Mėgaukis, kol gali."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Reta dovana tau."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Pamiršai apie briscolą?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Kaip ir numatyta."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Neįmanoma!"

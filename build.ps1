@@ -221,6 +221,13 @@ function Apply-FirebaseAndroidOverlay([string]$envName, [switch]$RequireConfig) 
   }
 }
 
+function Apply-AndroidLocalesConfig {
+  $localesScript = Join-Path $root "tools\i18n\apply_android_locales.ps1"
+  if (Test-Path $localesScript) {
+    & $localesScript -ProjectRoot $root
+  }
+}
+
 # The two Android presets describe the same app; warn when their identity or version drift apart.
 function Test-AndroidPresetsInSync {
   foreach ($option in "package/unique_name", "version/code", "version/name") {
@@ -237,6 +244,7 @@ function Export-AndroidApk {
   $fbEnv = Resolve-FirebaseEnv "test"
   $requireFb = -not [string]::IsNullOrEmpty($FirebaseEnv)
   Initialize-AndroidBuildTemplate
+  Apply-AndroidLocalesConfig
   Apply-FirebaseAndroidOverlay $fbEnv -RequireConfig:$requireFb
   $signing = Get-AndroidReleaseSigning $androidApkPreset
   if ($AndroidDebug -or -not $signing) {
@@ -258,6 +266,7 @@ function Export-AndroidBundle {
   $aabFile = Join-Path $releaseDir "android-bundle\briscola.aab"
   $fbEnv = Resolve-FirebaseEnv "prod"
   Initialize-AndroidBuildTemplate
+  Apply-AndroidLocalesConfig
   Apply-FirebaseAndroidOverlay $fbEnv -RequireConfig
   if ($AndroidDebug) {
     Write-Warning "-AndroidDebug: building a debug-signed bundle. Play Console will not accept it; use it only to test with bundletool."

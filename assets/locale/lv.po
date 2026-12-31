@@ -1,0 +1,809 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lv\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Aizvērt"
+
+msgid "UI_ON"
+msgstr "Iesl."
+
+msgid "UI_OFF"
+msgstr "Izsl."
+
+msgid "UI_ON_LOWER"
+msgstr "iesl."
+
+msgid "UI_OFF_LOWER"
+msgstr "izsl."
+
+msgid "UI_MAIN_MENU"
+msgstr "Galvenā izvēlne"
+
+msgid "UI_YOU"
+msgstr "Tu"
+
+msgid "UI_US"
+msgstr "Mēs"
+
+msgid "UI_THEM"
+msgstr "Viņi"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Tava komanda"
+
+msgid "UI_OPPONENTS"
+msgstr "Pretinieki"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Grūtība: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Viegla"
+
+msgid "DIFF_MEDIUM"
+msgstr "Vidēja"
+
+msgid "DIFF_HARD"
+msgstr "Grūta"
+
+msgid "DIFF_INSANE"
+msgstr "Ārkārtīga"
+
+msgid "MATCH_SINGLE"
+msgstr "Viena spēle"
+
+msgid "MATCH_BEST_OF"
+msgstr "Līdz %d spēlēm"
+
+msgid "MODE_1V1"
+msgstr "1 pret 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 pret 2  ·  pāros"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 pret 2"
+
+msgid "STATS_LINE"
+msgstr "Uzvaras %d  ·  Zaudējumi %d  ·  Neizšķirti %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klasiskā itāļu kāršu spēle"
+
+msgid "MENU_VS_PAIR"
+msgstr "pret %s un %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partneris: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Noteikumi"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kāršu kavas"
+
+msgid "MENU_OPTIONS"
+msgstr "Iestatījumi"
+
+msgid "MENU_QUIT"
+msgstr "Iziet"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Pieskaries grūtības pakāpei, lai sāktu"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Izvēlies grūtību   ·   Tab 1v1 / 2v2   ·   B mača garums   ·   D kavas   ·   O iestatījumi   ·   F11 pilnekrāns   ·   M skaņa   ·   N mūzika"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Iestatījumi"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Mūzikas skaļums"
+
+msgid "OPT_SFX_VOL"
+msgstr "Skaņas efekti"
+
+msgid "OPT_LANGUAGE"
+msgstr "Valoda"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Izvēlies valodu"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Automātiska (Sistēma)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Skaņa ir izslēgta"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Skaņa ir izslēgta (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Mūzika ir izslēgta"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Mūzika ir izslēgta (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Loga izmērs"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Pilnekrāna režīms"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Redaktora iegultais priekšskatījums bloķē izmēra maiņu un pilnekrānu — izslēdz 'Embed Game on Next Play' vai palaid atsevišķi"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Kāršu uzskaite"
+
+msgid "OPT_QUIPS"
+msgstr "Pretinieku piezīmes"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Rādīt kārts ranga norādi"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kāršu kava"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Visas kavas"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Pieskaries ārpus loga, lai aizvērtu"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Augšup / Lejup izvēle   ·   Pa kreisi / Pa labi maiņa   ·   Esc aizvērt"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kāršu kavu stili"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Visi"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Visi kavu stili"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Oriģinālā mājas kava"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Itāļu mastu kavas"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Spāņu mastu kavas"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Franču mastu kavas"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Vācu mastu kavas"
+
+msgid "DECK_SELECTED"
+msgstr "Izvēlēta"
+
+msgid "DECK_USE"
+msgstr "Izvēlēties"
+
+msgid "DECK_VIEW_40"
+msgstr "Skatīt 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTĪVA"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktīva"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Atpakaļ uz izvēlni"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Velc ritjoslu, ritini peles ritenīti vai Augšup/Lejup, lai skatītu %d stilu"
+msgstr[1] "Velc ritjoslu, ritini peles ritenīti vai Augšup/Lejup, lai skatītu visus %d stilus"
+msgstr[2] "Velc ritjoslu, ritini peles ritenīti vai Augšup/Lejup, lai skatītu %d stilu"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Visas 40 kārtis  ·  Pa kreisi / Pa labi mainīt kavu  ·  Klikšķis uz fona vai Esc aizver"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Mājas kava: ierāmēts pergaments, lauru Dūži un pilna auguma renesanses figūras"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klasiskie Neapoles Denari ar ērgli, kokgriezuma zīmes un pilna auguma figūras"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Tradicionālas divgalvu figūras, Denari ar kronētu ērgli un lenšu zīmes"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Venēcijas divgalvu figūras, Dūži ar lentēm un izliekti zobeni"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Autentiskas Bergamo divgalvu figūras, Vincerai Dūzis un sakrustotas vāles"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Tradicionālas Brešas pilna auguma figūras, heraldiski Kausi un izliekti Zobeni"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klasiskas Trentīno pilna auguma figūras, numurētas kārtis un gleznoti Dūži"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adrijas divgalvu figūras ar tituliem, sakāmvārdi uz Dūžiem un numurētas zīmes"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Boloņas divgalvu figūras, savīti Zobeni un grezni Dūži"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Tradicionālas Sardīnijas pilna auguma figūras, numurēti stūri un klasiskas vinjetes"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Ziemeļrietumu Itālijas franču mastu kava ar divgalvu figūrām un klasiskiem mastiem"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Kausi"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Monētas"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Zobeni"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Vāles"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Pīķi"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Kreiči"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Kāravi"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Erceni"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Zvaniņi"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Lapas"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Zīles"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Dūzis"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "itāļu"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "franču mastu"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "vācu mastu"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Kā spēlēt"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Kā spēlēt  ·  2 pret 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola spēlē ar 40 kāršu %s kavu četros mastos: %s (%s), %s (%s), %s (%s) un %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola spēlē ar 40 kāršu %s kavu četros mastos: %s, %s, %s un %s."
+
+msgid "RULE_1V1_2"
+msgstr "Katram spēlētājam rokā ir 3 kārtis. Viena kārts tiek atklāta zem kavas — tās masts ir briscola (trumpis) visai spēlei."
+
+msgid "RULE_1V1_3"
+msgstr "Nav jāspēlē masts mastā. Stiķi iegūst augstākā briscola; ja briscola nav izspēlēta, uzvar augstākā sākuma masta kārts."
+
+msgid "RULE_1V1_4"
+msgstr "Kāršu stiprums no augstākās: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Punkti: %s 11, 3 = 10, %s 4, %s 3, %s 2. Pārējās kārtis punktus nedod. Kavā kopā ir 120 punkti."
+
+msgid "RULE_1V1_6"
+msgstr "Stiķa uzvarētājs paņem kārti pirmais un sāk nākamo stiķi. Atklātā briscola tiek paņemta kā pēdējā kārts."
+
+msgid "RULE_1V1_7"
+msgstr "Kad izspēlētas visas kārtis, uzvar spēlētājs ar 61 vai vairāk punktiem. 60 katram ir neizšķirts."
+
+msgid "RULE_2V2_1"
+msgstr "Četri spēlētāji divās komandās pa divi. Tavs partneris sēž pretī, pretinieki pa kreisi un pa labi. Gājiens virzās pa labi."
+
+msgid "RULE_2V2_2"
+msgstr "Katram ir 3 kārtis no 40 kāršu %s kavas (%s, %s, %s, %s). Viena kārts tiek atklāta zem kavas kā briscola (trumpis)."
+
+msgid "RULE_2V2_3"
+msgstr "Nav jāspēlē masts mastā. Stiķi iegūst augstākā briscola; bez briscolas uzvar augstākā sākuma masta kārts."
+
+msgid "RULE_2V2_4"
+msgstr "Stiprums no augstākās: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Punkti: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Stiķa uzvarētājs paņem pirmais, tad pārējie pēc kārtas, un sāk nākamo gājienu. Partneri apvieno stiķus: uzvar komanda ar vismaz 61 no 120 punktiem."
+
+msgid "RULE_2V2_6"
+msgstr "Sarunas pie galda: savā gājienā spied T (vai Runāt ar partneri), lai paziņotu par kārtīm, lūgtu likt punktus (\"Caricami!\") vai spēlēt zemu (\"Liscio\"). Piedāvāti tikai patiesi paziņojumi."
+
+msgid "RULE_2V2_7"
+msgstr "Sarunas ir atklātas: dzird visi, arī pretinieki, un datora spēlētāji arī runā savā starpā. Paziņotie trumpji paliek redzami zem vārda līdz izspēlei."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Kāršu uzskaite"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KĀRŠU PUNKTI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Pieskaries uzskaitei"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "stiprākās priekšā"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 kopā  ·  61 uzvarai"
+
+msgid "TRACKER_HEADER"
+msgstr "KĀRŠU UZSKAITE"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Pieskaries, lai paslēptu"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C paslēpj"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d p.  ·  %d %s vēl spēlē"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "vēl spēlē"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "tavā rokā"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "izspēlētas"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Izvēlne"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Runāt ar partneri"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Tavs partneris"
+
+msgid "PLAY_OPPONENT"
+msgstr "Pretinieks"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MAČS"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  %d. spēle"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Tavi stiķi"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Stiķi: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d p."
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d p.)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d p. · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kārts"
+msgstr[1] "%d kārtis"
+msgstr[2] "%d kāršu"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Maisa kārtis..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Izsniedz kārtis..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Tavs sākums — izvēlies kārti"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Tavs gājiens — atbildi uz %s kārti"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Tavs gājiens — izvēlies kārti"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s domā"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Spēlēt %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Tu paņem stiķi"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Tu paņem stiķi  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s paņem stiķi"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s paņem stiķi  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Kava tukša — pēdējās trīs kārtis!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "tur %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Pieskaries kārtij, lai spēlētu   ·   Turi uz galda, lai paātrinātu"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T saruna"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "izslēdz"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "ieslēdz"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klikšķini kārti vai spied 1–3%s   ·   turi Atstarpi paātrināšanai   ·   M %s skaņu   ·   N mūzika   ·   Q piezīmes %s   ·   C uzskaite"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Pauze"
+
+msgid "PAUSE_RESUME"
+msgstr "Turpināt"
+
+msgid "PROMPT_YOU_61"
+msgstr "Tev ir 61 punkts — spēle ir tava!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s sasniedz 61 punktu un uzvar"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Tavai komandai ir 61 punkts — spēle ir jūsu!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s un %s sasniedz 61 punktu un uzvar"
+
+msgid "PROMPT_QUESTION"
+msgstr "Beigt spēli tagad vai izspēlēt atlikušās kārtis gala rezultātam?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: beigt tagad   ·   P: izspēlēt līdz galam"
+
+msgid "PROMPT_END_NOW"
+msgstr "Beigt tagad"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Izspēlēt līdz galam"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "SARUNAS PIE GALDA"
+
+msgid "TALK_SUBHEADER"
+msgstr "visi to dzird"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "trumpji"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Man ir %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Man ir Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Man ir briscolas."
+
+msgid "TALK_SAY_NONE"
+msgstr "Man nav briscolu."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Man rokā ir carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Liec punktus!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Spēlē zemu."
+
+msgid "TALK_MENU_ACE"
+msgstr "Man ir %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Man ir Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Trijnieks (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Man ir briscolas"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "vismaz viens trumpis"
+
+msgid "TALK_MENU_NONE"
+msgstr "Nav briscolu"
+
+msgid "TALK_DESC_NONE"
+msgstr "rokā nav neviena trumpja"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Man ir carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "netrumpja %s vai Trijnieks"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Liec punktus!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "stiķis ir mūsējais: pievieno punktus"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Spēlē zemu"
+
+msgid "TALK_DESC_LOW"
+msgstr "netērē punktus šim stiķim"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Tu uzvari!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Tava komanda uzvar!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s uzvar"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s uzvar"
+
+msgid "RES_DRAW"
+msgstr "Neizšķirts — 60 katram"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Tu uzvari maču!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Tava komanda uzvar maču!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s uzvar maču"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s uzvar maču"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Tu un %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Beigts priekšlaikus — palika %d neizspēlēta kārts"
+msgstr[1] "Beigts priekšlaikus — palika %d neizspēlētas kārtis"
+msgstr[2] "Beigts priekšlaikus — palika %d neizspēlētu kāršu"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  %d. spēle   ·   Mačs:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Tavas punktu kārtis"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Komandas punktu kārtis"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Punktu kārtis: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d p.  ·  %d paņemta kārts"
+msgstr[1] "%d p.  ·  %d paņemtas kārtis"
+msgstr[2] "%d p.  ·  %d paņemtu kāršu"
+
+msgid "RES_NO_COUNTING"
+msgstr "Nav punktu kāršu"
+
+msgid "RES_NEXT_GAME"
+msgstr "Nākamā spēle"
+
+msgid "RES_NEW_MATCH"
+msgstr "Jauns mačs"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Spēlēt vēlreiz"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Spēlē lielākoties nejauši"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Spēlē saprātīgi un stabili"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Skaita katru izspēlēto kārti"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Lasa katru tavu gājienu"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... tas ir, spēlē!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Nāc, piesēdi pie Nonnas."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "O! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Šīs Nonna paturēs sev."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ā, tu esi atsities manī."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Piedod, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna vēl ir formā!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Tagad kaut ko uzēd."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, spēlējam!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Dali kārtis, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Taisni kaudzītē!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, iesācēja veiksme."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Espreso uz tava rēķina!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Veiksmīgas kārtis."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Sāksim?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Smalka varbūtības spēle."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Kā aprēķināts."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Tieši tā."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Negaidīti."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Interesanta izvēle."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementāri."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, protams."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Varbūtība ir sagatavoto pusē."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Statistiska anomālija."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Es jau zinu tavas kārtis."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Vai sāksim, draugs?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Cik paredzami."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Izbaudi, kamēr vari."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Rets prieks tev."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Aizmirsi par briscolu?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Kā paredzēts."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Neiespējami!"

@@ -7,12 +7,12 @@ const CREAM := Color(0.98, 0.95, 0.86)
 const DIM := Color(0.80, 0.86, 0.80)
 
 const FILTERS := [
-	{ "id": "all", "label": "All", "flag": "", "tip": "All deck styles" },
-	{ "id": "house", "label": "", "flag": "EARTH", "tip": "Original house deck" },
-	{ "id": "italian", "label": "", "flag": "IT", "tip": "Italian-suited decks" },
-	{ "id": "spanish", "label": "", "flag": "ES", "tip": "Spanish-suited decks" },
-	{ "id": "french", "label": "", "flag": "FR", "tip": "French-suited decks" },
-	{ "id": "german", "label": "", "flag": "DE", "tip": "German-suited decks" },
+	{ "id": "all", "label_key": "DECKS_FILTER_ALL", "flag": "", "tip_key": "DECKS_TIP_ALL" },
+	{ "id": "house", "label_key": "", "flag": "EARTH", "tip_key": "DECKS_TIP_HOUSE" },
+	{ "id": "italian", "label_key": "", "flag": "IT", "tip_key": "DECKS_TIP_ITALIAN" },
+	{ "id": "spanish", "label_key": "", "flag": "ES", "tip_key": "DECKS_TIP_SPANISH" },
+	{ "id": "french", "label_key": "", "flag": "FR", "tip_key": "DECKS_TIP_FRENCH" },
+	{ "id": "german", "label_key": "", "flag": "DE", "tip_key": "DECKS_TIP_GERMAN" },
 ]
 
 var _main: Node = null
@@ -51,10 +51,15 @@ func enter(main_node: Node, _params: Dictionary = {}) -> void:
 	SteamBridge.set_rich_presence("Browsing Card Decks")
 	LayoutMetrics.layout_changed.connect(_rebuild)
 	AppSettings.deck_changed.connect(_on_deck_changed)
+	AppSettings.language_changed.connect(_on_language_changed)
 	_build()
 
 
 func _on_deck_changed(_id: String) -> void:
+	_rebuild()
+
+
+func _on_language_changed(_loc: String) -> void:
 	_rebuild()
 
 
@@ -63,6 +68,8 @@ func _exit_tree() -> void:
 		LayoutMetrics.layout_changed.disconnect(_rebuild)
 	if AppSettings.deck_changed.is_connected(_on_deck_changed):
 		AppSettings.deck_changed.disconnect(_on_deck_changed)
+	if AppSettings.language_changed.is_connected(_on_language_changed):
+		AppSettings.language_changed.disconnect(_on_language_changed)
 
 
 func _rebuild() -> void:
@@ -103,6 +110,7 @@ func _build() -> void:
 	_sb_hover = false
 
 	_ui = Control.new()
+	_ui.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_ui.position = Vector2(LayoutMetrics.left, LayoutMetrics.top)
 	_ui.size = Vector2(LayoutMetrics.right - LayoutMetrics.left, LayoutMetrics.bottom - LayoutMetrics.top)
 	_ui.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -147,8 +155,9 @@ func _build() -> void:
 		var is_sel := (fid == _filter_id)
 		var fb := StyledButton.new()
 		fb.flag_code = fspec["flag"]
-		fb.label = ("%s (%d)" % [fspec["label"], cnt]) if not String(fspec["label"]).is_empty() else ("(%d)" % cnt)
-		fb.tooltip_text = fspec["tip"]
+		var lbl_key: String = fspec["label_key"]
+		fb.label = ("%s (%d)" % [Locales.t(lbl_key), cnt]) if not lbl_key.is_empty() else ("(%d)" % cnt)
+		fb.tooltip_text = Locales.t(fspec["tip_key"])
 		fb.position = Vector2(fx, fy)
 		fb.size = Vector2(pill_w, pill_h)
 		fb.font_size = pill_sz
@@ -184,6 +193,7 @@ func _build() -> void:
 		_list_h = back_y - 14.0 - _list_top
 
 	_scroll_clip = Control.new()
+	_scroll_clip.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_scroll_clip.position = Vector2(_list_x, _list_top)
 	_scroll_clip.size = Vector2(_list_w, _list_h)
 	_scroll_clip.clip_contents = true
@@ -195,11 +205,12 @@ func _build() -> void:
 	var gap_y: float = 12.0
 	if portrait:
 		# Tall rows: name line, wrapped blurb, five large sample cards, then the two buttons.
-		var font := ThemeDB.fallback_font
-		var max_lines: int = 1
+		var font := DrawUtils.ui_font()
+		var max_h: float = font.get_height(P_BLURB_SZ)
 		for st_m in shown:
-			max_lines = maxi(max_lines, StyledButton._wrap_text(font, st_m["blurb"], P_BLURB_SZ, _list_w - 36.0).size())
-		_p_blurb_h = float(mini(3, max_lines)) * font.get_height(P_BLURB_SZ)
+			var mh: float = DrawUtils.measure_wrapped(font, DeckStyles.blurb(String(st_m["id"])), P_BLURB_SZ, _list_w - 36.0, 3).y
+			max_h = maxf(max_h, mh)
+		_p_blurb_h = max_h
 		row_h = 58.0 + _p_blurb_h + 10.0 + P_CARD_W * DeckManager.CARD_RATIO + 14.0 + P_BTN_H + 16.0
 		gap_y = 14.0
 	var total_h: float = maxf(_list_h, float(shown.size()) * row_h + maxf(0.0, float(shown.size() - 1)) * gap_y)
@@ -207,6 +218,7 @@ func _build() -> void:
 	_scroll_y = clampf(_scroll_y, 0.0, _max_scroll)
 
 	_list_canvas = Control.new()
+	_list_canvas.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_list_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_list_canvas.position = Vector2(0.0, -_scroll_y)
 	_list_canvas.size = Vector2(_list_w, total_h)
@@ -224,7 +236,7 @@ func _build() -> void:
 
 		var is_active: bool = (sid == DeckManager.current_id)
 		var sel_btn := StyledButton.new()
-		sel_btn.label = "Selected" if is_active else "Use Deck"
+		sel_btn.label = Locales.t("DECK_SELECTED") if is_active else Locales.t("DECK_USE")
 		sel_btn.position = Vector2(18.0, ry + row_h - 42.0)
 		sel_btn.size = Vector2(126.0, 32.0)
 		sel_btn.font_size = 15
@@ -237,7 +249,7 @@ func _build() -> void:
 		_list_canvas.add_child(sel_btn)
 
 		var view_btn := StyledButton.new()
-		view_btn.label = "View 40"
+		view_btn.label = Locales.t("DECK_VIEW_40")
 		view_btn.position = Vector2(154.0, ry + row_h - 42.0)
 		view_btn.size = Vector2(110.0, 32.0)
 		view_btn.font_size = 15
@@ -251,7 +263,7 @@ func _build() -> void:
 
 	# Bottom Back button
 	var back_btn := StyledButton.new()
-	back_btn.label = "Back to Menu"
+	back_btn.label = Locales.t("DECKS_BACK_MENU")
 	back_btn.position = Vector2(640.0 + ox - back_w * 0.5, back_y)
 	back_btn.size = Vector2(back_w, back_h)
 	back_btn.font_size = back_sz
@@ -432,11 +444,12 @@ func _on_list_input(event: InputEvent) -> void:
 func _draw_chrome() -> void:
 	var ox: float = -LayoutMetrics.left
 	var oy: float = -LayoutMetrics.top
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var pf := LayoutMetrics.phone_factor
 
 	var portrait: bool = LayoutMetrics.is_portrait
-	DrawUtils.draw_text_centered(_ui, font, int(roundf(40.0 + 6.0 * pf)), "Card Deck Styles", Rect2(640 + ox - 450, 10.0 if portrait else 10 + oy, 900, 50), GOLD, true)
+	var title_w: float = LayoutMetrics.width - 32.0 if portrait else 900.0
+	DrawUtils.draw_text_fit(_ui, font, int(roundf(40.0 + 6.0 * pf)), Locales.t("DECKS_TITLE"), Rect2(640 + ox - title_w * 0.5, 10.0 if portrait else 10 + oy, title_w, 50), GOLD, true, 24)
 
 	if _max_scroll > 1.0:
 		var g := _scrollbar_geom()
@@ -448,16 +461,20 @@ func _draw_chrome() -> void:
 		DrawUtils.draw_round_rect_fill(_ui, thumb, 5.0, thumb_col)
 
 		if not portrait:
-			DrawUtils.draw_text_centered(_ui, font, 13, "Drag scrollbar, scroll wheel, or Up/Down to browse all %d styles" % _row_rects.size(), Rect2(640 + ox - 320, 778 + oy, 640, 20), Color(1, 1, 1, 0.45))
+			var cnt_s: int = _row_rects.size()
+			var hint_s: String = Locales.tn("DECKS_SCROLL_HINT", "DECKS_SCROLL_HINT_PLURAL", cnt_s) % cnt_s
+			DrawUtils.draw_text_fit(_ui, font, 13, hint_s, Rect2(640 + ox - 420, 778 + oy, 840, 20), Color(1, 1, 1, 0.45), false, 10)
 
 
 ## Phone portrait rows: name + flag, wrapped blurb, then five sample cards big enough to read.
 func _draw_rows_portrait() -> void:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var samples := [0, Cards.id(2, 1), Cards.id(3, 5), Cards.id(4, 9), Cards.id(1, 10)]
 	var card_w: float = P_CARD_W
 	var card_h: float = card_w * DeckManager.CARD_RATIO
 	var soft_tex: Texture2D = DeckManager.get_soft_card_tex()
+	var active_lbl := Locales.t("DECK_ACTIVE_BADGE")
+	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_RIGHT if Locales.is_rtl() else HORIZONTAL_ALIGNMENT_LEFT
 
 	for rr in _row_rects:
 		var r: Rect2 = rr["rect"]
@@ -476,19 +493,15 @@ func _draw_rows_portrait() -> void:
 		DrawUtils.draw_flag(_list_canvas, DeckStyles.country_code(sid), Rect2(flag_x, r.position.y + 16.0, flag_w, flag_h))
 		var name_end: float = flag_x
 		if active:
-			var act_w := 92.0
+			var act_w := clampf(font.get_string_size(active_lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 20.0, 88.0, 160.0)
 			name_end = flag_x - act_w - 8.0
 			DrawUtils.draw_round_rect_fill(_list_canvas, Rect2(name_end, r.position.y + 16.0, act_w, flag_h), 6.0, Color(0.16, 0.44, 0.22))
-			DrawUtils.draw_text_centered(_list_canvas, font, 18, "ACTIVE", Rect2(name_end, r.position.y + 16.0, act_w, flag_h), CREAM)
+			DrawUtils.draw_text_fit(_list_canvas, font, 18, active_lbl, Rect2(name_end + 4.0, r.position.y + 16.0, act_w - 8.0, flag_h), CREAM, false, 12)
 		var name_sz: int = DrawUtils.fit_font_size(font, st["name"], 30, name_end - (r.position.x + 18.0) - 12.0, 20)
 		var name_by: float = r.position.y + 10.0 + (font.get_height(30) - font.get_height(name_sz)) * 0.5 + font.get_ascent(name_sz)
 		_list_canvas.draw_string(font, Vector2(r.position.x + 18.0, name_by), st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz, GOLD if active else CREAM)
 
-		var by: float = r.position.y + 56.0
-		var lines := StyledButton._wrap_text(font, st["blurb"], P_BLURB_SZ, r.size.x - 36.0)
-		for li in range(mini(3, lines.size())):
-			_list_canvas.draw_string(font, Vector2(r.position.x + 18.0, by + font.get_ascent(P_BLURB_SZ)), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, P_BLURB_SZ, DIM)
-			by += font.get_height(P_BLURB_SZ)
+		DrawUtils.draw_paragraph(_list_canvas, font, P_BLURB_SZ, DeckStyles.blurb(sid), Vector2(r.position.x + 18.0, r.position.y + 56.0), r.size.x - 36.0, DIM, align, false, 3)
 
 		var cards_x0: float = r.position.x + 18.0
 		var step_x: float = (r.size.x - 36.0 - card_w) / float(samples.size() - 1)
@@ -510,8 +523,10 @@ func _draw_rows() -> void:
 	if LayoutMetrics.is_portrait:
 		_draw_rows_portrait()
 		return
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var sample_cards := [0, Cards.id(2, 1), Cards.id(1, 3), Cards.id(3, 5), Cards.id(4, 7), Cards.id(2, 8), Cards.id(3, 9), Cards.id(1, 10)]
+	var active_lbl := Locales.t("DECK_ACTIVE_BADGE")
+	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_RIGHT if Locales.is_rtl() else HORIZONTAL_ALIGNMENT_LEFT
 
 	for rr in _row_rects:
 		var r: Rect2 = rr["rect"]
@@ -532,23 +547,17 @@ func _draw_rows() -> void:
 		DrawUtils.draw_flag(_list_canvas, DeckStyles.country_code(sid), Rect2(flag_x, r.position.y + 12, flag_w, flag_h))
 		var act_x := flag_x - 66.0
 		if active:
-			var act_w := 60.0
+			var act_w := clampf(font.get_string_size(active_lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 14.0, 60.0, 104.0)
 			act_x = flag_x - act_w - 6.0
 			DrawUtils.draw_round_rect_fill(_list_canvas, Rect2(act_x, r.position.y + 12, act_w, flag_h), 6.0, Color(0.16, 0.44, 0.22))
-			DrawUtils.draw_text_centered(_list_canvas, font, 11, "ACTIVE", Rect2(act_x, r.position.y + 12, act_w, flag_h), CREAM)
+			DrawUtils.draw_text_fit(_list_canvas, font, 11, active_lbl, Rect2(act_x + 3.0, r.position.y + 12, act_w - 6.0, flag_h), CREAM, false, 9)
 
 		var title_max_w: float = (act_x if active else flag_x) - (r.position.x + 18.0) - 8.0
-		var title_sz: int = 23
-		while title_sz > 14 and font.get_string_size(st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_sz).x > title_max_w:
-			title_sz -= 1
+		var title_sz: int = DrawUtils.fit_font_size(font, st["name"], 23, title_max_w, 13)
 		var title_by: float = r.position.y + 10.0 + (font.get_height(23) - font.get_height(title_sz)) * 0.5 + font.get_ascent(title_sz)
 		_list_canvas.draw_string(font, Vector2(r.position.x + 18, title_by), st["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_sz, GOLD if active else CREAM)
 
-		var blurb_lines := StyledButton._wrap_text(font, st["blurb"], 13, info_w - 28.0)
-		var by: float = r.position.y + 42.0
-		for ln in blurb_lines:
-			_list_canvas.draw_string(font, Vector2(r.position.x + 18, by + font.get_ascent(13)), ln, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, DIM)
-			by += font.get_height(13)
+		DrawUtils.draw_paragraph(_list_canvas, font, 13, DeckStyles.blurb(sid), Vector2(r.position.x + 18, r.position.y + 42.0), info_w - 28.0, DIM, align, false, 3)
 
 		var cards_x0: float = r.position.x + info_w + 14.0
 		var cards_avail: float = r.size.x - info_w - 28.0

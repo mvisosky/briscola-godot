@@ -157,6 +157,16 @@ func suit_name_en(suit: int, style_id: String = "") -> String:
 	return DeckStyles.suit_names_en(sid)[clampi(suit - 1, 0, 3)]
 
 
+func suit_name_gloss(suit: int, style_id: String = "") -> String:
+	var sid: String = current_id if style_id.is_empty() else style_id
+	return DeckStyles.suit_names_gloss(sid)[clampi(suit - 1, 0, 3)]
+
+
+func deck_blurb(style_id: String = "") -> String:
+	var sid: String = current_id if style_id.is_empty() else style_id
+	return DeckStyles.blurb(sid)
+
+
 func country_code(style_id: String = "") -> String:
 	var sid: String = current_id if style_id.is_empty() else style_id
 	return DeckStyles.country_code(sid)

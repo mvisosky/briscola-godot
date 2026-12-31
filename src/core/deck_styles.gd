@@ -28,10 +28,13 @@ const SUIT_COLOR_GERMAN: Array[Color] = [
 
 const SUIT_NAMES_LATIN: Array[String] = ["Coppe", "Denari", "Spade", "Bastoni"]
 const SUIT_NAMES_LATIN_EN: Array[String] = ["Cups", "Coins", "Swords", "Clubs"]
+const SUIT_GLOSS_KEYS_LATIN: Array[String] = ["SUIT_GLOSS_CUPS", "SUIT_GLOSS_COINS", "SUIT_GLOSS_SWORDS", "SUIT_GLOSS_CLUBS"]
 const SUIT_NAMES_FRENCH: Array[String] = ["Picche", "Fiore", "Quadri", "Cuori"]
 const SUIT_NAMES_FRENCH_EN: Array[String] = ["Pikes", "Flowers", "Squares", "Hearts"]
+const SUIT_GLOSS_KEYS_FRENCH: Array[String] = ["SUIT_GLOSS_PIKES", "SUIT_GLOSS_FLOWERS", "SUIT_GLOSS_SQUARES", "SUIT_GLOSS_HEARTS"]
 const SUIT_NAMES_GERMAN: Array[String] = ["Cuori", "Campane", "Foglie", "Ghiande"]
 const SUIT_NAMES_GERMAN_EN: Array[String] = ["Hearts", "Bells", "Leaves", "Acorns"]
+const SUIT_GLOSS_KEYS_GERMAN: Array[String] = ["SUIT_GLOSS_HEARTS", "SUIT_GLOSS_BELLS", "SUIT_GLOSS_LEAVES", "SUIT_GLOSS_ACORNS"]
 
 const RANK_NAMES_LATIN: Array[String] = ["Asso", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Fante", "Cavallo", "Re"]
 const RANK_NAMES_FRENCH: Array[String] = ["Asso", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Fante", "Donna", "Re"]
@@ -100,6 +103,28 @@ static func suit_names_en(style_id: String) -> Array[String]:
 	if sys == "german":
 		return SUIT_NAMES_GERMAN_EN
 	return SUIT_NAMES_LATIN_EN
+
+
+## Localized secondary gloss for the deck's suits; returns empty strings in Italian where
+## authentic suit names are already in the UI language.
+static func suit_names_gloss(style_id: String) -> Array[String]:
+	if Locales.hide_suit_gloss():
+		return ["", "", "", ""]
+	var sys: String = String(get_style(style_id).get("suit_system", "latin"))
+	var keys: Array[String] = SUIT_GLOSS_KEYS_FRENCH if sys == "french" else (SUIT_GLOSS_KEYS_GERMAN if sys == "german" else SUIT_GLOSS_KEYS_LATIN)
+	var out: Array[String] = []
+	for k in keys:
+		out.append(Locales.t(k))
+	return out
+
+
+## Localized deck description blurb (falls back to the style dictionary's English blurb).
+static func blurb(style_id: String) -> String:
+	var key := "DECK_BLURB_" + style_id.to_upper()
+	var tr_val := Locales.t(key)
+	if tr_val == key:
+		return String(get_style(style_id).get("blurb", ""))
+	return tr_val
 
 
 static func suit_color(style_id: String, suit: int) -> Color:

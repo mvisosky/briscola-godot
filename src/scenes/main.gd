@@ -24,6 +24,11 @@ var _test_crash: bool = false
 
 
 func _ready() -> void:
+	# All UI coordinates are computed manually in playfield space; prevent Godot's automatic
+	# Control RTL mirroring from shifting manually placed controls off-screen in ar/he.
+	layout_direction = Control.LAYOUT_DIRECTION_LTR
+	playfield.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	overlay_playfield.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	LayoutMetrics.layout_changed.connect(_on_layout_changed)
 	_on_layout_changed()
 
@@ -201,6 +206,9 @@ func _run_verify_shots() -> void:
 	open_options()
 	await get_tree().create_timer(0.15).timeout
 	await _save_shot("%s_options.png" % dev)
+	options_overlay.open_language_picker()
+	await get_tree().create_timer(0.15).timeout
+	await _save_shot("%s_options_lang.png" % dev)
 	options_overlay.close()
 
 	# 1v1 gameplay + card tracker screenshot

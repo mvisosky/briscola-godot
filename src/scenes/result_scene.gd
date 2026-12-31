@@ -66,12 +66,19 @@ func enter(main_node: Node, params: Dictionary = {}) -> void:
 
 	_counting = [_counting_cards(_game.captured[1]), _counting_cards(_game.captured[2])]
 	LayoutMetrics.layout_changed.connect(_rebuild)
+	AppSettings.language_changed.connect(_on_language_changed)
 	_build()
+
+
+func _on_language_changed(_loc: String) -> void:
+	_rebuild()
 
 
 func _exit_tree() -> void:
 	if LayoutMetrics.layout_changed.is_connected(_rebuild):
 		LayoutMetrics.layout_changed.disconnect(_rebuild)
+	if AppSettings.language_changed.is_connected(_on_language_changed):
+		AppSettings.language_changed.disconnect(_on_language_changed)
 
 
 func _counting_cards(list: Array) -> Array[int]:
@@ -98,7 +105,7 @@ func _rebuild() -> void:
 ## header text stacked at the top, portraits beneath it, two full-width counting-card panels,
 ## and the two buttons side by side at the bottom edge.
 func _portrait_layout() -> Dictionary:
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var txt := _result_text()
 	var lf := LayoutMetrics.left
 	var top := LayoutMetrics.top
@@ -111,7 +118,7 @@ func _portrait_layout() -> Dictionary:
 	var score_y: float = y
 	y += 46.0
 	var info_y: float = y
-	y += float(StyledButton._wrap_text(font, txt["info"], 22, cw - 16.0).size()) * font.get_height(22) + 4.0
+	y += DrawUtils.measure_wrapped(font, txt["info"], 22, cw - 16.0).y + 4.0
 	var match_y: float = y
 	if not String(txt["mline"]).is_empty():
 		y += 36.0
@@ -188,9 +195,9 @@ func _build_portrait() -> void:
 			_card_sprites.append({ "node": cs, "idx": i, "base_x": bx, "base_y": by })
 
 	var mw: int = _match_st.winner() if _match_st != null else 0
-	var again_lbl := "Next game" if (_match_st != null and mw == 0) else ("New match" if _match_st != null else "Play again")
+	var again_lbl := Locales.t("RES_NEXT_GAME") if (_match_st != null and mw == 0) else (Locales.t("RES_NEW_MATCH") if _match_st != null else Locales.t("RES_PLAY_AGAIN"))
 	var bw: float = (pw - 16.0) * 0.5
-	var specs := [[again_lbl, px, Color(0.16, 0.38, 0.20), _play_again], ["Main menu", px + bw + 16.0, Color(0.45, 0.07, 0.10), func(): _main.switch_scene("menu")]]
+	var specs := [[again_lbl, px, Color(0.16, 0.38, 0.20), _play_again], [Locales.t("UI_MAIN_MENU"), px + bw + 16.0, Color(0.45, 0.07, 0.10), func(): _main.switch_scene("menu")]]
 	for spec in specs:
 		var b := StyledButton.new()
 		b.label = spec[0]
@@ -214,6 +221,7 @@ func _build() -> void:
 	_buttons.clear()
 
 	_ui = Control.new()
+	_ui.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_ui.position = Vector2(LayoutMetrics.left, LayoutMetrics.top)
 	_ui.size = Vector2(LayoutMetrics.right - LayoutMetrics.left, LayoutMetrics.bottom - LayoutMetrics.top)
 	_ui.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -275,7 +283,7 @@ func _build() -> void:
 	var off_x: float = -LayoutMetrics.left
 	var off_y: float = -LayoutMetrics.top
 
-	var again_lbl := "Next game" if (_match_st != null and mw == 0) else ("New match" if _match_st != null else "Play again")
+	var again_lbl := Locales.t("RES_NEXT_GAME") if (_match_st != null and mw == 0) else (Locales.t("RES_NEW_MATCH") if _match_st != null else Locales.t("RES_PLAY_AGAIN"))
 	var b1 := StyledButton.new()
 	b1.label = again_lbl
 	b1.position = Vector2(640.0 - bw - 20.0 + off_x, by + off_y)
@@ -287,7 +295,7 @@ func _build() -> void:
 	_buttons.append(b1)
 
 	var b2 := StyledButton.new()
-	b2.label = "Main menu"
+	b2.label = Locales.t("UI_MAIN_MENU")
 	b2.position = Vector2(640.0 + 20.0 + off_x, by + off_y)
 	b2.size = Vector2(bw, bh)
 	b2.font_size = bsz
@@ -329,39 +337,41 @@ func _result_text() -> Dictionary:
 	var title: String
 	var col: Color
 	if r == 1:
-		title = "Your team wins!" if _n == 4 else "You win!"
+		title = Locales.t("RES_TEAM_WINS") if _n == 4 else Locales.t("RES_YOU_WIN")
 		col = Color(0.65, 1.0, 0.6, 1.0)
 	elif r == 2:
-		title = them + (" win" if _n == 4 else " wins")
+		title = (Locales.t("RES_OPP_TEAM_WIN") % them) if _n == 4 else (Locales.t("RES_OPP_WINS") % them)
 		col = Color(1.0, 0.6, 0.5, 1.0)
 	else:
-		title = "A draw — 60 each"
+		title = Locales.t("RES_DRAW")
 		col = GOLD
 
 	var mw: int = _match_st.winner() if _match_st != null else 0
 	if mw == 1:
-		title = "Your team wins the match!" if _n == 4 else "You win the match!"
+		title = Locales.t("RES_TEAM_WINS_MATCH") if _n == 4 else Locales.t("RES_YOU_WIN_MATCH")
 		col = Color(0.65, 1.0, 0.6, 1.0)
 	elif mw == 2:
-		title = them + (" win the match" if _n == 4 else " wins the match")
+		title = (Locales.t("RES_OPP_TEAM_WIN_MATCH") % them) if _n == 4 else (Locales.t("RES_OPP_WINS_MATCH") % them)
 		col = Color(1.0, 0.6, 0.5, 1.0)
 
-	var us := ("You & %s" % _short(_partner.level)) if (_n == 4 and _partner != null) else "You"
+	var us := (Locales.t("RES_YOU_AND_PARTNER") % _short(_partner.level)) if (_n == 4 and _partner != null) else Locales.t("UI_YOU")
 	var score_str := "%s  %d   —   %d  %s" % [us, _game.scores[1], _game.scores[2], them]
 
-	var info: String = ("2 vs 2   ·   " if _n == 4 else "") + String(BriscolaAI.LABELS[_level]) + " difficulty   ·   " + StatsManager.line(StatsManager.key(_level, _n))
+	var diff_str := Locales.t("UI_DIFFICULTY_FMT") % BriscolaAI.label(_level)
+	var info: String = (Locales.t("MODE_2V2_SHORT") + "   ·   " if _n == 4 else "") + diff_str + "   ·   " + StatsManager.line(StatsManager.key(_level, _n))
 	var unplayed: int = _game.deck.size()
 	for p in range(1, _game.n + 1):
 		unplayed += _game.hands[p].size()
 	if unplayed > 0:
-		info = "Ended early — %d cards left unplayed   ·   %s" % [unplayed, info]
+		var early := Locales.tn("RES_ENDED_EARLY", "RES_ENDED_EARLY_PLURAL", unplayed) % unplayed
+		info = "%s   ·   %s" % [early, info]
 
 	var mline := ""
 	if _match_st != null:
-		mline = "%s  ·  game %d   ·   Match:  %s %d  –  %d %s" % [
+		mline = Locales.t("RES_MATCH_LINE") % [
 			MatchState.label(_match_st.best_of),
 			_match_st.game_no() - 1,
-			"Your team" if _n == 4 else "You",
+			Locales.t("UI_YOUR_TEAM") if _n == 4 else Locales.t("UI_YOU"),
 			_match_st.wins[1], _match_st.wins[2], them
 		]
 	return { "title": title, "col": col, "score": score_str, "info": info, "mline": mline, "them": them }
@@ -370,7 +380,7 @@ func _result_text() -> Dictionary:
 func _draw_result_portrait() -> void:
 	var ox: float = -LayoutMetrics.left
 	var oy: float = -LayoutMetrics.top
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
 	var txt := _result_text()
 	var g := _portrait_layout()
 	var px: float = float(g["x"]) + ox
@@ -380,29 +390,32 @@ func _draw_result_portrait() -> void:
 	var pop: float = minf(1.0, _t * 3.0)
 	var col: Color = txt["col"]
 	col.a = pop
-	DrawUtils.draw_text_fit(_ui, font, 58, txt["title"], Rect2(px, float(g["title_y"]) + (1.0 - pop) * 20.0 + oy, pw, 72.0), col, true, 30)
-	DrawUtils.draw_text_fit(_ui, font, 34, txt["score"], Rect2(px, float(g["score_y"]) + oy, pw, 44.0), CREAM, true, 22)
+	DrawUtils.draw_text_fit(_ui, font, 58, txt["title"], Rect2(px, float(g["title_y"]) + (1.0 - pop) * 20.0 + oy, pw, 72.0), col, true, 26)
+	DrawUtils.draw_text_fit(_ui, font, 34, txt["score"], Rect2(px, float(g["score_y"]) + oy, pw, 44.0), CREAM, true, 20)
 	DrawUtils.draw_text_wrapped(_ui, font, 22, txt["info"], cx, float(g["info_y"]) + oy, pw - 16.0, DIM)
 	if not String(txt["mline"]).is_empty():
-		DrawUtils.draw_text_fit(_ui, font, 24, txt["mline"], Rect2(px, float(g["match_y"]) + oy, pw, 34.0), GOLD, false, 18)
+		DrawUtils.draw_text_fit(_ui, font, 24, txt["mline"], Rect2(px, float(g["match_y"]) + oy, pw, 34.0), GOLD, false, 16)
 
 	var them: String = txt["them"]
 	var labels := [
-		"Your team's counting cards" if _n == 4 else "Your counting cards",
-		(them + "'s counting cards") if _n == 4 else (_opp.char_name() + "'s counting cards"),
+		Locales.t("RES_TEAM_COUNTING") if _n == 4 else Locales.t("RES_YOUR_COUNTING"),
+		(Locales.t("RES_OPP_COUNTING") % them) if _n == 4 else (Locales.t("RES_OPP_COUNTING") % _opp.char_name()),
 	]
 	var panel_h: float = g["panel_h"]
+	var dir := DrawUtils.text_dir()
 	for i in range(2):
 		var team_i: int = i + 1
 		var pr := Rect2(px, float(g["panel_y"][i]) + oy, pw, panel_h)
 		DrawUtils.draw_round_rect_fill(_ui, pr, 12.0, Color(0.03, 0.08, 0.05, 0.55))
 		DrawUtils.draw_round_rect_line(_ui, pr, 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
-		var lsz: int = DrawUtils.fit_font_size(font, labels[i], 26, pw - 36.0, 18)
-		_ui.draw_string(font, Vector2(pr.position.x + 18.0, pr.position.y + 10.0 + font.get_ascent(lsz)), labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, lsz, GOLD)
-		var foot_txt := "%d pts  ·  %d cards taken" % [_game.scores[team_i], _game.captured[team_i].size()]
-		_ui.draw_string(font, Vector2(pr.position.x + 18.0, pr.end.y - 40.0 + font.get_ascent(22)), foot_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, DIM)
+		var lsz: int = DrawUtils.fit_font_size(font, labels[i], 26, pw - 36.0, 16)
+		_ui.draw_string(font, Vector2(pr.position.x + 18.0, pr.position.y + 10.0 + font.get_ascent(lsz)), labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, lsz, GOLD, DrawUtils.TEXT_JST, dir)
+		var taken: int = _game.captured[team_i].size()
+		var foot_txt := Locales.tn("RES_CARDS_TAKEN", "RES_CARDS_TAKEN_PLURAL", taken) % [_game.scores[team_i], taken]
+		var fsz: int = DrawUtils.fit_font_size(font, foot_txt, 22, pw - 36.0, 15)
+		_ui.draw_string(font, Vector2(pr.position.x + 18.0, pr.end.y - 40.0 + font.get_ascent(fsz)), foot_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, DIM, DrawUtils.TEXT_JST, dir)
 		if _counting[i].is_empty():
-			DrawUtils.draw_text_centered(_ui, font, 26, "No counting cards", Rect2(px, pr.position.y + 48.0, pw, panel_h - 92.0), DIM)
+			DrawUtils.draw_text_fit(_ui, font, 26, Locales.t("RES_NO_COUNTING"), Rect2(px + 16.0, pr.position.y + 48.0, pw - 32.0, panel_h - 92.0), DIM, false, 16)
 
 
 func _draw_result() -> void:
@@ -413,22 +426,23 @@ func _draw_result() -> void:
 	var oy: float = -LayoutMetrics.top
 	var pf := LayoutMetrics.phone_factor
 	var ex := LayoutMetrics.extra_x
-	var font := ThemeDB.fallback_font
+	var font := DrawUtils.ui_font()
+	var dir := DrawUtils.text_dir()
 
 	var txt := _result_text()
 	var them: String = txt["them"]
 	var pop: float = minf(1.0, _t * 3.0)
 	var col: Color = txt["col"]
 	col.a = pop
-	DrawUtils.draw_text_centered(_ui, font, int(roundf(64.0 + 8.0 * pf)), txt["title"], Rect2(640 + ox - 500, 26 + (1.0 - pop) * 20.0 + oy, 1000, 80), col, true)
-	DrawUtils.draw_text_centered(_ui, font, int(roundf(34.0 + 6.0 * pf)), txt["score"], Rect2(640 + ox - 500, 110 + oy, 1000, 44), CREAM, true)
-	DrawUtils.draw_text_centered(_ui, font, int(roundf(16.0 + 6.0 * pf)), txt["info"], Rect2(640 + ox - 550, 158 + oy, 1100, 28), DIM)
+	DrawUtils.draw_text_fit(_ui, font, int(roundf(64.0 + 8.0 * pf)), txt["title"], Rect2(640 + ox - 500, 26 + (1.0 - pop) * 20.0 + oy, 1000, 80), col, true, 28)
+	DrawUtils.draw_text_fit(_ui, font, int(roundf(34.0 + 6.0 * pf)), txt["score"], Rect2(640 + ox - 500, 110 + oy, 1000, 44), CREAM, true, 20)
+	DrawUtils.draw_text_fit(_ui, font, int(roundf(16.0 + 6.0 * pf)), txt["info"], Rect2(640 + ox - 550, 158 + oy, 1100, 28), DIM, false, 11)
 	if _match_st != null:
-		DrawUtils.draw_text_centered(_ui, font, int(roundf(18.0 + 6.0 * pf)), txt["mline"], Rect2(640 + ox - 550, 186 + oy, 1100, 28), GOLD)
+		DrawUtils.draw_text_fit(_ui, font, int(roundf(18.0 + 6.0 * pf)), txt["mline"], Rect2(640 + ox - 550, 186 + oy, 1100, 28), GOLD, false, 12)
 
 	var rows := [
-		["Your team's counting cards" if _n == 4 else "Your counting cards", 1, 330.0],
-		[them + "'s counting cards" if _n == 4 else (_opp.char_name() + "'s counting cards"), 2, 555.0],
+		[Locales.t("RES_TEAM_COUNTING") if _n == 4 else Locales.t("RES_YOUR_COUNTING"), 1, 330.0],
+		[(Locales.t("RES_OPP_COUNTING") % them) if _n == 4 else (Locales.t("RES_OPP_COUNTING") % _opp.char_name()), 2, 555.0],
 	]
 	var px: float = floorf(60.0 - ex * 0.7) + ox
 	var pw: float = floorf(1160.0 + ex * 1.4)
@@ -438,13 +452,14 @@ func _draw_result() -> void:
 		var ry: float = row[2] + oy
 		DrawUtils.draw_round_rect_fill(_ui, Rect2(px, ry - 100.0, pw, 200.0), 12.0, Color(0.03, 0.08, 0.05, 0.55))
 		DrawUtils.draw_round_rect_line(_ui, Rect2(px, ry - 100.0, pw, 200.0), 12.0, Color(0.86, 0.68, 0.28, 0.85), 2.0)
-		var lsz := int(roundf(18.0 + 6.0 * pf))
-		_ui.draw_string(font, Vector2(px + 20, ry - 92 + font.get_ascent(lsz)), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, lsz, GOLD)
-		var fsz := int(roundf(15.0 + 5.0 * pf))
-		var foot_txt := "%d pts  ·  %d cards taken" % [_game.scores[team_i], _game.captured[team_i].size()]
-		_ui.draw_string(font, Vector2(px + 20, ry + 72.0 - 4.0 * pf + font.get_ascent(fsz)), foot_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, DIM)
+		var lsz := DrawUtils.fit_font_size(font, lbl, int(roundf(18.0 + 6.0 * pf)), pw - 40.0, 13)
+		_ui.draw_string(font, Vector2(px + 20, ry - 92 + font.get_ascent(lsz)), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, lsz, GOLD, DrawUtils.TEXT_JST, dir)
+		var taken: int = _game.captured[team_i].size()
+		var foot_txt := Locales.tn("RES_CARDS_TAKEN", "RES_CARDS_TAKEN_PLURAL", taken) % [_game.scores[team_i], taken]
+		var fsz := DrawUtils.fit_font_size(font, foot_txt, int(roundf(15.0 + 5.0 * pf)), pw - 40.0, 12)
+		_ui.draw_string(font, Vector2(px + 20, ry + 72.0 - 4.0 * pf + font.get_ascent(fsz)), foot_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, DIM, DrawUtils.TEXT_JST, dir)
 		if _counting[team_i - 1].is_empty():
-			DrawUtils.draw_text_centered(_ui, font, int(roundf(20.0 + 6.0 * pf)), "No counting cards", Rect2(640 + ox - 300, ry - 14, 600, 36), DIM)
+			DrawUtils.draw_text_fit(_ui, font, int(roundf(20.0 + 6.0 * pf)), Locales.t("RES_NO_COUNTING"), Rect2(640 + ox - 300, ry - 14, 600, 36), DIM, false, 14)
 
 
 func handle_key(key: Key) -> bool:

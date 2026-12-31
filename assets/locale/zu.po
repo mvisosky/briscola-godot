@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Vala"
+
+msgid "UI_ON"
+msgstr "Vuliwe"
+
+msgid "UI_OFF"
+msgstr "Valiwe"
+
+msgid "UI_ON_LOWER"
+msgstr "ivuliwe"
+
+msgid "UI_OFF_LOWER"
+msgstr "ivaliwe"
+
+msgid "UI_MAIN_MENU"
+msgstr "Imenyu enkulu"
+
+msgid "UI_YOU"
+msgstr "Wena"
+
+msgid "UI_US"
+msgstr "Thina"
+
+msgid "UI_THEM"
+msgstr "Bona"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Iqembu lakho"
+
+msgid "UI_OPPONENTS"
+msgstr "Abaphikisi"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Ubunzima: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Kulula"
+
+msgid "DIFF_MEDIUM"
+msgstr "Okuphakathi"
+
+msgid "DIFF_HARD"
+msgstr "Kunzima"
+
+msgid "DIFF_INSANE"
+msgstr "Okwedlulele"
+
+msgid "MATCH_SINGLE"
+msgstr "Umdlalo owodwa"
+
+msgid "MATCH_BEST_OF"
+msgstr "Ophambili kwangu-%d"
+
+msgid "MODE_1V1"
+msgstr "1 vs 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 vs 2  ·  abalingani"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 vs 2"
+
+msgid "STATS_LINE"
+msgstr "Uwinile %d  ·  Uhluliwe %d  ·  Kulingana %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Umdlalo wamakhadi wakudala wase-Italy"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s no-%s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Umlingani: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Indlela yokudlala"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Amadekhi"
+
+msgid "MENU_OPTIONS"
+msgstr "Izinketho"
+
+msgid "MENU_QUIT"
+msgstr "Phuma"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Thepha ubunzima ukuze uqale"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Khetha ubunzima ukuze uqale   ·   Tab 1v1 / 2v2   ·   B ubude   ·   D amadekhi   ·   O izinketho   ·   F11 isikrini esigcwele   ·   M umsindo   ·   N umculo"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Izinketho"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Umsindo womculo"
+
+msgid "OPT_SFX_VOL"
+msgstr "Imisindo yomdlalo"
+
+msgid "OPT_LANGUAGE"
+msgstr "Ulimi"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Khetha ulimi"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Okuzenzakalelayo (Uhlelo)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Okuzenzakalelayo (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Umsindo uthulisiwe"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Umsindo uthulisiwe (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Umculo ucishiwe"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Umculo ucishiwe (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Usayizi wefasitela"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Isikrini esigcwele"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Ukubuka okushunyekiwe kwe-editor kukhiya usayizi nesikrini esigcwele — susa u-'Embed Game on Next Play' noma ugijime ngokuzimela"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Umlandeleli wamakhadi"
+
+msgid "OPT_QUIPS"
+msgstr "Amazwi abaphikisi"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Bonisa amaphuzu ekhadi"
+
+msgid "OPT_CARD_DECK"
+msgstr "Idekhi yamakhadi"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Zonke izitayela zamadekhi"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Thepha ngaphandle ukuze uvale"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Phezulu / Phansi khetha   ·   Kwesokunxele / Kwesokudla shintsha   ·   Esc iyavala"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Izitayela Zamadekhi"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Konke"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Zonke izitayela zamadekhi"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Idekhi yasekhaya yokuqala"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Amadekhi emifanekiso yase-Italy"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Amadekhi emifanekiso yaseSpain"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Amadekhi emifanekiso yaseFrance"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Amadekhi emifanekiso yaseJalimane"
+
+msgid "DECK_SELECTED"
+msgstr "Ikhethiwe"
+
+msgid "DECK_USE"
+msgstr "Sebenzisa"
+
+msgid "DECK_VIEW_40"
+msgstr "Buka angu-40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "IYASEBENZA"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Iyasebenza"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Buyela kumenyu"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Hudula ibha, skrola noma usebenzise u-Phezulu/Phansi ukubuka isitayela esi-%d"
+msgstr[1] "Hudula ibha, skrola noma usebenzise u-Phezulu/Phansi ukubuka zonke izitayela ezingu-%d"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Wonke amakhadi angu-40  ·  Kwesokunxele / Kwesokudla shintsha idekhi  ·  Chofoza ngemuva noma u-Esc ukuyivala"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Idekhi yasekhaya: iphepha elihlotshisiwe, ama-Ace elori nezithombe zenkantolo ze-Renaissance"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Ama-Denari okhozi aseNaples akudala, izimpawu zokhuni nezithombe ezinde"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Izithombe zamakhanda amabili zendabuko, ama-Denari okhozi olunomqhele nezimpawu ezinamabhande"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Izithombe zamakhanda amabili zaseVenice, ama-Ace amaribhoni nezinkemba ezigobile"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Izithombe zangempela zamakhanda amabili zaseBergamo, i-Ace ye-Vincerai nezinduku eziphambene"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Izithombe zendabuko ezinde zaseBrescia, Izindebe zezimpawu nezinkemba ezigobile"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Izithombe zendabuko ezinde zaseTrentino, izinombolo ezimpawini nama-Ace apendiwe"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Izithombe zamakhanda amabili zase-Adriatic ezinezihloko, izaga kuma-Ace nezimpawu ezinezinombolo"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Izithombe zamakhanda amabili zaseBologna, Izinkemba ezilukiwe nama-Ace ahlotshisiwe"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Izithombe zendabuko ezinde zaseSardinia, izinombolo emakhoneni nemidwebo yakudala"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Idekhi yaseNyakatho-Ntshonalanga ye-Italy enemifanekiso yaseFrance, izithombe zamakhanda amabili nemifanekiso ejwayelekile"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Izindebe"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Izinhlamvu"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Izinkemba"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Izinduku"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Ama-Spade"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Izimbali"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Izikwele"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Izinhliziyo"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Izinsimbi"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Amaqabunga"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Ama-Acorn"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "I-Ace"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "yase-Italy"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "yemifanekiso yaseFrance"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "yemifanekiso yaseJalimane"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Indlela yokudlala"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Indlela yokudlala  ·  2 vs 2"
+
+msgid "RULE_1V1_1"
+msgstr "I-Briscola isebenzisa idekhi yamakhadi angu-40 %s enemihlobo emine: %s (%s), %s (%s), %s (%s) kanye no-%s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "I-Briscola isebenzisa idekhi yamakhadi angu-40 %s enemihlobo emine: %s, %s, %s kanye no-%s."
+
+msgid "RULE_1V1_2"
+msgstr "Umdlali ngamunye uphatha amakhadi angu-3. Ikhadi elilodwa libhekiswa phezulu ngaphansi kwedekhi. Uhlobo lwalo luyi-briscola (ikhadi elikhulu) kuwo wonke umdlalo."
+
+msgid "RULE_1V1_3"
+msgstr "Akudingeki ulandele uhlobo lwekhadi. I-briscola ephezulu iwina umjikelezo; uma kungekho briscola edlaliwe, kuwina ikhadi elikhulu lohlobo oluqalile."
+
+msgid "RULE_1V1_4"
+msgstr "Amandla amakhadi, kusuka kwelikhulu: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Amaphuzu: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2. Wonke amanye amakhadi awanawo amaphuzu. Idekhi inamaphuzu angu-120 sekukonke."
+
+msgid "RULE_1V1_6"
+msgstr "Owine umjikelezo udonsa kuqala bese eqala umjikelezo olandelayo. I-briscola ebheke phezulu iyikhadi lokugcina ukudonswa."
+
+msgid "RULE_1V1_7"
+msgstr "Uma wonke amakhadi esedlaliwe, umdlali onamaphuzu angu-61 noma ngaphezulu uyawina. Angu-60 ngamunye ukulingana."
+
+msgid "RULE_2V2_1"
+msgstr "Abadlali abane emaqenjini amabili ababili. Umlingani wakho uhlala maqondana nawe; abaphikisi bahlala kwesokunxele nakwesokudla. Umdlalo udlulela kwesokudla."
+
+msgid "RULE_2V2_2"
+msgstr "Umdlali ngamunye uphatha amakhadi angu-3 edekhini yamakhadi angu-40 %s (%s, %s, %s, %s). Ikhadi elilodwa libhekiswa phezulu ngaphansi kwedekhi njenge-briscola."
+
+msgid "RULE_2V2_3"
+msgstr "Akudingeki ulandele uhlobo lwekhadi. I-briscola ephezulu iwina umjikelezo; uma kungekho briscola edlaliwe, kuwina ikhadi elikhulu lohlobo oluqalile."
+
+msgid "RULE_2V2_4"
+msgstr "Amandla kusuka kwelikhulu: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Amaphuzu: %s = 11, 3 = 10, %s = 4, %s = 3, %s = 2."
+
+msgid "RULE_2V2_5"
+msgstr "Owine umjikelezo udonsa kuqala, kulandele abanye ngokulandelana, bese eqala okulandelayo. Abalingani bahlanganisa amaphuzu: iqembu elinamaphuzu angu-61 noma ngaphezulu kwangu-120 liyawina."
+
+msgid "RULE_2V2_6"
+msgstr "Inkulumo yetafula: ngethuba lakho, cindezela u-T (noma Khuluma nomlingani) umtshele ngamakhadi akho, umcele afake amaphuzu (\"Caricami!\") noma adlale phansi (\"Liscio\"). Kuphela izitatimende eziyiqiniso ezivezwayo."
+
+msgid "RULE_2V2_7"
+msgstr "Inkulumo ivulekile: wonke umuntu uyayizwa, nabaphikisi imbala, nabadlali bekhompyutha bayakhuluma nabalingani babo. Ama-briscola ashiwo ahlala ebonakala ngaphansi kwegama lomdlali aze adlalwe."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Umlandeleli"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "AMAPHUZU AMAKHADI"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Thepha umlandeleli"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "okunamandla kuqala"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "Angu-120 sekukonke  ·  61 ukuwina"
+
+msgid "TRACKER_HEADER"
+msgstr "UMLANDELELI WAMAKHADI"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Thepha ukufihla"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C iyafihla"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d pts  ·  %d %s asasele"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "asasele"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "esandleni"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "asedlaliwe"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Imenyu"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Khuluma nomlingani"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Umlingani wakho"
+
+msgid "PLAY_OPPONENT"
+msgstr "Umphikisi"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "UMDLALO"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  umjikelezo %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Okuwinile"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Okuwinwe ngu-%s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d pts"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d pts)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d pts · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "Ikhadi eli-%d"
+msgstr[1] "Amakhadi angu-%d"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Iyashova..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Iyabeka amakhadi..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Uyaqala — khetha ikhadi"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Yithuba lakho — phendula ikhadi lika-%s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Yithuba lakho — khetha ikhadi"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s uyacabanga"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Dlala %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Uthatha umjikelezo"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Uthatha umjikelezo  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s uthatha umjikelezo"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s uthatha umjikelezo  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Idekhi iphelile — amakhadi amathathu okugcina!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "uphethe %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Thepha ikhadi ukudlala   ·   Bamba itafula ukusheshisa"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T khuluma"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "thuliswa"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "vulwa"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Chofoza ikhadi noma u-1–3%s   ·   bamba i-Space ukusheshisa   ·   M umsindo (%s)   ·   N umculo   ·   Q amazwi %s   ·   C umlandeleli"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Imisiwe"
+
+msgid "PAUSE_RESUME"
+msgstr "Qhubeka"
+
+msgid "PROMPT_YOU_61"
+msgstr "Ufinyelele ku-61 — umdlalo ngowakho!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s ufinyelele ku-61 futhi uyawina"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Iqembu lakho lifinyelele ku-61 — umdlalo ngowenu!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s no-%s bafinyelele ku-61 futhi bayawina"
+
+msgid "PROMPT_QUESTION"
+msgstr "Qeda umdlalo manje, noma udlale amakhadi asele ukuthola amaphuzu okugcina?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: qeda manje   ·   P: qhubeka kuze kuphele"
+
+msgid "PROMPT_END_NOW"
+msgstr "Qeda manje"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Dlala kuze kuphele"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "INKULUMO YETAFULA"
+
+msgid "TALK_SUBHEADER"
+msgstr "wonke umuntu uyezwa"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "ama-briscola"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Nginaye u-%s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Nginaye u-Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Nginawo ama-briscola."
+
+msgid "TALK_SAY_NONE"
+msgstr "Anginayo i-briscola."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Ngiphethe i-carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Faka amaphuzu!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Dlala phansi."
+
+msgid "TALK_MENU_ACE"
+msgstr "Nginaye u-%s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s we-%s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Nginaye u-Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "u-3 we-%s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Nginawo ama-briscola"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "okungenani i-briscola eyodwa"
+
+msgid "TALK_MENU_NONE"
+msgstr "Anginayo i-briscola"
+
+msgid "TALK_DESC_NONE"
+msgstr "azikho nhlobo izi-briscola"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Ngiphethe i-carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "%s noma u-Tre ojwayelekile"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Faka amaphuzu!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "lo mjikelezo ngowethu: engeza amaphuzu"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Dlala phansi"
+
+msgid "TALK_DESC_LOW"
+msgstr "ungachithi amaphuzu kulo mjikelezo"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Uwinile!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Iqembu lakho liwinile!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s uwinile"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s bawinile"
+
+msgid "RES_DRAW"
+msgstr "Ukulingana — 60 ngamunye"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Uwinile umncintiswano!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Iqembu lakho liwinile umncintiswano!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s uwine umncintiswano"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s bawine umncintiswano"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Wena no-%s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Uphele ngokushesha — kusale ikhadi eli-%d lingadlalwanga"
+msgstr[1] "Uphele ngokushesha — kusale amakhadi angu-%d engadlalwanga"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  umjikelezo %d   ·   Umncintiswano:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Amakhadi akho anamaphuzu"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Amakhadi eqembu lakho anamaphuzu"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Amakhadi ka-%s anamaphuzu"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d pts  ·  kuthathwe ikhadi eli-%d"
+msgstr[1] "%d pts  ·  kuthathwe amakhadi angu-%d"
+
+msgid "RES_NO_COUNTING"
+msgstr "Awekho amakhadi anamaphuzu"
+
+msgid "RES_NEXT_GAME"
+msgstr "Umdlalo olandelayo"
+
+msgid "RES_NEW_MATCH"
+msgstr "Umncintiswano omusha"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Dlala futhi"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Udlala ngokungahleliwe kakhulu"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Udlala amakhadi aqinile nangokuhlakanipha"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Ubala wonke amakhadi asedlaliwe"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Ufunda konke okwenzayo"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... ngisho ukuthi, dlala!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Woza, hlala noGogo."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, sithandwa."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "UGogo uzogcina lawa."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, mntanami!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, ufana nami impela."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Uxolo, sithandwa... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "UGogo usenamandla namanje!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Manje yidla okuthile."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, asidlale!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Yabela amakhadi, mshana!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto! Kwenzekile!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Kungena enqwabeni yami!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia... hhayi bo."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, inhlanhla yomqali nje."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "I-espresso uyayikhokhela wena!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Amakhadi anenhlanhla nje."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Singaqala yini?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Umdlalo omuhle wamathuba."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Njengoba kubaliwe."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Kanye kunjalo."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Bekungalindelekile."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Ukukhetha okuthakazelisayo."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Kulula nje."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, kunjalo nje."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Amathuba avuna ozilungiselele."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Ukuphambuka kwezibalo nje."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Sengiwazi kakade amakhadi akho."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Siqale, mngane wami?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Ubonakala kalula kakhulu."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Kujabulele kusakhona."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Isipho esingajwayelekile kuwe."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Ukhohlwe i-briscola yini?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Njengoba bekubikezelwe."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Akunakwenzeka!"

@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: is\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Loka"
+
+msgid "UI_ON"
+msgstr "Á"
+
+msgid "UI_OFF"
+msgstr "Af"
+
+msgid "UI_ON_LOWER"
+msgstr "á"
+
+msgid "UI_OFF_LOWER"
+msgstr "af"
+
+msgid "UI_MAIN_MENU"
+msgstr "Aðalvalmynd"
+
+msgid "UI_YOU"
+msgstr "Þú"
+
+msgid "UI_US"
+msgstr "Við"
+
+msgid "UI_THEM"
+msgstr "Þau"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Þitt lið"
+
+msgid "UI_OPPONENTS"
+msgstr "Andstæðingar"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Erfiðleikastig: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Auðvelt"
+
+msgid "DIFF_MEDIUM"
+msgstr "Miðlungs"
+
+msgid "DIFF_HARD"
+msgstr "Erfitt"
+
+msgid "DIFF_INSANE"
+msgstr "Brjálað"
+
+msgid "MATCH_SINGLE"
+msgstr "Stakur leikur"
+
+msgid "MATCH_BEST_OF"
+msgstr "Best af %d"
+
+msgid "MODE_1V1"
+msgstr "1 gegn 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 gegn 2  ·  liðakeppni"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 gegn 2"
+
+msgid "STATS_LINE"
+msgstr "Sigrar %d  ·  Töp %d  ·  Jafntefli %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klassíska ítalska spilið"
+
+msgid "MENU_VS_PAIR"
+msgstr "gegn %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Makker: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Leikreglur"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Spilastokkar"
+
+msgid "MENU_OPTIONS"
+msgstr "Stillingar"
+
+msgid "MENU_QUIT"
+msgstr "Hætta"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Pikkaðu á erfiðleikastig til að byrja"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Veldu erfiðleikastig   ·   Tab 1v1 / 2v2   ·   B lengd   ·   D stokkar   ·   O stillingar   ·   F11 fullur skjár   ·   M hljóð   ·   N tónlist"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Stillingar"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Hljóðstyrkur tónlistar"
+
+msgid "OPT_SFX_VOL"
+msgstr "Hljóðbrellur"
+
+msgid "OPT_LANGUAGE"
+msgstr "Tungumál"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Veldu tungumál"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Sjálfvirkt (kerfi)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Sjálfvirkt (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Hljóð er þaggað"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Hljóð er þaggað (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Tónlist er af"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Tónlist er af (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Gluggastærð"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Fullur skjár"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Innbyggð forskoðun í ritli læsir stærð og fullum skjá — afhakaðu 'Embed Game on Next Play' eða keyrðu sjálfstætt"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Spilatalning"
+
+msgid "OPT_QUIPS"
+msgstr "Athugasemdir andstæðings"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Sýna stig spila í ábendingu"
+
+msgid "OPT_CARD_DECK"
+msgstr "Spilastokkur"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Allir stokkar"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Pikkaðu utan við til að loka"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Upp / Niður velja   ·   Vinstri / Hægri breyta   ·   Esc lokar"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Spilastokkar"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Allir"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Allar gerðir spilastokka"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Upprunalegur hússtokkur"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Ítalskir spilastokkar"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Spænskir spilastokkar"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Franskir spilastokkar"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Þýskir spilastokkar"
+
+msgid "DECK_SELECTED"
+msgstr "Valinn"
+
+msgid "DECK_USE"
+msgstr "Nota stokk"
+
+msgid "DECK_VIEW_40"
+msgstr "Skoða 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "VIRKUR"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Virkur"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Til baka í valmynd"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Dragðu skrunrönd, notaðu músarhjól eða Upp/Niður til að skoða %d stíl"
+msgstr[1] "Dragðu skrunrönd, notaðu músarhjól eða Upp/Niður til að skoða alla %d stíla"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Öll 40 spilin  ·  Vinstri / Hægri skiptir um stokk  ·  Smelltu á bakgrunn eða Esc lokar"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Hússtokkur: innrammað bókfell, lárviðarásar og endurreisnarmannspil í fullri hæð"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klassískir napólískir arnar-Denari, viðarskurðartákn og mannspil í fullri hæð"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Hefðbundin tvíhöfða mannspil, krýndir arnar-Denari og borðaskreytt tákn"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Fenísk tvíhöfða mannspil, borðaskreyttir ásar og bogin sverð"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Ekta tvíhöfða Bergamo-mannspil, Vincerai-ás og krosslagðir stafir"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Hefðbundin Brescia-mannspil í fullri hæð, skjaldarmerkja-Bikarar og bogin Sverð"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klassísk Trentino-mannspil í fullri hæð, tölusett tákn og málaðir ásar"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Adríatísk tvíhöfða mannspil með titlum, málshættir á ásum og tölusett tákn"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Tvíhöfða Bologna-mannspil, fléttuð Sverð og skreyttir ásar"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Hefðbundin sardínsk mannspil í fullri hæð, tölusett horn og klassískar myndir"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Norðvestur-ítalskur stokkur með frönskum litum, tvíhöfða mannspilum og hefðbundnum táknum"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Bikarar"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Myntir"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Sverð"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Stafir"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Spaði"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Lauf"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Tígull"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Hjarta"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Bjöllur"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Blöð"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Akarn"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Ás"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "ítölskum"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "fransk-lituðum"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "þýsk-lituðum"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Leikreglur"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Leikreglur  ·  2 gegn 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscola er spilað með 40 spila %s stokki í fjórum litum: %s (%s), %s (%s), %s (%s) og %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscola er spilað með 40 spila %s stokki í fjórum litum: %s, %s, %s og %s."
+
+msgid "RULE_1V1_2"
+msgstr "Hver spilari hefur 3 spil á hendi. Eitt spil er lagt opið undir bunkann. Litur þess er briscola (tromp) allan leikinn."
+
+msgid "RULE_1V1_3"
+msgstr "Það þarf ekki að fylgja lit. Hæsta briscola tekur slaginn; sé ekkert tromp spilað vinnur hæsta spilið í upphafslitnum."
+
+msgid "RULE_1V1_4"
+msgstr "Styrkleiki spila frá því hæsta: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Stig: %s 11, 3 = 10, %s 4, %s 3, %s 2. Önnur spil gefa 0 stig. Alls eru 120 stig í stokknum."
+
+msgid "RULE_1V1_6"
+msgstr "Sá sem tekur slaginn dregur fyrstur og leiðir næsta slag. Opna trompspilið er dregið síðast."
+
+msgid "RULE_1V1_7"
+msgstr "Þegar öll spilin hafa verið leikin vinnur sá sem nær 61 stigi eða fleiri. 60 stig hvort er jafntefli."
+
+msgid "RULE_2V2_1"
+msgstr "Fjórir spilarar í tveimur tveggja manna liðum. Makker þinn situr gegnt þér; andstæðingarnir til vinstri og hægri. Röðin gengur til hægri."
+
+msgid "RULE_2V2_2"
+msgstr "Hver spilari fær 3 spil úr 40 spila %s stokki (%s, %s, %s, %s). Eitt spil er lagt opið undir bunkann sem briscola (tromp)."
+
+msgid "RULE_2V2_3"
+msgstr "Það þarf ekki að fylgja lit. Hæsta briscola tekur slaginn; sé ekkert tromp spilað vinnur hæsta spilið í upphafslitnum."
+
+msgid "RULE_2V2_4"
+msgstr "Styrkleiki frá því hæsta: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Stig: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Sá sem tekur slaginn dregur fyrstur, svo hinir í röð, og leiðir næst. Liðsfélagar leggja saman slagina: lið með 61 stig eða fleiri af 120 vinnur."
+
+msgid "RULE_2V2_6"
+msgstr "Borðtal: þegar þú átt leik ýttu á T (eða Tala við makker) til að láta vita af hendi þinni, biðja um stig (\"Caricami!\") eða lágt spil (\"Liscio\"). Aðeins sannar yfirlýsingar bjóðast."
+
+msgid "RULE_2V2_7"
+msgstr "Talið er opið: allir heyra það, líka andstæðingar, og tölvuspilarar tala einnig saman. Lýst tromp sjást undir nafni spilara þar til þeim er leikið."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Spilatalning"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "STIGASPIL"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Pikkaðu fyrir talningu"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "sterkast fyrst"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 alls  ·  61 til sigurs"
+
+msgid "TRACKER_HEADER"
+msgstr "SPILATALNING"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Pikkaðu til að fela"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C felur"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d st  ·  %d %s úti"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "úti"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "á hendi"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "spilað"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Valmynd"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Tala við makker"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Makker þinn"
+
+msgid "PLAY_OPPONENT"
+msgstr "Andstæðingur"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "KEPPNI"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  leikur %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Þínir slagir"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Slagir: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d st"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d st)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d st · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d spil"
+msgstr[1] "%d spil"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Stokkað..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Gefið..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Þú leiðir — veldu spil"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Þú átt leik — svaraðu %s"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Þú átt leik — veldu spil"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s hugsar"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Leika %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Þú tekur slaginn"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Þú tekur slaginn  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s tekur slaginn"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s tekur slaginn  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Bunkinn er tómur — síðustu þrjú spilin!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "á %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Pikkaðu á spil til að leika   ·   Haltu á borði til að hraða"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T tal"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "þaggar"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "kveikir á"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Smelltu á spil eða ýttu á 1–3%s   ·   haltu Bilslá fyrir hraða   ·   M %s hljóð   ·   N tónlist   ·   Q skot %s   ·   C talning"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Í bið"
+
+msgid "PAUSE_RESUME"
+msgstr "Halda áfram"
+
+msgid "PROMPT_YOU_61"
+msgstr "Þú náðir 61 — sigurinn er þinn!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s nær 61 og vinnur"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Liðið þitt náði 61 — sigurinn er ykkar!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s ná 61 og vinna"
+
+msgid "PROMPT_QUESTION"
+msgstr "Ljúka leiknum núna eða spila síðustu spilin til að fá lokastig?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: ljúka núna   ·   P: spila út"
+
+msgid "PROMPT_END_NOW"
+msgstr "Ljúka núna"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Spila út"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "BORÐTAL"
+
+msgid "TALK_SUBHEADER"
+msgstr "allir heyra það"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "tromp"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Ég á %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Ég á Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Ég á briscole."
+
+msgid "TALK_SAY_NONE"
+msgstr "Engin briscole hér."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Ég held á carico."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Settu stig í!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Spilaðu lágt."
+
+msgid "TALK_MENU_ACE"
+msgstr "Ég á %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s í %s"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Ég á Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Þristur í %s"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Ég á briscole"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "að minnsta kosti eitt tromp"
+
+msgid "TALK_MENU_NONE"
+msgstr "Engin briscole hér"
+
+msgid "TALK_DESC_NONE"
+msgstr "ekkert tromp á hendi"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Ég held á carico"
+
+msgid "TALK_DESC_CARICO"
+msgstr "%s eða Tre utan tromps"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Settu stig í!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "slagurinn er okkar: bættu við stigum"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Spilaðu lágt"
+
+msgid "TALK_DESC_LOW"
+msgstr "ekki sóa stigum í þennan slag"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Þú vannst!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Liðið þitt vann!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s vinnur"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s vinna"
+
+msgid "RES_DRAW"
+msgstr "Jafntefli — 60 hvort"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Þú vannst keppnina!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Liðið þitt vann keppnina!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s vinnur keppnina"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s vinna keppnina"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Þú & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Lauk snemma — %d spil óspilað"
+msgstr[1] "Lauk snemma — %d spil óspiluð"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  leikur %d   ·   Keppni:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Þín stigaspil"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Stigaspil liðsins"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Stigaspil: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d st  ·  %d spil tekið"
+msgstr[1] "%d st  ·  %d spil tekin"
+
+msgid "RES_NO_COUNTING"
+msgstr "Engin stigaspil"
+
+msgid "RES_NEXT_GAME"
+msgstr "Næsti leikur"
+
+msgid "RES_NEW_MATCH"
+msgstr "Ný keppni"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Spila aftur"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Spilar mest af handahófi"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Spilar skynsöm, traust spil"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Telur hvert einasta spil"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Les hvert einasta útspil"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... ég meina, spilaðu!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Komdu og sestu hjá Nonnu."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Ó! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Nonna geymir þessi."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Æ, þú líkist mér."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Fyrirgefðu, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonna kann þetta ennþá!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Fáðu þér nú bita."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, spilum!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Gefðu, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Beint í hrúguna!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Æ, byrjendaheppni."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Þú býður upp á espressó!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Heppin spil."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Eigum við að hefja leik?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Fíngerður leikur í líkindum."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Eins og útreiknað."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Nákvæmlega."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Óvænt."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Áhugavert val."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Augljóst."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, auðvitað."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Líkurnar styðja þann viðbúna."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Tölfræðilegt frávik."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ég þekki þegar hendina þína."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Eigum við að byrja, vinur?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Hve fyrirsjáanlegt."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Njóttu meðan endist."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Sjaldgæf gjöf handa þér."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Gleymdirðu briscolunni?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Eins og séð var fyrir."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Ómögulegt!"

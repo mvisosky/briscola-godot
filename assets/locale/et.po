@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: et\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr "Sulge"
+
+msgid "UI_ON"
+msgstr "Sees"
+
+msgid "UI_OFF"
+msgstr "Väljas"
+
+msgid "UI_ON_LOWER"
+msgstr "sees"
+
+msgid "UI_OFF_LOWER"
+msgstr "väljas"
+
+msgid "UI_MAIN_MENU"
+msgstr "Peamenüü"
+
+msgid "UI_YOU"
+msgstr "Sina"
+
+msgid "UI_US"
+msgstr "Meie"
+
+msgid "UI_THEM"
+msgstr "Nemad"
+
+msgid "UI_YOUR_TEAM"
+msgstr "Sinu tiim"
+
+msgid "UI_OPPONENTS"
+msgstr "Vastased"
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr "Raskusaste: %s"
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr "Lihtne"
+
+msgid "DIFF_MEDIUM"
+msgstr "Keskmine"
+
+msgid "DIFF_HARD"
+msgstr "Raske"
+
+msgid "DIFF_INSANE"
+msgstr "Hullumeelne"
+
+msgid "MATCH_SINGLE"
+msgstr "Üksikmäng"
+
+msgid "MATCH_BEST_OF"
+msgstr "Parim %d-st"
+
+msgid "MODE_1V1"
+msgstr "1 vs 1"
+
+msgid "MODE_2V2_PARTNERS"
+msgstr "2 vs 2  ·  paaris"
+
+msgid "MODE_2V2_SHORT"
+msgstr "2 vs 2"
+
+msgid "STATS_LINE"
+msgstr "Võite %d  ·  Kaotusi %d  ·  Viike %d"
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr "Klassikaline Itaalia kaardimäng"
+
+msgid "MENU_VS_PAIR"
+msgstr "vs %s & %s"
+
+msgid "MENU_PARTNER_FMT"
+msgstr "Partner: %s"
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr "Reeglid"
+
+msgid "MENU_CARD_DECKS"
+msgstr "Kaardipakid"
+
+msgid "MENU_OPTIONS"
+msgstr "Seaded"
+
+msgid "MENU_QUIT"
+msgstr "Välju"
+
+msgid "MENU_HINT_MOBILE"
+msgstr "Alustamiseks puuduta raskusastet"
+
+msgid "MENU_HINT_DESKTOP"
+msgstr "Vali raskusaste   ·   Tab 1v1 / 2v2   ·   B matši pikkus   ·   D pakid   ·   O seaded   ·   F11 täisekraan   ·   M heli   ·   N muusika"
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr "Seaded"
+
+msgid "OPT_MUSIC_VOL"
+msgstr "Muusika helitugevus"
+
+msgid "OPT_SFX_VOL"
+msgstr "Heliefektid"
+
+msgid "OPT_LANGUAGE"
+msgstr "Keel"
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr "Vali keel"
+
+msgid "OPT_LANG_AUTO"
+msgstr "Auto (süsteem)"
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr "Auto (%s)"
+
+msgid "OPT_MUTED_MOBILE"
+msgstr "Heli on vaigistatud"
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr "Heli on vaigistatud (M)"
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr "Muusika on väljas"
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr "Muusika on väljas (N)"
+
+msgid "OPT_WINDOW_SIZE"
+msgstr "Akna suurus"
+
+msgid "OPT_FULLSCREEN"
+msgstr "Täisekraan"
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr "Redaktori põimitud eelvaade lukustab suuruse ja täisekraani — eemalda 'Embed Game on Next Play' või käivita eraldi"
+
+msgid "OPT_CARD_TRACKER"
+msgstr "Kaardiloendur"
+
+msgid "OPT_QUIPS"
+msgstr "Vastase repliigid"
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr "Näita kaardi väärtuse vihjet"
+
+msgid "OPT_CARD_DECK"
+msgstr "Kaardipakk"
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr "Kõik kaardipakid"
+
+msgid "OPT_HINT_MOBILE"
+msgstr "Sulgemiseks puuduta väljaspool"
+
+msgid "OPT_HINT_DESKTOP"
+msgstr "Üles / Alla vali   ·   Vasak / Parem muuda   ·   Esc sulgeb"
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr "Kaardipakkide stiilid"
+
+msgid "DECKS_FILTER_ALL"
+msgstr "Kõik"
+
+msgid "DECKS_TIP_ALL"
+msgstr "Kõik kaardipakid"
+
+msgid "DECKS_TIP_HOUSE"
+msgstr "Algne majapakk"
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr "Itaalia mastidega pakid"
+
+msgid "DECKS_TIP_SPANISH"
+msgstr "Hispaania mastidega pakid"
+
+msgid "DECKS_TIP_FRENCH"
+msgstr "Prantsuse mastidega pakid"
+
+msgid "DECKS_TIP_GERMAN"
+msgstr "Saksa mastidega pakid"
+
+msgid "DECK_SELECTED"
+msgstr "Valitud"
+
+msgid "DECK_USE"
+msgstr "Kasuta"
+
+msgid "DECK_VIEW_40"
+msgstr "Vaata 40"
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr "AKTIIVNE"
+
+msgid "DECK_ACTIVE_BTN"
+msgstr "Aktiivne"
+
+msgid "DECKS_BACK_MENU"
+msgstr "Tagasi menüüsse"
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] "Lohista kerimisriba, kasuta rullikut või Üles/Alla, et sirvida %d stiili"
+msgstr[1] "Lohista kerimisriba, kasuta rullikut või Üles/Alla, et sirvida kõiki %d stiili"
+
+msgid "GALLERY_FOOTER"
+msgstr "%s  —  Kõik 40 kaarti  ·  Vasak / Parem vahetab pakki  ·  Klõps taustal või Esc sulgeb"
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr "Majapakk: raamitud pärgament, loorberiässad ja täispikkuses renessansiaegsed pildikaardid"
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr "Klassikalised Napoli kotka-Denari, puulõikes mastid ja täispikkuses pildikaardid"
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr "Traditsioonilised kahepealised pildikaardid, kroonitud kotka-Denari ja lindiga mastid"
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr "Veneetsia kahepealised pildikaardid, lintidega ässad ja kõverad mõõgad"
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr "Ehtsad Bergamo kahepealised pildikaardid, Vincerai-äss ja ristatud nuiad"
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr "Traditsioonilised Brescia täispikkuses kujud, heraldilised Karikad ja kõverad Mõõgad"
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr "Klassikalised Trentino täispikkuses pildikaardid, nummerdatud mastid ja maalitud ässad"
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr "Aadria kahepealised nimelised pildikaardid, vanasõnad ässadel ja nummerdatud mastid"
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr "Kahepealised Bologna pildikaardid, põimitud Mõõgad ja kaunistatud ässad"
+
+msgid "DECK_BLURB_SARDE"
+msgstr "Traditsioonilised Sardiinia täispikkuses pildikaardid, nummerdatud nurgad ja klassikalised vinjetid"
+
+msgid "DECK_BLURB_MILANESI"
+msgstr "Loode-Itaalia Prantsuse mastidega pakk kahepealiste pildikaartide ja tavapäraste mastidega"
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr "Karikad"
+
+msgid "SUIT_GLOSS_COINS"
+msgstr "Mündid"
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr "Mõõgad"
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr "Nuiad"
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr "Poti"
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr "Risti"
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr "Ruutu"
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr "Ärtu"
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr "Kuljused"
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr "Lehed"
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr "Tõrud"
+
+msgid "RANK_GLOSS_ACE"
+msgstr "Äss"
+
+msgid "DECK_KIND_ITALIAN"
+msgstr "Itaalia"
+
+msgid "DECK_KIND_FRENCH"
+msgstr "Prantsuse mastidega"
+
+msgid "DECK_KIND_GERMAN"
+msgstr "Saksa mastidega"
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr "Kuidas mängida"
+
+msgid "RULES_TITLE_2V2"
+msgstr "Kuidas mängida  ·  2 vs 2"
+
+msgid "RULE_1V1_1"
+msgstr "Briscolas kasutatakse 40-kaardist %s pakki nelja mastiga: %s (%s), %s (%s), %s (%s) ja %s (%s)."
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr "Briscolas kasutatakse 40-kaardist %s pakki nelja mastiga: %s, %s, %s ja %s."
+
+msgid "RULE_1V1_2"
+msgstr "Igal mängijal on käes 3 kaarti. Üks kaart pööratakse paki alla näoga ülespoole. Selle mast on kogu mängu briscola (trump)."
+
+msgid "RULE_1V1_3"
+msgstr "Masti ei pea järgima. Kõrgeim briscola võidab tihi; kui trumpi ei käida, võidab avamasti kõrgeim kaart."
+
+msgid "RULE_1V1_4"
+msgstr "Kaartide tugevus kõrgeimast alates: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2."
+
+msgid "RULE_1V1_5"
+msgstr "Punktid: %s 11, 3 = 10, %s 4, %s 3, %s 2. Ülejäänud kaardid punkte ei anna. Pakis on kokku 120 punkti."
+
+msgid "RULE_1V1_6"
+msgstr "Tihi võitja tõmbab esimesena kaardi ja alustab järgmist tihi. Paki all olev briscola tõmmatakse viimasena."
+
+msgid "RULE_1V1_7"
+msgstr "Kui kõik kaardid on mängitud, võidab vähemalt 61 punkti kogunud mängija. 60–60 on viik."
+
+msgid "RULE_2V2_1"
+msgstr "Neli mängijat kahes paaris. Sinu partner istub sinu vastas, vastased vasakul ja paremal. Käigujärg liigub paremale."
+
+msgid "RULE_2V2_2"
+msgstr "Igal mängijal on käes 3 kaarti 40-kaardisest %s pakist (%s, %s, %s, %s). Üks kaart pööratakse paki alla briscolaks (trumbiks)."
+
+msgid "RULE_2V2_3"
+msgstr "Masti ei pea järgima. Kõrgeim briscola võidab tihi; kui trumpi ei käida, võidab avamasti kõrgeim kaart."
+
+msgid "RULE_2V2_4"
+msgstr "Tugevus kõrgeimast: %s, 3, %s, %s, %s, 7, 6, 5, 4, 2. Punktid: %s 11, 3 = 10, %s 4, %s 3, %s 2."
+
+msgid "RULE_2V2_5"
+msgstr "Tihi võitja tõmbab esimesena, seejärel teised järjekorras, ning avab järgmise tihi. Paariliste tihid liidetakse: 61 punkti 120-st toob võidu."
+
+msgid "RULE_2V2_6"
+msgstr "Lauajutt: oma käigul vajuta T (või Räägi partneriga), et anda märku oma käest, küsida punkte (\"Caricami!\") või madalat kaarti (\"Liscio\"). Pakutakse vaid tõeseid väiteid."
+
+msgid "RULE_2V2_7"
+msgstr "Jutt on avalik: kõik kuulevad seda, ka vastased, ja arvutimängijad räägivad samuti oma partneriga. Teatatud trumbid püsivad nime all, kuni need käiakse."
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr "Loendur"
+
+msgid "TRACKER_CARD_POINTS"
+msgstr "KAARDIPUNKTID"
+
+msgid "TRACKER_TAP_FOR"
+msgstr "Ava loendur"
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr "tugevaim ees"
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr "120 kokku  ·  61 võiduks"
+
+msgid "TRACKER_HEADER"
+msgstr "KAARDILOENDUR"
+
+msgid "TRACKER_TAP_HIDE"
+msgstr "Peitmiseks puuduta"
+
+msgid "TRACKER_C_HIDES"
+msgstr "C peidab"
+
+msgid "TRACKER_SUMMARY"
+msgstr "%d p  ·  %d %s väljas"
+
+msgid "TRACKER_KEY_OUT"
+msgstr "väljas"
+
+msgid "TRACKER_KEY_HAND"
+msgstr "käes"
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr "käidud"
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr "Menüü"
+
+msgid "PLAY_TALK_BTN"
+msgstr "Räägi partneriga"
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr "Sinu partner"
+
+msgid "PLAY_OPPONENT"
+msgstr "Vastane"
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr "BRISCOLA"
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr "Briscola"
+
+msgid "PLAY_MATCH_BADGE"
+msgstr "MATŠ"
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr "%s  ·  mäng %d"
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr "Sinu tihid"
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr "Tihid: %s"
+
+msgid "PLAY_PTS_FMT"
+msgstr "%d p"
+
+msgid "PLAY_PTS_PARENS"
+msgstr "(%d p)"
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr "%d p · Briscola"
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] "%d kaart"
+msgstr[1] "%d kaarti"
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr "Segamine..."
+
+msgid "PLAY_STATUS_DEALING"
+msgstr "Jagamine..."
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr "Sinu avakäik — vali kaart"
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr "Sinu kord — vasta (%s)"
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr "Sinu kord — vali kaart"
+
+msgid "PLAY_STATUS_THINKING"
+msgstr "%s mõtleb"
+
+msgid "PLAY_HOVER_CARD"
+msgstr "Käi %s%s%s"
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr "Briscola: %s (%s)"
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr "Briscola: %s"
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr "Võtad tihi"
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr "Võtad tihi  +%d"
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr "%s võtab tihi"
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr "%s võtab tihi  +%d"
+
+msgid "PLAY_DECK_EMPTY"
+msgstr "Pakk on tühi — viimased kolm kaarti!"
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr "käes %s di %s"
+
+msgid "PLAY_HINT_MOBILE"
+msgstr "Käimiseks puuduta kaarti   ·   Kiirendamiseks hoia laual"
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr "T jutt"
+
+msgid "PLAY_HINT_MUTES"
+msgstr "vaigistab"
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr "taastab"
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr "Klõpsa kaardil või vajuta 1–3%s   ·   hoia Tühikut kiirendamiseks   ·   M %s heli   ·   N muusika   ·   Q repliigid %s   ·   C loendur"
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr "Paus"
+
+msgid "PAUSE_RESUME"
+msgstr "Jätka"
+
+msgid "PROMPT_YOU_61"
+msgstr "Said 61 punkti — mäng on sinu!"
+
+msgid "PROMPT_OPP_61"
+msgstr "%s sai 61 punkti ja võidab"
+
+msgid "PROMPT_TEAM_61"
+msgstr "Sinu tiim sai 61 punkti — mäng on teie!"
+
+msgid "PROMPT_OPPS_61"
+msgstr "%s & %s said 61 punkti ja võidavad"
+
+msgid "PROMPT_QUESTION"
+msgstr "Lõpetada mäng kohe või mängida ülejäänud kaardid lõppskoori nimel?"
+
+msgid "PROMPT_KEY_HINT"
+msgstr "Enter: lõpeta kohe   ·   P: mängi lõpuni"
+
+msgid "PROMPT_END_NOW"
+msgstr "Lõpeta kohe"
+
+msgid "PROMPT_PLAY_OUT"
+msgstr "Mängi lõpuni"
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr "LAUAJUTT"
+
+msgid "TALK_SUBHEADER"
+msgstr "kõik kuulevad"
+
+msgid "TALK_TRUMPS_WORD"
+msgstr "trumpi"
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr "%s (briscola)"
+
+msgid "TALK_SAY_ACE"
+msgstr "Mul on %s di %s!"
+
+msgid "TALK_SAY_THREE"
+msgstr "Mul on Tre di %s!"
+
+msgid "TALK_SAY_TRUMPS"
+msgstr "Mul on briscole."
+
+msgid "TALK_SAY_NONE"
+msgstr "Mul pole briscole."
+
+msgid "TALK_SAY_CARICO"
+msgstr "Mul on carico käes."
+
+msgid "TALK_SAY_LOAD"
+msgstr "Caricami! Pane punkte!"
+
+msgid "TALK_SAY_LOW"
+msgstr "Liscio! Käi madal."
+
+msgid "TALK_MENU_ACE"
+msgstr "Mul on %s di %s"
+
+msgid "TALK_DESC_ACE"
+msgstr "%s (%s)"
+
+msgid "TALK_DESC_ACE_IT"
+msgstr "l'%s di %s"
+
+msgid "TALK_MENU_THREE"
+msgstr "Mul on Tre di %s"
+
+msgid "TALK_DESC_THREE"
+msgstr "Kolm (%s)"
+
+msgid "TALK_DESC_THREE_IT"
+msgstr "il Tre di %s"
+
+msgid "TALK_MENU_TRUMPS"
+msgstr "Mul on briscole"
+
+msgid "TALK_DESC_TRUMPS"
+msgstr "vähemalt üks trump"
+
+msgid "TALK_MENU_NONE"
+msgstr "Mul pole briscole"
+
+msgid "TALK_DESC_NONE"
+msgstr "üldse mitte trumpe"
+
+msgid "TALK_MENU_CARICO"
+msgstr "Mul on carico käes"
+
+msgid "TALK_DESC_CARICO"
+msgstr "mittetrump %s või Tre"
+
+msgid "TALK_MENU_LOAD"
+msgstr "Caricami! Pane punkte!"
+
+msgid "TALK_DESC_LOAD"
+msgstr "tihi on meie: lisa punkte"
+
+msgid "TALK_MENU_LOW"
+msgstr "Liscio! Käi madal"
+
+msgid "TALK_DESC_LOW"
+msgstr "ära raiska sellele tihile punkte"
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr "Võitsid!"
+
+msgid "RES_TEAM_WINS"
+msgstr "Sinu tiim võitis!"
+
+msgid "RES_OPP_WINS"
+msgstr "%s võitis"
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr "%s võitsid"
+
+msgid "RES_DRAW"
+msgstr "Viik — 60–60"
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr "Võitsid matši!"
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr "Sinu tiim võitis matši!"
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr "%s võitis matši"
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr "%s võitsid matši"
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr "Sina & %s"
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] "Lõppes varem — %d kaart jäi käimata"
+msgstr[1] "Lõppes varem — %d kaarti jäi käimata"
+
+msgid "RES_MATCH_LINE"
+msgstr "%s  ·  mäng %d   ·   Matš:  %s %d  –  %d %s"
+
+msgid "RES_YOUR_COUNTING"
+msgstr "Sinu punktikaardid"
+
+msgid "RES_TEAM_COUNTING"
+msgstr "Tiimi punktikaardid"
+
+msgid "RES_OPP_COUNTING"
+msgstr "Punktikaardid: %s"
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] "%d p  ·  %d kaart"
+msgstr[1] "%d p  ·  %d kaarti"
+
+msgid "RES_NO_COUNTING"
+msgstr "Punktikaarte pole"
+
+msgid "RES_NEXT_GAME"
+msgstr "Järgmine mäng"
+
+msgid "RES_NEW_MATCH"
+msgstr "Uus matš"
+
+msgid "RES_PLAY_AGAIN"
+msgstr "Mängi uuesti"
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr "Mängib peamiselt huupi"
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr "Mängib mõistlikke ja kindlaid kaarte"
+
+msgid "CHAR_BLURB_HARD"
+msgstr "Loeb iga käidud kaarti"
+
+msgid "CHAR_BLURB_INSANE"
+msgstr "Loeb iga sinu käiku"
+
+msgid "QUIP_EASY_START_1"
+msgstr "Mangia, mangia... tähendab, mängi!"
+
+msgid "QUIP_EASY_START_2"
+msgstr "Tule istu Nonna juurde."
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr "Oh! Grazie, caro."
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr "Need hoiab Nonna alles."
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr "Bravo, tesoro!"
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr "Ah, oled minu moodi."
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr "Briscola, amore!"
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr "Vabandust, caro... briscola!"
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr "Nonnal on veel särtsu!"
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr "Bravissimo! Nüüd söö midagi."
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr "Allora, mängime!"
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr "Jaga välja, nipote!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr "Ecco fatto!"
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr "Otse kuhja!"
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr "Mannaggia..."
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr "Eh, algaja õnn."
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr "Briscola!"
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr "Ha! Briscola!"
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr "Espresso on sinu kulul!"
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr "Bah! Õnnelikud kaardid."
+
+msgid "QUIP_HARD_START_1"
+msgstr "Kas alustame?"
+
+msgid "QUIP_HARD_START_2"
+msgstr "Peen tõenäosusmäng."
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr "Nagu arvutatud."
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr "Täpselt."
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr "Hmm. Ootamatu."
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr "Huvitav valik."
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr "Briscola. Elementaarne."
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr "Briscola, loomulikult."
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr "Tõenäosus soosib ettevalmistunut."
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr "Statistiline anomaalia."
+
+msgid "QUIP_INSANE_START_1"
+msgstr "Ma tean su kaarte juba ette."
+
+msgid "QUIP_INSANE_START_2"
+msgstr "Kas alustame, mu sõber?"
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr "Delizioso."
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr "Kui ettearvatav."
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr "...Naudi, kuni see kestab."
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr "Harv maiuspala sulle."
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr "Briscola, naturalmente."
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr "Kas unustasid briscola?"
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr "Nagu ette nähtud."
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr "Võimatu!"

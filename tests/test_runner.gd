@@ -39,6 +39,7 @@ func _init() -> void:
 	else:
 		_unit_tests()
 		_deck_styles_tests()
+		_localization_tests()
 		_solver_test()
 		_four_player_tests()
 		_audio_synth_test()
@@ -248,6 +249,81 @@ func _deck_styles_tests() -> void:
 	_check(DeckStyles.rank_names("bergamasche")[8] == "Cavallo" and DeckStyles.rank_names("primiera_bolognese")[0] == "Asso" and DeckStyles.rank_names("milanesi")[8] == "Donna", "rank names mapped")
 	_check(DeckStyles.tracker_rows("napoletane")[3][1] == "Cavallo (9)" and DeckStyles.tracker_rows("classico")[0][1] == "Asso (1)" and DeckStyles.tracker_rows("milanesi")[3][1] == "Donna (Q)", "tracker rows mapped")
 	_check(Cards.card_name(Cards.id(2, 9), "bergamasche") == "Cavallo di Denari" and DeckStyles.card_name(Cards.id(4, 1), "sarde") == "Asso di Bastoni" and Cards.card_name(Cards.id(3, 9), "milanesi") == "Donna di Quadri", "card names adapt to deck")
+
+
+func _localization_tests() -> void:
+	var orig_locale := TranslationServer.get_locale()
+	var codes := Locales.codes()
+	_check(codes.size() == 36, "Locales defines all 36 languages (got %d)" % codes.size())
+
+	# OS locale normalization & fallbacks
+	_check(Locales.resolve_os_locale("en_US") == "en", "en_US -> en")
+	_check(Locales.resolve_os_locale("it-IT") == "it", "it-IT -> it")
+	_check(Locales.resolve_os_locale("zh_Hans_CN") == "zh_CN", "zh_Hans_CN -> zh_CN")
+	_check(Locales.resolve_os_locale("zh-CN") == "zh_CN", "zh-CN -> zh_CN")
+	_check(Locales.resolve_os_locale("zh") == "zh_CN", "zh -> zh_CN")
+	_check(Locales.resolve_os_locale("pt_BR") == "pt", "pt_BR -> pt")
+	_check(Locales.resolve_os_locale("es_419") == "es", "es_419 -> es")
+	_check(Locales.resolve_os_locale("nb_NO") == "nb", "nb_NO -> nb")
+	_check(Locales.resolve_os_locale("nn_NO") == "nb", "nn_NO -> nb")
+	_check(Locales.resolve_os_locale("no") == "nb", "no -> nb")
+	_check(Locales.resolve_os_locale("iw_IL") == "he", "legacy Android iw_IL -> he")
+	_check(Locales.resolve_os_locale("jp") == "ja", "alias jp -> ja")
+	_check(Locales.resolve_os_locale("xx_ZZ") == "en", "unknown locale falls back to en")
+
+	# RTL & Italian gloss rules
+	_check(Locales.is_rtl("ar") and Locales.is_rtl("he") and not Locales.is_rtl("en") and not Locales.is_rtl("it"), "RTL flags accurate")
+	_check(Locales.hide_suit_gloss("it") and not Locales.hide_suit_gloss("en") and not Locales.hide_suit_gloss("de"), "Italian hides redundant suit gloss")
+
+	# Verify every locale loads in TranslationServer and key formatting / plurals succeed
+	var loaded := TranslationServer.get_loaded_locales()
+	var sample_keys := [
+		"UI_CLOSE", "MENU_SUBTITLE", "OPT_LANGUAGE", "DECKS_TITLE",
+		"RULE_1V1_2", "TRACKER_HEADER", "TALK_HEADER", "QUIP_EASY_START_1",
+		"QUIP_INSANE_GAME_LOST_1", "DECK_BLURB_CLASSICO", "DECK_BLURB_MILANESI",
+	]
+	var plural_samples := [0, 1, 2, 3, 5, 11, 21, 100]
+	var all_loaded_ok: bool = true
+	var all_keys_ok: bool = true
+	var all_fmt_ok: bool = true
+
+	for code in codes:
+		if not loaded.has(code):
+			all_loaded_ok = false
+			print("FAIL: locale '%s' not loaded in TranslationServer" % code)
+			continue
+		TranslationServer.set_locale(code)
+		for k in sample_keys:
+			var v := Locales.t(k)
+			if v.is_empty() or v == k:
+				all_keys_ok = false
+				print("FAIL: locale '%s' missing translation for '%s'" % [code, k])
+		# Exercise formatted strings & plural rules across edge counts
+		var s_match := MatchState.label(3)
+		var s_talk := Talk.say_text("ace", "classico", 1)
+		var m_talk := Talk.menu_entry("three", "milanesi", 2)
+		var s_blurb := DeckStyles.blurb("napoletane")
+		if s_match.is_empty() or s_talk.is_empty() or String(m_talk[0]).is_empty() or s_blurb.is_empty():
+			all_fmt_ok = false
+		for n_val in plural_samples:
+			var c_left := Locales.tn("PLAY_CARDS_LEFT", "PLAY_CARDS_LEFT_PLURAL", n_val) % n_val
+			var c_taken := Locales.tn("RES_CARDS_TAKEN", "RES_CARDS_TAKEN_PLURAL", n_val) % [61, n_val]
+			var c_early := Locales.tn("RES_ENDED_EARLY", "RES_ENDED_EARLY_PLURAL", n_val) % n_val
+			var c_scroll := Locales.tn("DECKS_SCROLL_HINT", "DECKS_SCROLL_HINT_PLURAL", n_val) % n_val
+			if c_left.is_empty() or c_taken.is_empty() or c_early.is_empty() or c_scroll.is_empty():
+				all_fmt_ok = false
+
+	_check(all_loaded_ok, "all 36 .po locales registered and loaded in TranslationServer")
+	_check(all_keys_ok, "all 36 locales translate core UI, rules, blurbs, and quips")
+	_check(all_fmt_ok, "all 36 locales format match, talk, deck blurb, and plural counts cleanly")
+
+	# Verify Italian suppresses suit gloss while English returns localized gloss
+	TranslationServer.set_locale("it")
+	_check(DeckStyles.suit_names_gloss("classico") == ["", "", "", ""], "Italian suppresses redundant suit glosses")
+	TranslationServer.set_locale("en")
+	_check(DeckStyles.suit_names_gloss("classico") == ["Cups", "Coins", "Swords", "Clubs"], "English returns Cups/Coins/Swords/Clubs glosses")
+
+	TranslationServer.set_locale(orig_locale)
 	_check(Talk.say_text("ace", "primiera_bolognese", 2) == "I have the Asso di Denari!" and Talk.say_text("ace", "milanesi", 1) == "I have the Asso di Picche!", "table talk uses deck suit and rank names")
 
 

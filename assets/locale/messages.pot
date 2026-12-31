@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Briscola\n"
+"POT-Creation-Date: 2026-12-31 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Common UI ---
+msgid "UI_CLOSE"
+msgstr ""
+
+msgid "UI_ON"
+msgstr ""
+
+msgid "UI_OFF"
+msgstr ""
+
+msgid "UI_ON_LOWER"
+msgstr ""
+
+msgid "UI_OFF_LOWER"
+msgstr ""
+
+msgid "UI_MAIN_MENU"
+msgstr ""
+
+msgid "UI_YOU"
+msgstr ""
+
+msgid "UI_US"
+msgstr ""
+
+msgid "UI_THEM"
+msgstr ""
+
+msgid "UI_YOUR_TEAM"
+msgstr ""
+
+msgid "UI_OPPONENTS"
+msgstr ""
+
+msgid "UI_DIFFICULTY_FMT"
+msgstr ""
+
+# --- Difficulty & Match ---
+msgid "DIFF_EASY"
+msgstr ""
+
+msgid "DIFF_MEDIUM"
+msgstr ""
+
+msgid "DIFF_HARD"
+msgstr ""
+
+msgid "DIFF_INSANE"
+msgstr ""
+
+msgid "MATCH_SINGLE"
+msgstr ""
+
+msgid "MATCH_BEST_OF"
+msgstr ""
+
+msgid "MODE_1V1"
+msgstr ""
+
+msgid "MODE_2V2_PARTNERS"
+msgstr ""
+
+msgid "MODE_2V2_SHORT"
+msgstr ""
+
+msgid "STATS_LINE"
+msgstr ""
+
+# --- Main Menu ---
+msgid "MENU_SUBTITLE"
+msgstr ""
+
+msgid "MENU_VS_PAIR"
+msgstr ""
+
+msgid "MENU_PARTNER_FMT"
+msgstr ""
+
+msgid "MENU_HOW_TO_PLAY"
+msgstr ""
+
+msgid "MENU_CARD_DECKS"
+msgstr ""
+
+msgid "MENU_OPTIONS"
+msgstr ""
+
+msgid "MENU_QUIT"
+msgstr ""
+
+msgid "MENU_HINT_MOBILE"
+msgstr ""
+
+msgid "MENU_HINT_DESKTOP"
+msgstr ""
+
+# --- Options & Language Picker ---
+msgid "OPT_TITLE"
+msgstr ""
+
+msgid "OPT_MUSIC_VOL"
+msgstr ""
+
+msgid "OPT_SFX_VOL"
+msgstr ""
+
+msgid "OPT_LANGUAGE"
+msgstr ""
+
+msgid "OPT_SELECT_LANGUAGE"
+msgstr ""
+
+msgid "OPT_LANG_AUTO"
+msgstr ""
+
+msgid "OPT_LANG_AUTO_FMT"
+msgstr ""
+
+msgid "OPT_MUTED_MOBILE"
+msgstr ""
+
+msgid "OPT_MUTED_DESKTOP"
+msgstr ""
+
+msgid "OPT_MUSIC_OFF_MOBILE"
+msgstr ""
+
+msgid "OPT_MUSIC_OFF_DESKTOP"
+msgstr ""
+
+msgid "OPT_WINDOW_SIZE"
+msgstr ""
+
+msgid "OPT_FULLSCREEN"
+msgstr ""
+
+msgid "OPT_EMBEDDED_HINT"
+msgstr ""
+
+msgid "OPT_CARD_TRACKER"
+msgstr ""
+
+msgid "OPT_QUIPS"
+msgstr ""
+
+msgid "OPT_CARD_TOOLTIP"
+msgstr ""
+
+msgid "OPT_CARD_DECK"
+msgstr ""
+
+msgid "OPT_ALL_DECK_STYLES"
+msgstr ""
+
+msgid "OPT_HINT_MOBILE"
+msgstr ""
+
+msgid "OPT_HINT_DESKTOP"
+msgstr ""
+
+# --- Card Decks & Gallery ---
+msgid "DECKS_TITLE"
+msgstr ""
+
+msgid "DECKS_FILTER_ALL"
+msgstr ""
+
+msgid "DECKS_TIP_ALL"
+msgstr ""
+
+msgid "DECKS_TIP_HOUSE"
+msgstr ""
+
+msgid "DECKS_TIP_ITALIAN"
+msgstr ""
+
+msgid "DECKS_TIP_SPANISH"
+msgstr ""
+
+msgid "DECKS_TIP_FRENCH"
+msgstr ""
+
+msgid "DECKS_TIP_GERMAN"
+msgstr ""
+
+msgid "DECK_SELECTED"
+msgstr ""
+
+msgid "DECK_USE"
+msgstr ""
+
+msgid "DECK_VIEW_40"
+msgstr ""
+
+msgid "DECK_ACTIVE_BADGE"
+msgstr ""
+
+msgid "DECK_ACTIVE_BTN"
+msgstr ""
+
+msgid "DECKS_BACK_MENU"
+msgstr ""
+
+msgid "DECKS_SCROLL_HINT"
+msgid_plural "DECKS_SCROLL_HINT_PLURAL"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "GALLERY_FOOTER"
+msgstr ""
+
+# --- Deck Blurbs ---
+msgid "DECK_BLURB_CLASSICO"
+msgstr ""
+
+msgid "DECK_BLURB_NAPOLETANE"
+msgstr ""
+
+msgid "DECK_BLURB_PIACENTINE"
+msgstr ""
+
+msgid "DECK_BLURB_TREVISANE"
+msgstr ""
+
+msgid "DECK_BLURB_BERGAMASCHE"
+msgstr ""
+
+msgid "DECK_BLURB_BRESCIANE"
+msgstr ""
+
+msgid "DECK_BLURB_TRENTINE"
+msgstr ""
+
+msgid "DECK_BLURB_TRIESTINE"
+msgstr ""
+
+msgid "DECK_BLURB_PRIMIERA_BOLOGNESE"
+msgstr ""
+
+msgid "DECK_BLURB_SARDE"
+msgstr ""
+
+msgid "DECK_BLURB_MILANESI"
+msgstr ""
+
+# --- Suit Glosses & Deck Kinds ---
+msgid "SUIT_GLOSS_CUPS"
+msgstr ""
+
+msgid "SUIT_GLOSS_COINS"
+msgstr ""
+
+msgid "SUIT_GLOSS_SWORDS"
+msgstr ""
+
+msgid "SUIT_GLOSS_CLUBS"
+msgstr ""
+
+msgid "SUIT_GLOSS_PIKES"
+msgstr ""
+
+msgid "SUIT_GLOSS_FLOWERS"
+msgstr ""
+
+msgid "SUIT_GLOSS_SQUARES"
+msgstr ""
+
+msgid "SUIT_GLOSS_HEARTS"
+msgstr ""
+
+msgid "SUIT_GLOSS_BELLS"
+msgstr ""
+
+msgid "SUIT_GLOSS_LEAVES"
+msgstr ""
+
+msgid "SUIT_GLOSS_ACORNS"
+msgstr ""
+
+msgid "RANK_GLOSS_ACE"
+msgstr ""
+
+msgid "DECK_KIND_ITALIAN"
+msgstr ""
+
+msgid "DECK_KIND_FRENCH"
+msgstr ""
+
+msgid "DECK_KIND_GERMAN"
+msgstr ""
+
+# --- How to Play ---
+msgid "RULES_TITLE"
+msgstr ""
+
+msgid "RULES_TITLE_2V2"
+msgstr ""
+
+msgid "RULE_1V1_1"
+msgstr ""
+
+msgid "RULE_1V1_1_NO_GLOSS"
+msgstr ""
+
+msgid "RULE_1V1_2"
+msgstr ""
+
+msgid "RULE_1V1_3"
+msgstr ""
+
+msgid "RULE_1V1_4"
+msgstr ""
+
+msgid "RULE_1V1_5"
+msgstr ""
+
+msgid "RULE_1V1_6"
+msgstr ""
+
+msgid "RULE_1V1_7"
+msgstr ""
+
+msgid "RULE_2V2_1"
+msgstr ""
+
+msgid "RULE_2V2_2"
+msgstr ""
+
+msgid "RULE_2V2_3"
+msgstr ""
+
+msgid "RULE_2V2_4"
+msgstr ""
+
+msgid "RULE_2V2_5"
+msgstr ""
+
+msgid "RULE_2V2_6"
+msgstr ""
+
+msgid "RULE_2V2_7"
+msgstr ""
+
+# --- Card Tracker ---
+msgid "TRACKER_CHIP"
+msgstr ""
+
+msgid "TRACKER_CARD_POINTS"
+msgstr ""
+
+msgid "TRACKER_TAP_FOR"
+msgstr ""
+
+msgid "TRACKER_STRONGEST_FIRST"
+msgstr ""
+
+msgid "TRACKER_TOTAL_WIN"
+msgstr ""
+
+msgid "TRACKER_HEADER"
+msgstr ""
+
+msgid "TRACKER_TAP_HIDE"
+msgstr ""
+
+msgid "TRACKER_C_HIDES"
+msgstr ""
+
+msgid "TRACKER_SUMMARY"
+msgstr ""
+
+msgid "TRACKER_KEY_OUT"
+msgstr ""
+
+msgid "TRACKER_KEY_HAND"
+msgstr ""
+
+msgid "TRACKER_KEY_PLAYED"
+msgstr ""
+
+# --- Play Scene ---
+msgid "PLAY_MENU_BTN"
+msgstr ""
+
+msgid "PLAY_TALK_BTN"
+msgstr ""
+
+msgid "PLAY_YOUR_PARTNER"
+msgstr ""
+
+msgid "PLAY_OPPONENT"
+msgstr ""
+
+msgid "PLAY_BRISCOLA_BADGE"
+msgstr ""
+
+msgid "PLAY_BRISCOLA_WORD"
+msgstr ""
+
+msgid "PLAY_MATCH_BADGE"
+msgstr ""
+
+msgid "PLAY_MATCH_GAME_FMT"
+msgstr ""
+
+msgid "PLAY_YOUR_TRICKS"
+msgstr ""
+
+msgid "PLAY_OPP_TRICKS_FMT"
+msgstr ""
+
+msgid "PLAY_PTS_FMT"
+msgstr ""
+
+msgid "PLAY_PTS_PARENS"
+msgstr ""
+
+msgid "PLAY_TOOLTIP_PTS_TRUMP"
+msgstr ""
+
+msgid "PLAY_CARDS_LEFT"
+msgid_plural "PLAY_CARDS_LEFT_PLURAL"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "PLAY_STATUS_SHUFFLING"
+msgstr ""
+
+msgid "PLAY_STATUS_DEALING"
+msgstr ""
+
+msgid "PLAY_STATUS_YOUR_LEAD"
+msgstr ""
+
+msgid "PLAY_STATUS_ANSWER"
+msgstr ""
+
+msgid "PLAY_STATUS_YOUR_TURN"
+msgstr ""
+
+msgid "PLAY_STATUS_THINKING"
+msgstr ""
+
+msgid "PLAY_HOVER_CARD"
+msgstr ""
+
+msgid "PLAY_TOAST_BRISCOLA"
+msgstr ""
+
+msgid "PLAY_TOAST_BRISCOLA_NO_GLOSS"
+msgstr ""
+
+msgid "PLAY_YOU_TAKE_TRICK"
+msgstr ""
+
+msgid "PLAY_YOU_TAKE_TRICK_PTS"
+msgstr ""
+
+msgid "PLAY_OPP_TAKES_TRICK"
+msgstr ""
+
+msgid "PLAY_OPP_TAKES_TRICK_PTS"
+msgstr ""
+
+msgid "PLAY_DECK_EMPTY"
+msgstr ""
+
+msgid "PLAY_HOLDS_TRUMP"
+msgstr ""
+
+msgid "PLAY_HINT_MOBILE"
+msgstr ""
+
+msgid "PLAY_HINT_TALK_PART"
+msgstr ""
+
+msgid "PLAY_HINT_MUTES"
+msgstr ""
+
+msgid "PLAY_HINT_UNMUTES"
+msgstr ""
+
+msgid "PLAY_HINT_DESKTOP"
+msgstr ""
+
+# --- Pause & 61-Point Prompt ---
+msgid "PAUSE_TITLE"
+msgstr ""
+
+msgid "PAUSE_RESUME"
+msgstr ""
+
+msgid "PROMPT_YOU_61"
+msgstr ""
+
+msgid "PROMPT_OPP_61"
+msgstr ""
+
+msgid "PROMPT_TEAM_61"
+msgstr ""
+
+msgid "PROMPT_OPPS_61"
+msgstr ""
+
+msgid "PROMPT_QUESTION"
+msgstr ""
+
+msgid "PROMPT_KEY_HINT"
+msgstr ""
+
+msgid "PROMPT_END_NOW"
+msgstr ""
+
+msgid "PROMPT_PLAY_OUT"
+msgstr ""
+
+# --- Table Talk ---
+msgid "TALK_HEADER"
+msgstr ""
+
+msgid "TALK_SUBHEADER"
+msgstr ""
+
+msgid "TALK_TRUMPS_WORD"
+msgstr ""
+
+msgid "TALK_SUIT_TRUMP_FMT"
+msgstr ""
+
+msgid "TALK_SAY_ACE"
+msgstr ""
+
+msgid "TALK_SAY_THREE"
+msgstr ""
+
+msgid "TALK_SAY_TRUMPS"
+msgstr ""
+
+msgid "TALK_SAY_NONE"
+msgstr ""
+
+msgid "TALK_SAY_CARICO"
+msgstr ""
+
+msgid "TALK_SAY_LOAD"
+msgstr ""
+
+msgid "TALK_SAY_LOW"
+msgstr ""
+
+msgid "TALK_MENU_ACE"
+msgstr ""
+
+msgid "TALK_DESC_ACE"
+msgstr ""
+
+msgid "TALK_DESC_ACE_IT"
+msgstr ""
+
+msgid "TALK_MENU_THREE"
+msgstr ""
+
+msgid "TALK_DESC_THREE"
+msgstr ""
+
+msgid "TALK_DESC_THREE_IT"
+msgstr ""
+
+msgid "TALK_MENU_TRUMPS"
+msgstr ""
+
+msgid "TALK_DESC_TRUMPS"
+msgstr ""
+
+msgid "TALK_MENU_NONE"
+msgstr ""
+
+msgid "TALK_DESC_NONE"
+msgstr ""
+
+msgid "TALK_MENU_CARICO"
+msgstr ""
+
+msgid "TALK_DESC_CARICO"
+msgstr ""
+
+msgid "TALK_MENU_LOAD"
+msgstr ""
+
+msgid "TALK_DESC_LOAD"
+msgstr ""
+
+msgid "TALK_MENU_LOW"
+msgstr ""
+
+msgid "TALK_DESC_LOW"
+msgstr ""
+
+# --- Result Scene ---
+msgid "RES_YOU_WIN"
+msgstr ""
+
+msgid "RES_TEAM_WINS"
+msgstr ""
+
+msgid "RES_OPP_WINS"
+msgstr ""
+
+msgid "RES_OPP_TEAM_WIN"
+msgstr ""
+
+msgid "RES_DRAW"
+msgstr ""
+
+msgid "RES_YOU_WIN_MATCH"
+msgstr ""
+
+msgid "RES_TEAM_WINS_MATCH"
+msgstr ""
+
+msgid "RES_OPP_WINS_MATCH"
+msgstr ""
+
+msgid "RES_OPP_TEAM_WIN_MATCH"
+msgstr ""
+
+msgid "RES_YOU_AND_PARTNER"
+msgstr ""
+
+msgid "RES_ENDED_EARLY"
+msgid_plural "RES_ENDED_EARLY_PLURAL"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "RES_MATCH_LINE"
+msgstr ""
+
+msgid "RES_YOUR_COUNTING"
+msgstr ""
+
+msgid "RES_TEAM_COUNTING"
+msgstr ""
+
+msgid "RES_OPP_COUNTING"
+msgstr ""
+
+msgid "RES_CARDS_TAKEN"
+msgid_plural "RES_CARDS_TAKEN_PLURAL"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "RES_NO_COUNTING"
+msgstr ""
+
+msgid "RES_NEXT_GAME"
+msgstr ""
+
+msgid "RES_NEW_MATCH"
+msgstr ""
+
+msgid "RES_PLAY_AGAIN"
+msgstr ""
+
+# --- Persona Blurbs & Quips ---
+msgid "CHAR_BLURB_EASY"
+msgstr ""
+
+msgid "CHAR_BLURB_MEDIUM"
+msgstr ""
+
+msgid "CHAR_BLURB_HARD"
+msgstr ""
+
+msgid "CHAR_BLURB_INSANE"
+msgstr ""
+
+msgid "QUIP_EASY_START_1"
+msgstr ""
+
+msgid "QUIP_EASY_START_2"
+msgstr ""
+
+msgid "QUIP_EASY_BIG_WIN_1"
+msgstr ""
+
+msgid "QUIP_EASY_BIG_WIN_2"
+msgstr ""
+
+msgid "QUIP_EASY_BIG_LOSS_1"
+msgstr ""
+
+msgid "QUIP_EASY_BIG_LOSS_2"
+msgstr ""
+
+msgid "QUIP_EASY_BRISCOLA_1"
+msgstr ""
+
+msgid "QUIP_EASY_BRISCOLA_2"
+msgstr ""
+
+msgid "QUIP_EASY_GAME_WON_1"
+msgstr ""
+
+msgid "QUIP_EASY_GAME_LOST_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_START_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_START_2"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BIG_WIN_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BIG_WIN_2"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BIG_LOSS_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BIG_LOSS_2"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BRISCOLA_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_BRISCOLA_2"
+msgstr ""
+
+msgid "QUIP_MEDIUM_GAME_WON_1"
+msgstr ""
+
+msgid "QUIP_MEDIUM_GAME_LOST_1"
+msgstr ""
+
+msgid "QUIP_HARD_START_1"
+msgstr ""
+
+msgid "QUIP_HARD_START_2"
+msgstr ""
+
+msgid "QUIP_HARD_BIG_WIN_1"
+msgstr ""
+
+msgid "QUIP_HARD_BIG_WIN_2"
+msgstr ""
+
+msgid "QUIP_HARD_BIG_LOSS_1"
+msgstr ""
+
+msgid "QUIP_HARD_BIG_LOSS_2"
+msgstr ""
+
+msgid "QUIP_HARD_BRISCOLA_1"
+msgstr ""
+
+msgid "QUIP_HARD_BRISCOLA_2"
+msgstr ""
+
+msgid "QUIP_HARD_GAME_WON_1"
+msgstr ""
+
+msgid "QUIP_HARD_GAME_LOST_1"
+msgstr ""
+
+msgid "QUIP_INSANE_START_1"
+msgstr ""
+
+msgid "QUIP_INSANE_START_2"
+msgstr ""
+
+msgid "QUIP_INSANE_BIG_WIN_1"
+msgstr ""
+
+msgid "QUIP_INSANE_BIG_WIN_2"
+msgstr ""
+
+msgid "QUIP_INSANE_BIG_LOSS_1"
+msgstr ""
+
+msgid "QUIP_INSANE_BIG_LOSS_2"
+msgstr ""
+
+msgid "QUIP_INSANE_BRISCOLA_1"
+msgstr ""
+
+msgid "QUIP_INSANE_BRISCOLA_2"
+msgstr ""
+
+msgid "QUIP_INSANE_GAME_WON_1"
+msgstr ""
+
+msgid "QUIP_INSANE_GAME_LOST_1"
+msgstr ""
