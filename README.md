@@ -20,12 +20,14 @@ The classic Italian trick-taking card game, built in **Godot 4.7.2** (GDScript +
 - **Cross-Platform Responsive Layouts:** Tailored for Windows Desktop, Android Phone & Tablet (offline gameplay; Android requests only `INTERNET` and `ACCESS_NETWORK_STATE` for Firebase Crashlytics & Analytics, while Windows runs 100% offline), and future iOS iPhone/iPad export. Desktop and tablets use a 1280×800 landscape playfield; phones (short side under 600dp) are locked to **portrait** with their own layout on a 720-wide canvas — larger cards and text, full-width controls, and scrolling deck lists.
 
 ## Project Layout
-- `src/core/` — Pure Briscola rules, AI solvers (`ai.gd`, `ai4.gd`), deck registry (`deck_styles.gd`), tracker, and table-talk logic.
+- `src/core/` — Pure Briscola rules, AI solvers (`ai.gd`, `ai4.gd`), deck registry (`deck_styles.gd`), locale registry (`locales.gd`), tracker, and table-talk logic.
 - `src/autoload/` — Singletons (`AppSettings`, `CrashReporter`, `DeckManager`, `LayoutMetrics`, `MusicManager`, `SfxManager`, `StatsManager`, `SteamBridge`).
 - `src/scenes/` — `main`, `menu_scene`, `decks_scene`, `play_scene`, and `result_scene`.
 - `src/ui/` — Shared widgets, overlays (`OptionsOverlay`, `DeckGalleryOverlay`, `HowToPlayOverlay`), `CardSprite`, `PortraitNode`, and `CardTrackerPanel`.
 - `assets/decks/` — 11 imported deck folders (`45` PNGs per deck).
-- `tools/` — Procedural `deck_generator.tscn`, Python deck-sheet pipeline (`uv` scripts), and `tools/android_firebase/` (Firebase Crashlytics & Analytics Gradle overlay + Godot Android plugin); excluded from builds (`export_presets.cfg`).
+- `assets/fonts/` — Bundled Google Noto Sans fonts (`NotoSans-Regular`, `NotoSansArabicUI`, `NotoSansHebrew`, `NotoSansDevanagari`, plus `OFL.txt`).
+- `assets/locale/` — Gettext translation template (`messages.pot`) and all 36 `.po` catalogs registered in `project.godot`.
+- `tools/` — Procedural `deck_generator.tscn`, Python deck-sheet pipeline (`uv` scripts), `tools/i18n/` (`validate_po.py`, `apply_android_locales.ps1`), and `tools/android_firebase/` (Firebase Crashlytics & Analytics Gradle overlay + Godot Android plugin); excluded from builds (`export_presets.cfg`).
 - `tests/` — Headless test suite (`test_runner.gd`); excluded from builds (`export_presets.cfg`).
 - `decks/` — Local raw deck sprite sheets and staging/resized directories (ignored by Godot via `decks/.gdignore`).
 - `steam/` — SteamPipe VDF templates and Steam deployment guide.
@@ -46,8 +48,11 @@ Open `f:\Projects\briscola-godot` in Godot 4.7.2, or run from PowerShell:
 
 ## Tests, Verification & Deck Regeneration
 ```powershell
-# Headless unit tests, solver parity, 4p talk tests, and music synth benchmark
+# Headless unit tests, solver parity, 4p talk tests, 36-locale checks, and music synth benchmark
 & "F:\Godot_v4.7.2-stable_win64\Godot_v4.7.2-stable_win64_console.exe" --headless --path "f:\Projects\briscola-godot" --script res://tests/test_runner.gd -- --games=40
+
+# Validate all 36 Gettext .po locale files (key coverage, plurals, and %s/%d placeholder parity)
+uv run tools/i18n/validate_po.py
 
 # Regenerate procedural card decks (skips prebuilt illustrated decks) + app icon
 & "F:\Godot_v4.7.2-stable_win64\Godot_v4.7.2-stable_win64_console.exe" --path "f:\Projects\briscola-godot" res://tools/deck_generator.tscn
@@ -63,6 +68,19 @@ Pass these after `--` when running from Godot or `briscola.exe`:
 - `--verify-card-tooltip` / `--verify-no-card-tooltip` — Temporarily force card rank tooltips on or off for a verification run without altering `user://options.cfg`.
 - `--verify-window` — Exercise window resize presets and fullscreen toggle on Desktop.
 - `--autoplay` / `--autoplay4` — Auto-play the human seat (1v1 or 2v2) at accelerated speed.
+
+## Localization & Translations
+
+Briscola ships with **36 languages** registered in `Locales.ALL` (`src/core/locales.gd`) and `project.godot`: English (`en`), Italian (`it`), Arabic (`ar`, RTL), Bulgarian (`bg`), Catalan (`ca`), Simplified Chinese (`zh_CN`), Croatian (`hr`), Czech (`cs`), Danish (`da`), Dutch (`nl`), Estonian (`et`), Finnish (`fi`), French (`fr`), German (`de`), Greek (`el`), Hebrew (`he`, RTL), Hindi (`hi`), Hungarian (`hu`), Icelandic (`is`), Japanese (`ja`), Korean (`ko`), Latvian (`lv`), Lithuanian (`lt`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese (`pt`), Romanian (`ro`), Russian (`ru`), Slovak (`sk`), Slovenian (`sl`), Spanish (`es`), Swedish (`sv`), Turkish (`tr`), Ukrainian (`uk`), Vietnamese (`vi`), and Zulu (`zu`).
+
+- **OS Detection & Regional Fallback:** First launch defaults to `"auto"`, mapping the OS locale via `Locales.resolve_os_locale()`. Regional subtags fall back to their base language (`fr-CA` → `fr`, `pt-BR` → `pt`, `es-MX` → `es`, `de-AT` → `de`, `ar-EG` → `ar`, etc.), with explicit aliases for `no`/`nb`/`nn` → `nb`, legacy Android `iw` → `he`, `jp` → `ja`, and all `zh-*` variants → `zh_CN`. Users can switch languages live at any time from **Options → Language** (or its 36-language picker modal).
+- **Fonts & Script Shaping:** `DrawUtils.ui_font()` combines bundled Google Noto Sans fonts (`NotoSans-Regular`, `NotoSansArabicUI`, `NotoSansHebrew`, `NotoSansDevanagari` under `assets/fonts/`, SIL OFL 1.1) with a locale-prioritized CJK `SystemFont` fallback. All four bundled Noto fonts share identical vertical metrics (`ascent`/`descent`/`height`), and multi-line prose wraps through `TextParagraph` (ICU word/CJK breaking and BiDi shaping).
+- **Adding or Updating Strings:** Route user-facing copy through `Locales.t(key)` or `Locales.tn(singular, plural, n)` using sequential `%s`/`%d` placeholders (never POSIX `%1$s`), update `assets/locale/en.po` plus all 35 other `.po` files, regenerate the template, and validate:
+  ```powershell
+  uv run tools/i18n/validate_po.py --update-pot
+  uv run tools/i18n/validate_po.py
+  ```
+  Spot-check layouts visually with `--verify-lang=<code>` (e.g. `de`, `ar`, `zh_CN`, `hi`, `it`).
 
 ## Adding New Card Decks
 
@@ -126,6 +144,7 @@ The Python deck scripts in `tools/` (`extract_deck_cards.py`, `resize_deck_cards
    Ensure `back.png` (`256×416` with `8px` padding) and `suit_1.png` – `suit_4.png` (`128×128`) are present in `assets/decks/<style_id>/`. For decks with custom backs or dark-colored suits, see `tools/generate_milanesi_assets.py` for generating supersampled `back.png` and rim-outlined `suit_1..4.png` icons legible on dark green UI.
 5. **Register the deck & import into Godot**:
    - Add the deck dictionary to `DeckStyles.get_all_styles()` in `src/core/deck_styles.gd` with `"prebuilt": true`, `"country"` (`"EARTH"`, `"IT"`, `"ES"`, `"FR"`, or `"DE"`), `"family"` (use `"house"` for `"EARTH"`), and `"suit_system"` (`"latin"`, `"french"`, or `"german"`). Keep `"blurb"` concise without an `"Illustrated <deck>:"` prefix.
+   - Add its `DECK_BLURB_<ID>` translation key to `assets/locale/en.po` and all 35 other `.po` files, then regenerate `messages.pot` and validate with `uv run tools/i18n/validate_po.py --update-pot`.
    - Keep `src/` free of any references to `tools/` (excluded from exports by `export_presets.cfg`).
    - Update `_deck_styles_tests()` in `tests/test_runner.gd` with the new count and ID.
    - Import the new PNGs into Godot before running tests or exporting:
@@ -142,7 +161,7 @@ Export templates for **Godot 4.7.2.stable** must be installed (`Editor -> Manage
 - **Windows Steam Depot:** `./build.ps1 -Target Steam` -> `release/steam-depot/` & `release/steam-vdf/` (see [steam/README-STEAM.md](steam/README-STEAM.md))
 - **Android APK (emulators & sideloading):** `./build.ps1 -Target Android` -> `release/android/briscola.apk`, from the `"Android"` export preset. Install it with `adb install -r release/android/briscola.apk` or by dragging it onto a running emulator. Without a release keystore (or with `-AndroidDebug`) the APK is signed with Godot's debug keystore.
 - **Android App Bundle (Play Console upload):** `./build.ps1 -Target AndroidBundle` -> `release/android-bundle/briscola.aab`, from the `"Android Play Store"` export preset. A bundle cannot be installed on a device directly, and Play Console only accepts a release-signed one, so this target stops if no release keystore is available.
-- **Android setup, Firebase & signing:** Godot 4.7.2 uses ETC2/ASTC VRAM compression (`textures/vram_compression/import_etc2_astc=true`) and the template's default SDK (`minSdk 24` / `targetSdk 36`); both presets build through the Gradle template in `android/`. That folder is git-ignored — Godot generates it from its export templates — so on a fresh clone `build.ps1` installs it automatically during the first Android export and applies the tracked Firebase Crashlytics + Analytics overlay (`tools/android_firebase/apply_overlay.ps1`) using `google-services.test.json` (default for `-Target Android`, automatically appending `-test` to `versionName`) or `google-services.prod.json` (required by default for `-Target AndroidBundle`, no suffix; override with `-FirebaseEnv test|prod`, all `google-services*.json` are git-ignored). Configure the Android SDK path in Godot (`Editor Settings -> Export -> Android`). For release signing, `build.ps1` reads `keystore.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; git-ignored) and hands it to Godot for that export only; if the file is absent it uses the keystore set on the preset (`Project -> Export -> Android -> Keystore`). The two presets hold their own copies of the package name and version, so change `version/code` and `version/name` in both — `build.ps1` warns when they differ.
+- **Android setup, locales, Firebase & signing:** Godot 4.7.2 uses ETC2/ASTC VRAM compression (`textures/vram_compression/import_etc2_astc=true`) and the template's default SDK (`minSdk 24` / `targetSdk 36`); both presets build through the Gradle template in `android/`. That folder is git-ignored — Godot generates it from its export templates — so on a fresh clone `build.ps1` installs it automatically during the first Android export. On every Android export, `build.ps1` runs `tools/i18n/apply_android_locales.ps1` (independent of Firebase) to generate `android/build/src/main/res/xml/locales_config.xml` from `src/core/locales.gd` and wire `android:localeConfig="@xml/locales_config"` into `AndroidManifest.xml` for Android 13+ per-app language settings, and applies the tracked Firebase Crashlytics + Analytics overlay (`tools/android_firebase/apply_overlay.ps1`) using `google-services.test.json` (default for `-Target Android`, automatically appending `-test` to `versionName`) or `google-services.prod.json` (required by default for `-Target AndroidBundle`, no suffix; override with `-FirebaseEnv test|prod`, all `google-services*.json` are git-ignored). Configure the Android SDK path in Godot (`Editor Settings -> Export -> Android`). For release signing, `build.ps1` reads `keystore.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; git-ignored) and hands it to Godot for that export only; if the file is absent it uses the keystore set on the preset (`Project -> Export -> Android -> Keystore`). The two presets hold their own copies of the package name and version, so change `version/code` and `version/name` in both — `build.ps1` warns when they differ.
 - **iOS (iPhone & iPad):** Open `export_presets.cfg` preset `"iOS"` on macOS with Xcode & Apple signing configured.
 
 ### Running on an Android Emulator

@@ -82,7 +82,8 @@ There are three device classes and two layouts:
 
 The app supports **36 languages** (`Locales.ALL` in `src/core/locales.gd`), including Latin, Cyrillic, Greek, Arabic/Hebrew (RTL), Devanagari, and CJK/Hangul scripts.
 
-- **Always use `DrawUtils.ui_font()`** instead of `ThemeDB.fallback_font` so non-Latin scripts never render missing-glyph boxes.
+- **Always use `DrawUtils.ui_font()`** instead of `ThemeDB.fallback_font` so non-Latin scripts never render missing-glyph boxes. Never mutate a live `SystemFont.font_names` at runtime (rebuilding a `SystemFont` attached to a `FontVariation` crashes Godot's `TextServer` on Android), and keep bundled fonts on UI-matched vertical metrics (e.g. `NotoSansArabicUI`, not standard `NotoSansArabic`) so `get_height()`/`get_ascent()` stay identical across all languages. If adding a new font, also update `TERMS.md` and `assets/fonts/OFL.txt`.
+- **RTL control positioning:** On any custom-positioned `Control`, set `layout_direction = Control.LAYOUT_DIRECTION_LTR` in `_init()` (or *before* assigning `.position`/`.size`, and `layout_direction = 2` in `.tscn` files). Setting `layout_direction` after `.position` under an RTL locale (`ar`/`he`) negates the X offset and pushes controls off-screen.
 - **Always wrap text through `DrawUtils`** (`draw_paragraph`, `draw_text_wrapped`, `measure_wrapped`, backed by `TextParagraph`). Never split prose on `" "` — Chinese and Japanese do not use spaces between words.
 - **Route all new user-facing copy through `Locales.t(key)` or `Locales.tn(singular, plural, n)`**, add the key to `assets/locale/en.po` + all other 35 `.po` files, regenerate `messages.pot` with `uv run tools/i18n/validate_po.py --update-pot`, and verify `uv run tools/i18n/validate_po.py` exits 0. Never use `%1$s` positional placeholders — GDScript `%` only supports sequential `%s`/`%d`.
 - **Keep canonical telemetry & hooks untranslated:** `CrashReporter` keys/breadcrumbs/events and the `Briscola ready:` log line must stay in English.
@@ -95,6 +96,7 @@ The app supports **36 languages** (`Locales.ALL` in `src/core/locales.gd`), incl
 
 - A new interactive control needs both branches, or it will work on desktop and not on a phone (or the reverse).
 - When scrolling content under a finger, use the drag event's `relative`, not its `position` inside the control that is moving.
+- Inside `_gui_input` / `gui_input` callbacks, call `accept_event()` *before* emitting signals or closing overlays, and defer modal teardown or control rebuilds with `call_deferred(...)` so controls are never freed mid-event on Android.
 
 ## Verifying a change
 
